@@ -19,22 +19,21 @@ Struktur dan teks **sementara** per section. Urutan dan alurnya mengikuti refere
 
 ## 1. Header
 
-| Elemen | Isi |
-|---|---|
-| Logo | `assets/logo.svg`, tautan ke `#top` |
+Desain section 1 dari client **tidak memakai header/logo**. Hero langsung jadi bagian paling atas halaman. Kalau nanti client mengirim logo, tambahkan lagi di sini.
 
-Header tidak sticky di v1 (mengikuti referensi). Logo saja, tanpa menu.
+## 2. Hero (section 1): `#top`
 
-## 2. Hero — `#top`
+Desain final, acuan: `docs/mockup/section-1-hero.png`. Gaya pixel art: langit, awan, vines, semak, tanah.
 
-| Kunci | Isi sementara |
-|---|---|
-| `hero.title` (H1) | Halo, [SAPAAN AUDIENS]! |
-| `hero.body` | Makasih sudah mampir sebentar. Ada pesan kecil buat kamu di bawah. |
-| `hero.scrollCta` | Scroll, ada pesan buat kamu ↓ |
-| Ilustrasi | Tangan melambai (`assets/hero-tangan.svg`), animasi melambai pelan |
+| Kunci | Isi | Catatan |
+|---|---|---|
+| `hero.greeting` | HALO, | Baris besar, font NT Brick Sans, putih dengan bayangan biru tua |
+| `hero.audience` | TEMAN - TEMAN | Di dalam label merah (`hero-label.png`), font NT Brick Sans |
+| Tanda seru | `hero-tanda-seru.png` | Gambar, bukan teks. Dekoratif |
 
-Perilaku: `scrollCta` adalah tautan ke `#kenalan` dengan scroll halus.
+`hero.greeting` + `hero.audience` dirender sebagai satu `<h1>`.
+
+Tidak ada teks isi atau link "scroll" di desain section 1, jadi `hero.body` dan `hero.scrollCta` versi lama dihapus. Kebutuhan F-09 di PRD menunggu konfirmasi client.
 
 ## 3. Kenalan — `#kenalan`
 
@@ -118,7 +117,7 @@ Link dibuat dengan `https://wa.me/<nomor>?text=<pesan ter-encode>`. Posisi: kana
 ```ts
 export const site = {
   meta: { title: "…", description: "…", ogImage: "/og.png" },
-  hero: { title: "…", body: "…", scrollCta: "…" },
+  hero: { greeting: "HALO,", audience: "TEMAN - TEMAN", images: { langit: …, awan: …, /* dst. */ } },
   people: [
     { name: "…", role: "…", photo: "/assets/orang-1.webp", bg: "/assets/orang-1-bg.webp", avatar: "/assets/orang-1-avatar.webp", alt: "…" },
     { name: "…", role: "…", photo: "/assets/orang-2.webp", bg: "/assets/orang-2-bg.webp", avatar: "/assets/orang-2-avatar.webp", alt: "…" },

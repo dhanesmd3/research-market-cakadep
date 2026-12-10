@@ -5,14 +5,14 @@ Website satu halaman (one-page, scroll panjang) untuk mengumpulkan pendapat audi
 Referensi gaya dan alur: <https://www.dekatberdampak.com/IKMTitipPesan>
 Desain final: dari client (Canva), menyusul.
 
-> Status: **Fase 0, perencanaan.** Isi teks dan aset masih sementara dan mengikuti referensi. Semua bisa berubah sesuai desain dan keinginan client.
+> Status: **Fase 1–2.** Proyek Next.js sudah berjalan dan section 1 (hero) sudah dibuat dari desain final. Section lain masih memakai teks dan rencana sementara.
 
 ---
 
 ## Isi halaman (ringkas)
 
-1. **Header**: logo
-2. **Hero**: sapaan, ilustrasi tangan melambai, ajakan scroll
+1. **Header**: tidak ada di desain saat ini
+2. **Hero (section 1)**: "HALO, TEMAN - TEMAN" dengan gaya pixel art (langit, awan, semak, tanah)
 3. **Kenalan**: 2 kartu profil pembuat survei
 4. **Percakapan**: pesan bergantian ala chat yang menjelaskan tujuan survei
 5. **Kotak pesan (form)**: input satu kata + word cloud jawaban
@@ -76,13 +76,16 @@ Cara membuat `SHEETS_WEBAPP_URL` dan `SHEETS_SECRET`: [`docs/GOOGLE-SHEETS.md`](
 ├── apps-script/            # kode Google Apps Script (disalin manual ke Sheets client)
 │   └── Code.gs
 ├── docs/                   # semua dokumentasi proyek
+│   └── mockup/             # mockup per section dari client (acuan, tidak dipasang)
 ├── public/
 │   └── assets/             # aset dari client (lihat docs/ASSETS.md)
 ├── src/
 │   ├── app/
+│   │   ├── fonts/          # font lokal (NT Brick Sans)
 │   │   ├── api/
 │   │   │   ├── submit/route.ts   # POST jawaban → Apps Script
 │   │   │   └── words/route.ts    # GET daftar kata untuk word cloud
+│   │   ├── globals.css     # Tailwind + token desain
 │   │   ├── layout.tsx
 │   │   └── page.tsx
 │   ├── components/
@@ -90,12 +93,11 @@ Cara membuat `SHEETS_WEBAPP_URL` dan `SHEETS_SECRET`: [`docs/GOOGLE-SHEETS.md`](
 │   │   └── ui/             # WordPill, SpeechBubble, Cursor, WhatsAppButton, ...
 │   ├── content/
 │   │   └── site.ts         # SEMUA teks halaman di satu file
-│   ├── lib/
-│   │   ├── schema.ts       # skema Zod form
-│   │   ├── sheets.ts       # helper panggil Apps Script
-│   │   └── words.ts        # normalisasi & gaya word cloud
-│   └── styles/
-│       └── globals.css
+│   └── lib/
+│       ├── schema.ts       # skema Zod form
+│       ├── sheets.ts       # helper panggil Apps Script
+│       └── words.ts        # normalisasi & gaya word cloud
+├── AGENTS.md               # dibuat otomatis oleh Next.js (aturan untuk AI agent)
 ├── .env.example
 ├── CHANGELOG.md
 ├── CLAUDE.md

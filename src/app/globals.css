@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* Token desain. Rincian & aturan: docs/DESIGN-SYSTEM.md */
+@theme inline {
+  --font-brick: var(--font-nt-brick), "Arial Black", sans-serif;
+}
+
+@theme {
+  /* Hero (section 1), pixel art */
+  --color-hero-sky: #00e6ff;
+  --color-hero-title-shadow: #004681;
+  --color-hero-label-shadow: #06327d;
+
+  /* Awan: fade in dulu, lalu "drift" pelan. Kiri bergerak ke kanan, kanan ke kiri. */
+  --animate-awan-kiri:
+    awan-fade 1.2s ease-out both,
+    awan-drift-kanan 30s ease-in-out 1.2s infinite alternate;
+  --animate-awan-kanan:
+    awan-fade 1.2s ease-out both,
+    awan-drift-kiri 30s ease-in-out 1.2s infinite alternate;
+  /* "Burst" ala Canva: tiap huruf pop satu per satu. Jeda per huruf diatur di komponen. */
+  --animate-huruf: huruf-burst 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  --animate-vines: vines-sway 3s ease-in-out infinite alternate;
+  --animate-seru: seru-boing 2.6s steps(1, end) infinite;
+
+  @keyframes awan-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes awan-drift-kanan {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(8%);
+    }
+  }
+
+  @keyframes awan-drift-kiri {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-8%);
+    }
+  }
+
+  @keyframes huruf-burst {
+    0% {
+      opacity: 0;
+      transform: scale(0.2) translateY(25%);
+    }
+    55% {
+      opacity: 1;
+      transform: scale(1.2) translateY(-4%);
+    }
+    80% {
+      transform: scale(0.94) translateY(0);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @keyframes vines-sway {
+    from {
+      transform: rotate(-3deg);
+    }
+    to {
+      transform: rotate(3deg);
+    }
+  }
+
+  /* Sengaja patah-patah (steps) supaya terasa 8-bit. */
+  @keyframes seru-boing {
+    0%,
+    70%,
+    100% {
+      transform: rotate(0) scale(1);
+    }
+    75% {
+      transform: rotate(-6deg) scale(1.08);
+    }
+    82% {
+      transform: rotate(5deg) scale(1.04);
+    }
+    89% {
+      transform: rotate(-2deg) scale(1.02);
+    }
+  }
+}
+
+/* Aset pixel art harus tetap tajam saat diperbesar. */
+@utility pixelated {
+  image-rendering: pixelated;
+}
+
+body {
+  background: #ffffff;
+  color: #111111;
+}

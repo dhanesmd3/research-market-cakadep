@@ -21,13 +21,34 @@ Aturan kontras:
 - Teks putih di atas merah: **jangan** untuk teks kecil.
 - Teks merah di atas putih: pakai `--c-red-text`, bukan `--c-red`.
 
+### Warna hero (section 1, final)
+
+Ditulis di `src/app/globals.css` (`@theme`), dipakai lewat kelas Tailwind (`bg-hero-sky`, dll.).
+
+| Token | Hex | Dipakai untuk |
+|---|---|---|
+| `--color-hero-sky` | `#00E6FF` | Warna langit, tampil sebelum gambar langit selesai dimuat |
+| `--color-hero-title-shadow` | `#004681` | Bayangan teks "HALO," |
+| `--color-hero-label-shadow` | `#06327D` | Bayangan teks "TEMAN - TEMAN" |
+
+Warna lain di hero (merah label, kuning tanda seru, hijau semak) sudah ada di gambar pixel art, bukan token.
+
 ## 2. Tipografi
 
-Font sementara: **Figtree** (Google Fonts) lewat `next/font/google`. Ganti dengan font dari desain client, dengan syarat tersedia untuk web (lihat `ASSETS.md` §4).
+**Judul hero:** NT Brick Sans (`next/font/local`, `src/app/fonts/nt-brick-sans.ttf`), kelas `font-brick`. Status lisensi: `ASSETS.md` §4.
+
+| Teks | Ukuran | Efek |
+|---|---|---|
+| "HALO," | tinggi huruf kapital ≈ 11,3% lebar hero (desktop) | putih, bayangan keras `0.06em 0.06em` biru tua |
+| "TEMAN - TEMAN" | ≈ 3,2% lebar hero (desktop) | putih, bayangan keras `0.08em 0.08em` biru tua, di tengah label merah |
+
+Ukuran judul memakai unit `cqw`, jadi ikut lebar grup judul, bukan breakpoint.
+
+Font teks lain sementara: **Figtree** (Google Fonts) lewat `next/font/google`, belum dipasang. Ganti dengan font dari desain client, dengan syarat tersedia untuk web (lihat `ASSETS.md` §4).
 
 | Token | HP | Desktop | Berat | Dipakai untuk |
 |---|---|---|---|---|
-| `display` | 40 px | 72 px | 900 | H1 hero |
+| `display` | – | – | – | Diganti NT Brick Sans di hero (lihat atas) |
 | `h2` | 28 px | 44 px | 800 | Judul section |
 | `body-lg` | 18 px | 22 px | 500 | Input bubble, pesan chat |
 | `body` | 16 px | 17 px | 400 | Paragraf |
@@ -52,8 +73,8 @@ Padding samping: `clamp(16px, 4vw, 56px)`.
 
 | Section | HP | Desktop |
 |---|---|---|
-| Header | Logo 120 px | Logo 160 px |
-| Hero | Judul di atas, ilustrasi tangan di bawah, tinggi ≈ 1 layar | Judul kiri, ilustrasi kanan |
+| Header | Tidak ada di desain (lihat `CONTENT.md` §1) | – |
+| Hero | Tinggi 1 layar (`100svh`, min. 560 px, maks. 860 px). Grup judul 88% lebar, di tengah (±38% dari atas). Awan kiri atas & kanan tengah, semak di atas tanah, tanah tinggi 22% lebar layar | **Mulai `md` (768):** kanvas rasio mockup 1456 × 798, semua elemen diposisikan dalam persen sesuai `docs/mockup/section-1-hero.png` |
 | Kenalan | Kartu bertumpuk, foto 4:5 | Dua kartu berdampingan |
 | Percakapan | Bubble lebar 85%, avatar 36 px | Bubble maks. 560 px, avatar 48 px |
 | Kotak pesan | Ilustrasi kotak surat (tinggi maks. 280 px) → input → word cloud | Word cloud kiri, kotak surat + input kanan |
@@ -100,8 +121,11 @@ Kotak 48 px dengan border titik-titik hitam dan titik tengah, mengikuti kursor. 
 
 | Elemen | Animasi | Durasi |
 |---|---|---|
-| Tangan di hero | Melambai (rotasi ±12°), 2× lalu jeda | 1,2 dtk |
-| Link scroll | Panah naik-turun pelan | loop 1,6 dtk |
+| "HALO," di hero (`animate-huruf`) | **Burst** (istilah Canva): huruf pop satu per satu, dari kecil → sedikit kebesaran → ukuran normal. Mulai 0,3 dtk, jeda 90 ms antarhuruf. Sekali saat halaman dibuka | 0,5 dtk per huruf |
+| Awan kiri di hero (`animate-awan-kiri`) | Fade in, lalu **drift** pelan ke kanan sejauh 8% lebar awan, lalu kembali | fade 1,2 dtk, drift 30 dtk bolak-balik |
+| Awan kanan di hero (`animate-awan-kanan`) | Fade in, lalu **drift** pelan ke kiri sejauh 8% lebar awan, lalu kembali | fade 1,2 dtk, drift 30 dtk bolak-balik |
+| Vines di hero (`animate-vines`) | Bergoyang ±3° dari titik atas | 3 dtk, bolak-balik |
+| Tanda seru di hero (`animate-seru`) | Diam, lalu "boing" goyang + membesar sedikit. Patah-patah (`steps`) biar terasa 8-bit | 2,6 dtk loop |
 | Pesan chat | Fade + naik 16 px saat terlihat | 0,4 dtk |
 | Bendera kotak surat | Turun lalu naik saat terkirim | 0,7 dtk, easing memantul |
 | Kata baru | `pop` | 0,8 dtk |

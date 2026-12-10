@@ -12,15 +12,16 @@ Setiap fase diakhiri dengan commit (oleh pemilik repo) dan, kalau relevan, demo 
 
 ## Fase 1 — Fondasi
 
-- [ ] Inisialisasi Next.js + TypeScript + Tailwind + ESLint
-- [ ] Token warna & font di `globals.css` sesuai `DESIGN-SYSTEM.md`
-- [ ] `src/content/site.ts` berisi teks sementara dari `CONTENT.md`
-- [ ] `.env.example`, `.gitignore`, header keamanan dasar
+- [x] Inisialisasi Next.js 16 + TypeScript + Tailwind 4 + ESLint
+- [ ] Token warna & font di `globals.css` sesuai `DESIGN-SYSTEM.md` (token & font hero sudah)
+- [ ] `src/content/site.ts` berisi teks sementara dari `CONTENT.md` (meta + hero sudah)
+- [x] `.gitignore`
+- [ ] `.env.example`, header keamanan dasar
 - [ ] Deploy kosong ke Vercel (cek pipeline jalan)
 
 ## Fase 2 — Tampilan (pakai aset sementara)
 
-- [ ] Header + Hero
+- [x] Hero / section 1 (desain & aset final, pixel art). Header tidak ada di desain
 - [ ] Kenalan (2 kartu profil)
 - [ ] Percakapan (chat bubble + animasi muncul)
 - [ ] Kotak pesan: ilustrasi, `SpeechBubbleInput`, `WordCloud` dengan data contoh

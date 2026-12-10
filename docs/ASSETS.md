@@ -20,7 +20,14 @@ Simpan di `public/assets/`. Status: ☐ belum, ◐ sementara, ☑ final.
 | `logo.svg` | Logo utama | SVG (atau PNG) | lebar 600 px kalau PNG | transparan | ☐ |
 | `favicon.png` | Ikon tab browser | PNG persegi | 512 × 512 | bebas | ☐ |
 | `og.png` | Gambar saat link dibagikan | PNG/JPG | 1200 × 630 | penuh | ☐ |
-| `hero-tangan.svg` | Ilustrasi tangan melambai | SVG / PNG | 800 px sisi terpanjang | transparan | ☐ |
+| `hero-langit.png` | Langit pixel biru (latar section 1) | PNG | 1396 × 1072 | penuh | ☑ |
+| `hero-awan.png` | Awan (dipakai 2×: kiri & kanan) | PNG | 591 × 180 | transparan | ☑ |
+| `hero-vines.png` | Vines menggantung (dipakai 2×) | PNG | 98 × 261 | transparan | ☑ |
+| `hero-tanda-seru.png` | Tanda seru merah + ledakan kuning | PNG | 360 × 348 | transparan | ☑ |
+| `hero-label.png` | Kotak label merah untuk "TEMAN - TEMAN" (tanpa teks) | PNG | 543 × 118 | transparan | ☑ |
+| `hero-semak-kiri.png` | Semak + jamur (kiri bawah) | PNG | 395 × 205 | transparan | ☑ |
+| `hero-semak-kanan.png` | Semak berbunga (kanan bawah) | PNG | 609 × 177 | transparan | ☑ |
+| `hero-tanah.png` | Rumput + tanah (paling bawah) | PNG | 1749 × 152 | penuh | ☑ |
 | `orang-1.webp` | Foto orang 1 (badan, tanpa latar) | PNG/WebP | 1200 px tinggi | transparan | ☐ |
 | `orang-1-bg.webp` | Latar kartu orang 1 | PNG/JPG | 1200 × 1500 | penuh | ☐ |
 | `orang-1-avatar.webp` | Avatar bulat untuk chat | PNG/JPG persegi | 256 × 256 | bebas | ☐ |
@@ -30,10 +37,15 @@ Simpan di `public/assets/`. Status: ☐ belum, ◐ sementara, ☑ final.
 | `kotak-surat.svg` | Ilustrasi kotak surat | SVG / PNG | 1200 px sisi terpanjang | transparan | ◐ (prototipe) |
 | `kotak-surat-bendera.svg` | Bendera kotak surat **terpisah** (untuk animasi) | SVG / PNG | sama skala dengan kotak surat | transparan | ☐ |
 | `footer-ilustrasi.svg` | Ilustrasi footer | SVG / PNG | lebar 2880 px | transparan atau penuh | ☐ |
-| `awan-*.png` | Elemen dekorasi (awan, dll.) | PNG | 2× ukuran tampil | transparan | ◐ (awan kiri-kanan 591 × 180, **terlalu kecil**, minta export 3×) |
 | `bg-*.svg` | Bentuk gumpalan latar, kalau tidak dibuat dengan CSS | SVG | – | transparan | ☐ |
 
-Nama file kebab-case, huruf kecil, tanpa spasi. Konversi ke WebP/AVIF dilakukan developer.
+Nama file kebab-case, huruf kecil, tanpa spasi. Aset per section diberi awalan nama section-nya (`hero-…`, `kenalan-…`). Konversi ke WebP/AVIF dilakukan developer, **kecuali aset pixel art** (lihat §6).
+
+Mockup utuh per section disimpan di `docs/mockup/` sebagai acuan, misalnya `docs/mockup/section-1-hero.png`. File ini tidak dipasang di web.
+
+### Aset pixel art (section 1)
+
+Ukuran file pixel art boleh kecil, karena di web diperbesar dengan `image-rendering: pixelated` sehingga tetap tajam. Yang penting: kirim ulang dengan **skala yang sama** antar-elemen, dan jangan di-export dengan efek blur/halus.
 
 ## 3. Aturan export dari Canva
 
@@ -60,6 +72,12 @@ Jangan pakai trik menambah elemen tak terlihat untuk mengakali export, karena it
 - Banyak font bawaan Canva tidak bisa diunduh dan belum tentu berlisensi untuk web.
 - Kalau client punya font berbayar sendiri, kirim file `.woff2`/`.otf` beserta bukti lisensi web.
 
+### Font yang sudah dipakai
+
+| Font | File | Dipakai untuk | Lisensi |
+|---|---|---|---|
+| NT Brick Sans (Nurrontype, 2022) | `src/app/fonts/nt-brick-sans.ttf` | Judul hero: "HALO," dan "TEMAN - TEMAN" | ⚠️ **Belum ada bukti lisensi web.** Metadata font menandai embedding terbatas (`fsType` 4). Pemilik repo sedang mencari versi berlisensi; ganti file-nya di path yang sama, tidak perlu ubah kode |
+
 ## 5. Efek dither / halftone
 
 Efek titik-titik merah-kuning bisa dibuat dua cara:
@@ -75,5 +93,11 @@ Client cukup mengirim versi gumpalan polos (warna rata). Teksturnya ditambahkan 
 
 1. SVG → dioptimalkan dengan SVGO.
 2. PNG/JPG besar → dikonversi ke WebP (kualitas 80), maks. ±300 KB per gambar.
+   **Pengecualian pixel art:** tetap PNG lossless dan disajikan dengan `unoptimized` + kelas `pixelated`, karena kompresi dan resampling membuat tepi piksel blur.
 3. Foto → disajikan lewat `next/image` dengan `sizes` sesuai breakpoint.
 4. File asli dari client disimpan di luar repo (Google Drive proyek). Yang masuk repo hanya versi teroptimasi.
+5. **Latar sementara gambar langit hero:** versi mini 24 × 18 px (`hero.images.langit.placeholder` di `site.ts`) tampil sebelum `hero-langit.png` selesai dimuat, supaya langit tidak kedip/hilang saat refresh. Kalau `hero-langit.png` diganti, buat ulang lalu tempel hasilnya ke `site.ts`:
+
+   ```bash
+   python -c "from PIL import Image;import base64,io;b=io.BytesIO();Image.open('public/assets/hero-langit.png').convert('RGB').resize((24,18),Image.BOX).save(b,'PNG',optimize=True);print('data:image/png;base64,'+base64.b64encode(b.getvalue()).decode())"
+   ```

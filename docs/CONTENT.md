@@ -58,8 +58,7 @@ Acuan: `docs/mockup/section-3-ajakan.png` dan `docs/mockup/section-3-kaca-pembes
 | `ajakan.subtitle` | MEMBANTU KAMI? | Bagian dari `<h2>` yang sama, biru tua |
 | `ajakan.lensText` | KAMI SEDANG MENYUSUN ARAH GERAK SOSMAS BEM UI 2027 YANG LEBIH ADAPTIF, INKLUSIF SERTA MAMPU MEMBERIKAN KEBERMANFAATAN. TETAPI TENTUNYA, KAMI JUGA BUTUH BANTUAN TEMAN-TEMAN SEKALIAN | Di dalam lensa kaca pembesar, miring, RetroPix |
 | `ajakan.yes` | YES | Scroll ke form lalu fokus ke kolom nama |
-| `ajakan.no` | NO | Menampilkan `ajakan.noMessage` |
-| `ajakan.noMessage` | Yaah... kalau berubah pikiran, form-nya ada di bawah ya! | **Copy sementara.** Perilaku tombol NO belum ada di desain, menunggu client |
+| `ajakan.no` | NO | Tidak bisa dipencet: tombolnya "kabur" ke tempat acak di section setiap diklik, disentuh, atau ditekan lewat keyboard. Tidak ada pesan |
 
 ## 5. Form survei (section 4): `#form`
 
@@ -127,14 +126,14 @@ Desain final, acuan: `docs/mockup/section-5-penutup.png`. Komputer retro di teng
 
 | Kunci | Isi | Catatan |
 |---|---|---|
-| `penutup.title` | Terima Kasih | `<h2>` di layar komputer, font RetroPix |
+| `penutup.title` | Terima Kasih | `<h2>` di layar komputer, font Press Start 2P |
 | `penutup.body` | Telah meluangkan / waktu | Satu item = satu baris |
 | `penutup.salam` | Salam hangat, / #RangkaiAsaBermakna | Satu item = satu baris |
 | `penutup.contact.label` | CONTACT US | Teks tombol (sudah tergambar di `ui-contact.png`; string ini jadi nama aksesibelnya) |
 | `penutup.contact.href` | *(kosong)* | **Menunggu client.** Link tujuan tombol. Selama kosong, tombol tampil sebagai gambar dan tidak bisa diklik |
 | `penutup.kredit` | Font RetroPix oleh Brandon Kleeman, CC BY 3.0 | Atribusi wajib lisensi font, teks kecil di pojok kanan bawah |
 
-Font di mockup layar komputer adalah font pixel mono yang tidak kita punya; di web dipakai RetroPix.
+Teks layar memakai font Press Start 2P, dimiringkan −2° seperti mockup, dan diketik huruf per huruf saat layar komputer masuk layar. Baris panjang tidak dipotong otomatis: kalau teks diganti, usahakan tiap baris ≤ 19 huruf supaya muat di layar HP.
 
 ## 7. Tombol WhatsApp (melayang)
 
@@ -155,7 +154,7 @@ export const site = {
   meta: { title: "…", description: "…", ogImage: "/og.png" },
   hero: { greeting: "HALO,", audience: "TEMAN - TEMAN", images: { langit: …, awan: …, /* dst. */ } },
   kenalan: { title: "…", tim: [{ nama: "…", asal: "…", foto: … }, /* 3 orang */], images: { … } },
-  ajakan: { titleLines: ["…", "…"], subtitle: "…", lensText: "…", yes: "…", no: "…", noMessage: "…", images: { … } },
+  ajakan: { titleLines: ["…", "…"], subtitle: "…", lensText: "…", yes: "…", no: "…", images: { … } },
   form: { srTitle: "…", menu: […], next: "…", steps: […], tentangKamu: { … }, opinimu: { … }, tentangSosmas: { … }, errors: { … }, images: { … } },
   penutup: { title: "…", body: ["…"], salam: ["…"], contact: { label: "…", href: "" }, kredit: { … }, images: { … } },
   whatsapp: { message: "…", label: "…" },

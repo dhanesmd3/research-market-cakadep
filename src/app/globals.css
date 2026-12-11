@@ -6,6 +6,7 @@
   --font-brick: var(--font-nt-brick), "Arial Black", sans-serif;
   /* Teks kecil: isi bubble, label chip, teks pertanyaan, sidebar, NEXT */
   --font-retro: var(--font-retropix), ui-monospace, monospace;
+  --font-press: var(--font-press-start), ui-monospace, monospace;
 }
 
 @theme {
@@ -41,10 +42,10 @@
   /* Awan: fade in dulu, lalu "drift" pelan. Kiri bergerak ke kanan, kanan ke kiri. */
   --animate-awan-kiri:
     awan-fade 1.2s ease-out both,
-    awan-drift-kanan 30s ease-in-out 1.2s infinite alternate;
+    awan-drift-kanan 14s ease-in-out 1.2s infinite alternate;
   --animate-awan-kanan:
     awan-fade 1.2s ease-out both,
-    awan-drift-kiri 30s ease-in-out 1.2s infinite alternate;
+    awan-drift-kiri 14s ease-in-out 1.2s infinite alternate;
   /* "Burst" ala Canva: tiap huruf pop satu per satu. Jeda per huruf diatur di komponen. */
   --animate-huruf: huruf-burst 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
   --animate-vines: vines-sway 3s ease-in-out infinite alternate;
@@ -263,4 +264,149 @@ html {
 body {
   background: #ffffff;
   color: #111111;
+}
+
+/*
+ * Animasi muncul saat di-scroll (sekali jalan, seperti dekatberdampak).
+ * <ScrollReveal /> memberi atribut data-revealed ke elemen [data-reveal] begitu
+ * elemen itu masuk layar, lalu berhenti mengamatinya. Animasi di dalamnya
+ * jalan sekali dan tidak mundur/hilang saat scroll ke atas.
+ * Variabel per elemen (lewat style, helper cssVars):
+ *   --delay  jeda sebelum mulai     --dur  durasi
+ *   --n      jumlah huruf (khusus .reveal-type)
+ * Tanpa JavaScript atau dengan reduced motion: elemen langsung tampil diam.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal-burst,
+  .reveal-approach,
+  .reveal-rise,
+  .reveal-pan,
+  .reveal-fade,
+  .reveal-type {
+    animation-duration: var(--dur, 0.8s);
+    animation-delay: var(--delay, 0s);
+    animation-fill-mode: both;
+    /* Ditahan di frame pertama (tersembunyi) sampai elemennya masuk layar. */
+    animation-play-state: paused;
+  }
+
+  [data-revealed]:is(.reveal-burst, .reveal-approach, .reveal-rise, .reveal-pan, .reveal-fade, .reveal-type),
+  [data-revealed] :is(.reveal-burst, .reveal-approach, .reveal-rise, .reveal-pan, .reveal-fade, .reveal-type) {
+    animation-play-state: running;
+  }
+
+  /* Huruf pop satu per satu, sama seperti "HALO,". */
+  .reveal-burst {
+    --dur: 0.5s;
+    animation-name: reveal-burst;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+
+  /* Mobil datang dari jauh: kecil di kejauhan lalu membesar. */
+  .reveal-approach {
+    --dur: 1.1s;
+    animation-name: reveal-approach;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform-origin: 50% 100%;
+  }
+
+  /* Wajah naik dari kaca mobil. */
+  .reveal-rise {
+    --dur: 0.6s;
+    animation-name: reveal-rise;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+
+  /* Geser dari kiri ke kanan sambil fade in. */
+  .reveal-pan {
+    --dur: 1.1s;
+    animation-name: reveal-pan;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .reveal-fade {
+    --dur: 0.6s;
+    animation-name: reveal-fade;
+    animation-timing-function: ease-out;
+  }
+
+  /* Teks diketik huruf per huruf (font mono, jadi 1 langkah = 1 huruf). */
+  .reveal-type {
+    animation-name: reveal-type;
+    animation-timing-function: steps(var(--n), end);
+  }
+}
+
+@keyframes reveal-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) translateY(25%);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.2) translateY(-4%);
+  }
+  80% {
+    transform: scale(0.94) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes reveal-approach {
+  0% {
+    opacity: 0;
+    transform: translateY(-14%) scale(0.35);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(45%);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-pan {
+  0% {
+    opacity: 0;
+    transform: translateX(-35%);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(30%);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-type {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
 }

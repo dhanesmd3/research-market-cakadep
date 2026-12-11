@@ -22,4 +22,16 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 - Dependency `zod` untuk validasi form.
 - Section 5 penutup: komputer retro berisi "Terima Kasih", tombol CONTACT US (link menunggu client), pohon, kelinci, bunga, tanah batu, dan atribusi font RetroPix.
 - Section 2 menampilkan wajah Faisal, Najwa, dan Neyzha di kaca mobil; bubble berisi nama dan fakultas.
+- Animasi muncul saat di-scroll, sekali jalan dan tetap tampil saat scroll ke atas (tanpa library): mobil section 2 datang mendekat dan wajah naik, huruf "SIAPKAH KALIAN" pop satu per satu, kaca pembesar geser dari kiri sambil fade in, teks layar komputer section 5 diketik huruf per huruf. Mati saat reduced motion.
+- Tombol NO di section 3 kabur ke tempat acak setiap diklik, disentuh, atau ditekan lewat keyboard.
+- Font Press Start 2P (Google Fonts) untuk teks layar komputer section 5, dimiringkan mengikuti komputer.
 - Sidebar form menyala di langkah aktif (4a TENTANG KAMU, 4b/4c OPINIMU, 4d TENTANG SOSMAS), langkah lain redup.
+
+### Diubah
+
+- Awan hero bergerak lebih cepat (drift 30 dtk → 14 dtk).
+- Pohon pink section 2 menempel ke garis batas section 3.
+
+### Dihapus
+
+- Pesan "Yaah... kalau berubah pikiran, form-nya ada di bawah ya!" setelah klik NO (`ajakan.noMessage`).

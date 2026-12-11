@@ -3,6 +3,7 @@ import { Kenalan } from "@/components/sections/Kenalan";
 import { Ajakan } from "@/components/sections/Ajakan";
 import { FormSurvei } from "@/components/sections/FormSurvei";
 import { Penutup } from "@/components/sections/Penutup";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export default function Home() {
   return (
@@ -15,6 +16,8 @@ export default function Home() {
       <Ajakan />
       <FormSurvei />
       <Penutup />
+      {/* Menjalankan animasi .reveal-* saat elemennya masuk layar. */}
+      <ScrollReveal />
     </main>
   );
 }

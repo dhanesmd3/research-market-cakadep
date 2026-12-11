@@ -97,9 +97,8 @@ export const site = {
     lensText:
       "KAMI SEDANG MENYUSUN ARAH GERAK SOSMAS BEM UI 2027 YANG LEBIH ADAPTIF, INKLUSIF SERTA MAMPU MEMBERIKAN KEBERMANFAATAN. TETAPI TENTUNYA, KAMI JUGA BUTUH BANTUAN TEMAN-TEMAN SEKALIAN",
     yes: "YES",
+    /** Tombol NO "kabur" setiap mau dipencet (AjakanActions.tsx). */
     no: "NO",
-    /** Muncul setelah klik NO. Teks sementara, belum ada di desain. */
-    noMessage: "Yaah... kalau berubah pikiran, form-nya ada di bawah ya!",
     images: {
       latar: img("/assets/ajakan-latar.png", 1503, 705),
       awanKiri: img("/assets/ajakan-awan-kiri.png", 620, 167),

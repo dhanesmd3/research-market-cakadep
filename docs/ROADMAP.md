@@ -30,6 +30,8 @@ Setiap fase diakhiri dengan commit (oleh pemilik repo) dan, kalau relevan, demo 
 - [ ] ~~Percakapan~~ dan ~~word cloud~~: tidak ada di desain baru, menunggu keputusan client
 - [x] Penutup / section 5 (komputer retro + taman, atribusi font RetroPix). Link CONTACT US menunggu client
 - [x] Sidebar form: langkah aktif menyala, langkah lain redup
+- [x] Animasi muncul saat di-scroll (sekali jalan) di section 2, 3, 5
+- [x] Tombol NO kabur saat mau dipencet
 - [ ] Tombol WhatsApp (belum ada di desain)
 - [ ] Kursor kotak (desktop saja)
 - [ ] Cek responsive di 360, 390, 768, 1024, 1440

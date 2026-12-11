@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
 import { Deco, PixelImage } from "@/components/ui/PixelImage";
+import { cssVars } from "@/lib/css-vars";
 
 const { penutup } = site;
 const img = penutup.images;
@@ -16,6 +17,35 @@ function Strip({ src, className }: { src: string; className: string }) {
 }
 
 /**
+ * Teks layar diketik huruf per huruf saat layar komputer masuk layar
+ * (sekali jalan, lihat .reveal-type di globals.css). Baris diketik berurutan.
+ */
+const TYPE_START_S = 0.2; // jeda sebelum huruf pertama
+const TYPE_CHAR_S = 0.045; // waktu per huruf
+const TYPE_GAP_S = 0.15; // jeda antar baris
+const SCREEN_LINES = [penutup.title, ...penutup.body, ...penutup.salam];
+const typeTimings = SCREEN_LINES.reduce<{ delay: number; dur: number }[]>((acc, line) => {
+  const prev = acc.at(-1);
+  const delay = prev ? prev.delay + prev.dur + TYPE_GAP_S : TYPE_START_S;
+  return [...acc, { delay, dur: line.length * TYPE_CHAR_S }];
+}, []);
+
+/** Satu baris teks layar dengan efek ketik. `index` = urutan di SCREEN_LINES. */
+function TypedLine({ text, index }: { text: string; index: number }) {
+  const { delay, dur } = typeTimings[index];
+  return (
+    <span className="block">
+      <span
+        style={cssVars({ "--n": text.length, "--delay": `${delay}s`, "--dur": `${dur}s` })}
+        className="reveal-type inline-block whitespace-nowrap"
+      >
+        {text}
+      </span>
+    </span>
+  );
+}
+
+/**
  * Section 5, penutup. Acuan: docs/mockup/section-5-penutup.png
  *
  * - md ke atas: kanvas rasio mockup (1366 × 655), posisi dalam persen.
@@ -23,6 +53,7 @@ function Strip({ src, className }: { src: string; className: string }) {
  *   bintang kanan disembunyikan supaya tidak bertumpuk.
  * Komputer sengaja terpotong di bawah (keyboard) dan bintangnya menjorok ke atas,
  * menimpa jendela form. Bagian yang keluar dipotong oleh overflow-clip di <main>.
+ * Teks layar memakai font Press Start 2P (mono, sesuai mockup), miring −2°.
  */
 export function Penutup() {
   const { contact, kredit } = penutup;
@@ -78,22 +109,22 @@ export function Penutup() {
       <div className="@container absolute top-[10%] left-[-8%] aspect-[1011/845] w-full md:top-[-4.7%] md:left-[3.6%] md:w-[73.3%]">
         <PixelImage image={img.komputer} className="absolute inset-0 h-auto w-full" />
 
-        <div className="absolute top-[17.8%] left-[31.7%] flex h-[40.8%] w-[48.5%] flex-col items-center justify-center gap-[1.6cqw] text-center font-retro text-black">
-          <h2 id="penutup-title" className="text-[6.4cqw] leading-none">
-            {penutup.title}
+        {/* Isi layar: font Press Start 2P, dimiringkan mengikuti layar komputer (seperti mockup). */}
+        <div
+          data-reveal
+          className="absolute top-[17.8%] left-[31.7%] flex h-[40.8%] w-[48.5%] -rotate-2 flex-col items-center justify-center gap-[2.2cqw] text-center font-press text-black"
+        >
+          <h2 id="penutup-title" className="text-[3.8cqw] leading-none md:text-[3.6cqw]">
+            <TypedLine text={penutup.title} index={0} />
           </h2>
-          <p className="text-[3.6cqw] leading-[1.15]">
-            {penutup.body.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
+          <p className="text-[2.25cqw] leading-[1.6] md:text-[2.15cqw]">
+            {penutup.body.map((line, i) => (
+              <TypedLine key={line} text={line} index={1 + i} />
             ))}
           </p>
-          <p className="mt-[1cqw] text-[3.6cqw] leading-[1.15]">
-            {penutup.salam.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
+          <p className="mt-[0.8cqw] text-[2.25cqw] leading-[1.6] md:text-[2.15cqw]">
+            {penutup.salam.map((line, i) => (
+              <TypedLine key={line} text={line} index={1 + penutup.body.length + i} />
             ))}
           </p>
         </div>

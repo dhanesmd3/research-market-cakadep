@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { site } from "@/content/site";
 import { Deco, PixelImage } from "@/components/ui/PixelImage";
+import { cssVars } from "@/lib/css-vars";
 
 const { kenalan } = site;
 const img = kenalan.images;
@@ -15,12 +16,19 @@ const BUBBLE_POS = [
   "top-[43%] left-[6%] md:top-[39.2%] md:left-[67.1%] md:w-[22.7%] md:aspect-[185/62]",
 ] as const;
 
+/** Kotak mobil. Dipakai 2×: gambar mobil, dan lapisan wajah di atas bubble. */
+const CAR_BOX =
+  "absolute bottom-0 left-[7.5%] aspect-[680/544] w-[85%] md:top-[25.6%] md:bottom-auto md:left-[25%] md:w-[48.4%]";
+
 /** Posisi wajah, relatif terhadap kotak mobil: [kiri, tengah, kanan]. */
 const FACE_POS = [
   "top-[0.9%] left-[11.1%] w-[25.3%]",
   "top-[-1.7%] left-[37.2%] w-[22.8%]",
   "top-[6.2%] left-[61.8%] w-[24.8%]",
 ] as const;
+
+/** Animasi muncul (globals.css): mobil datang dulu, lalu wajah naik satu per satu dari kiri. */
+const faceDelay = (i: number) => cssVars({ "--delay": `${0.75 + i * 0.18}s` });
 
 /**
  * Section 2. Acuan: docs/mockup/section-2-kenalan-baru.png
@@ -29,6 +37,7 @@ const FACE_POS = [
  * - HP: kanvas 9:16, mobil di bawah, bubble bertumpuk di atasnya.
  * Judul & bintang sengaja menjorok ke atas, menimpa tanah hero (seperti mockup).
  * Urutan tumpukan: mobil < bubble < wajah (wajah menutupi ujung bubble).
+ * Animasi muncul saat di-scroll (sekali): mobil mendekat, lalu wajah naik satu per satu.
  */
 export function Kenalan() {
   return (
@@ -61,31 +70,19 @@ export function Kenalan() {
         className="top-[12%] right-[2%] w-[24%] md:top-[13.1%] md:right-auto md:left-[82.6%] md:w-[15.3%]"
       />
 
-      {/* Pohon pink di kiri-kanan */}
+      {/* Pohon pink di kiri-kanan, menempel ke garis bawah section (awan section 3). */}
       <Deco
         image={img.pohonKiri}
-        className="bottom-0 left-[-14%] w-[55%] md:top-[37.3%] md:bottom-auto md:left-[-0.37%] md:w-[30.9%]"
+        className="bottom-0 left-[-14%] w-[55%] md:left-[-0.37%] md:w-[30.9%]"
       />
       <Deco
         image={img.pohonKanan}
-        className="right-[-14%] bottom-0 w-[56%] md:top-[37.3%] md:right-auto md:bottom-auto md:left-[68.4%] md:w-[31.8%]"
+        className="right-[-14%] bottom-0 w-[56%] md:right-auto md:left-[68.4%] md:w-[31.8%]"
       />
 
-      {/* Mobil + wajah di kaca. Tanpa z-index supaya wajah bisa naik di atas bubble. */}
-      <div className="absolute bottom-0 left-[7.5%] aspect-[680/544] w-[85%] md:top-[25.6%] md:bottom-auto md:left-[25%] md:w-[48.4%]">
+      {/* Mobil. Animasi: datang dari jauh (membesar) saat masuk layar. */}
+      <div data-reveal className={`reveal-approach ${CAR_BOX}`}>
         <PixelImage image={img.mobil} className="absolute inset-0 h-auto w-full" />
-        {kenalan.tim.map((orang, i) => (
-          <Image
-            key={orang.nama}
-            src={orang.foto.src}
-            width={orang.foto.width}
-            height={orang.foto.height}
-            alt={`Foto ${orang.nama}`}
-            sizes="(min-width: 768px) 13vw, 22vw"
-            draggable={false}
-            className={`absolute z-20 h-auto select-none ${FACE_POS[i]}`}
-          />
-        ))}
       </div>
 
       {/* Judul (gambar berisi teks; teksnya jadi alt) */}
@@ -109,6 +106,26 @@ export function Kenalan() {
           </p>
         </div>
       ))}
+
+      {/*
+        Wajah di kaca mobil. Kotaknya kembar dengan kotak mobil dan ikut animasi
+        yang sama, tapi dipisah supaya bisa di atas bubble (mobil di bawah bubble).
+      */}
+      <div data-reveal className={`reveal-approach z-20 ${CAR_BOX}`}>
+        {kenalan.tim.map((orang, i) => (
+          <Image
+            key={orang.nama}
+            src={orang.foto.src}
+            width={orang.foto.width}
+            height={orang.foto.height}
+            alt={`Foto ${orang.nama}`}
+            sizes="(min-width: 768px) 13vw, 22vw"
+            draggable={false}
+            style={faceDelay(i)}
+            className={`reveal-rise absolute h-auto select-none ${FACE_POS[i]}`}
+          />
+        ))}
+      </div>
     </section>
   );
 }

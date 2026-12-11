@@ -63,9 +63,11 @@ Warna lain di hero (merah label, kuning tanda seru, hijau semak) sudah ada di ga
 
 Ukuran judul memakai unit `cqw`, jadi ikut lebar grup judul, bukan breakpoint.
 
-**Teks kecil pixel:** RetroPix (`next/font/local`, `src/app/fonts/retropix/retropix.otf`), kelas `font-retro`. Dipakai untuk bubble section 2, teks lensa section 3, chip fakultas, input nama, isi pertanyaan, caption skala, label sidebar, NEXT, dan teks layar komputer section 5 (mockup memakai font pixel mono yang tidak tersedia). Lisensi CC BY 3.0, wajib atribusi (`ASSETS.md` §4).
+**Teks kecil pixel:** RetroPix (`next/font/local`, `src/app/fonts/retropix/retropix.otf`), kelas `font-retro`. Dipakai untuk bubble section 2, teks lensa section 3, chip fakultas, input nama, isi pertanyaan, caption skala, label sidebar, dan NEXT. Lisensi CC BY 3.0, wajib atribusi (`ASSETS.md` §4).
 
 NT Brick Sans juga dipakai untuk judul section 3, tombol YES/NO, judul pertanyaan form, angkatan, dan angka skala.
+
+**Layar komputer section 5:** Press Start 2P (Google Fonts lewat `next/font/google`, di-host sendiri), kelas `font-press`. Font mono, jadi efek ketik pas 1 langkah = 1 huruf. Teks dimiringkan −2° mengikuti layar komputer di mockup.
 
 **Unit di form (`--r`):** satu `--r` = satu piksel kanvas mockup (lebar kanvas 842). Di desktop `--r = 100cqw / 842`, jadi seluruh isi kanvas ikut skala jendela. Di HP `--r` tetap (0,78 px; `sm` 0,95 px; `md` 1,05 px). Helper: `r(n)` di `src/components/form/units.ts`.
 
@@ -166,8 +168,8 @@ Kotak 48 px dengan border titik-titik hitam dan titik tengah, mengikuti kursor. 
 | Elemen | Animasi | Durasi |
 |---|---|---|
 | "HALO," di hero (`animate-huruf`) | **Burst** (istilah Canva): huruf pop satu per satu, dari kecil → sedikit kebesaran → ukuran normal. Mulai 0,3 dtk, jeda 90 ms antarhuruf. Sekali saat halaman dibuka | 0,5 dtk per huruf |
-| Awan kiri di hero (`animate-awan-kiri`) | Fade in, lalu **drift** pelan ke kanan sejauh 8% lebar awan, lalu kembali | fade 1,2 dtk, drift 30 dtk bolak-balik |
-| Awan kanan di hero (`animate-awan-kanan`) | Fade in, lalu **drift** pelan ke kiri sejauh 8% lebar awan, lalu kembali | fade 1,2 dtk, drift 30 dtk bolak-balik |
+| Awan kiri di hero (`animate-awan-kiri`) | Fade in, lalu **drift** pelan ke kanan sejauh 8% lebar awan, lalu kembali | fade 1,2 dtk, drift 14 dtk bolak-balik |
+| Awan kanan di hero (`animate-awan-kanan`) | Fade in, lalu **drift** pelan ke kiri sejauh 8% lebar awan, lalu kembali | fade 1,2 dtk, drift 14 dtk bolak-balik |
 | Vines di hero (`animate-vines`) | Bergoyang ±3° dari titik atas | 3 dtk, bolak-balik |
 | Tanda seru di hero (`animate-seru`) | Diam, lalu "boing" goyang + membesar sedikit. Patah-patah (`steps`) biar terasa 8-bit | 2,6 dtk loop |
 | Tombol YES | Scroll halus ke form lalu fokus ke kolom nama (`scroll-behavior: smooth`, jadi `auto` saat reduced motion) | ±0,4 dtk |
@@ -176,6 +178,25 @@ Kotak 48 px dengan border titik-titik hitam dan titik tengah, mengikuti kursor. 
 | Bendera kotak surat | Turun lalu naik saat terkirim | 0,7 dtk, easing memantul |
 | Kata baru | `pop` | 0,8 dtk |
 | Error input | Getar horizontal 3× | 0,3 dtk |
+
+### Animasi muncul saat di-scroll (section 2, 3, 5)
+
+Jalan **sekali** saat elemennya masuk layar ketika scroll ke bawah, lalu tetap tampil; scroll ke atas tidak membuatnya mundur atau hilang (seperti dekatberdampak). `ScrollReveal` (`src/components/ui/ScrollReveal.tsx`, IntersectionObserver) memberi atribut `data-revealed` ke elemen `[data-reveal]` saat ±15% bagiannya sudah naik melewati 12% bawah layar, lalu berhenti mengamatinya. Animasinya CSS biasa berbasis waktu (`.reveal-*` di `globals.css`) yang ditahan di frame pertama (`animation-play-state: paused`) sampai elemen itu ter-reveal. Jeda/durasi per elemen lewat `--delay` / `--dur` (helper `cssVars()` di `src/lib/css-vars.ts`).
+
+| Elemen | Pemicu `data-reveal` | Kelas | Animasi | Durasi |
+|---|---|---|---|---|
+| Mobil section 2 | kotak mobil | `reveal-approach` | Datang dari jauh: kecil (35%) & agak naik → ukuran normal, sambil fade in | 1,1 dtk |
+| Wajah di kaca mobil | lapisan wajah (kotak kembar mobil, ikut animasi mobil) | `reveal-rise` | Naik 45% sambil fade in, kiri → tengah → kanan | 0,6 dtk, mulai 0,75 dtk, jeda 0,18 dtk |
+| "SIAPKAH KALIAN" | `<h2>` | `reveal-burst` | Burst seperti "HALO,": huruf pop satu per satu | 0,5 dtk per huruf, jeda 80 ms |
+| "MEMBANTU KAMI?" | `<h2>` | `reveal-fade` | Naik sedikit sambil fade in, setelah huruf terakhir | 0,6 dtk |
+| Kaca pembesar | kaca pembesar | `reveal-pan` | Geser dari kiri (−35%) ke posisinya sambil fade in | 1,1 dtk |
+| Teks layar komputer section 5 | kotak teks layar | `reveal-type` | Diketik huruf per huruf (`steps()`, font mono), baris berurutan | 45 ms per huruf, jeda 0,15 dtk antar baris |
+
+Tanpa JavaScript (`@media (scripting: enabled)`) dan saat reduced motion, elemen langsung tampil diam.
+
+### Tombol NO (section 3)
+
+Tidak bisa dipencet: setiap diklik (mouse), disentuh (HP), atau ditekan lewat keyboard, tombol "kabur" ke posisi acak di bagian section 3 yang sedang terlihat. Posisinya selalu jauh dari pointer dan tidak menimpa tombol YES, judul, atau elemen bertanda `data-dodge-avoid` (teks lensa). Pindahnya pakai transisi 0,3 dtk (instan saat reduced motion). Ukuran layar berubah → kembali ke tempat asal. Kode: `AjakanActions.tsx`.
 
 Semua animasi dimatikan pada `prefers-reduced-motion: reduce`. Konten tetap tampil di posisi akhirnya.
 

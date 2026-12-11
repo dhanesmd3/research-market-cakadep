@@ -115,7 +115,8 @@ Jangan pakai trik menambah elemen tak terlihat untuk mengakali export, karena it
 | Font | File | Dipakai untuk | Lisensi |
 |---|---|---|---|
 | NT Brick Sans (Nurrontype, 2022) | `src/app/fonts/nt-brick-sans.ttf` | Judul dan angka: "HALO,", "TEMAN - TEMAN", "SIAPKAH KALIAN", YES/NO, judul pertanyaan form, angkatan, angka skala | ⚠️ **Belum ada bukti lisensi web.** Metadata font menandai embedding terbatas (`fsType` 4). Pemilik repo sedang mencari versi berlisensi; ganti file-nya di path yang sama, tidak perlu ubah kode |
-| RetroPix (Brandon Kleeman) | `src/app/fonts/retropix/retropix.otf` | Teks kecil: bubble section 2, teks lensa, chip fakultas, input nama, isi pertanyaan, caption skala, label sidebar, NEXT, teks layar komputer section 5 | CC BY 3.0. **Wajib atribusi** (nama pembuat + link lisensi) di halaman: sudah ada di pojok kanan bawah section 5 (`penutup.kredit`). `license.txt` dan `readme.txt` harus tetap ikut di folder font |
+| RetroPix (Brandon Kleeman) | `src/app/fonts/retropix/retropix.otf` | Teks kecil: bubble section 2, teks lensa, chip fakultas, input nama, isi pertanyaan, caption skala, label sidebar, NEXT | CC BY 3.0. **Wajib atribusi** (nama pembuat + link lisensi) di halaman: sudah ada di pojok kanan bawah section 5 (`penutup.kredit`). `license.txt` dan `readme.txt` harus tetap ikut di folder font |
+| Press Start 2P (CodeMan38) | Google Fonts, lewat `next/font/google` (file di-host sendiri saat build) | Teks layar komputer section 5 | SIL Open Font License 1.1. Tidak wajib atribusi di halaman |
 
 ## 5. Efek dither / halftone
 

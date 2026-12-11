@@ -1,10 +1,20 @@
 import { site } from "@/content/site";
 import { Deco, PixelImage } from "@/components/ui/PixelImage";
 import { Sparkle } from "@/components/ui/Sparkle";
+import { cssVars } from "@/lib/css-vars";
 import { AjakanActions } from "./AjakanActions";
 
 const { ajakan } = site;
 const img = ajakan.images;
+
+/**
+ * Animasi muncul saat judul masuk layar (globals.css): huruf "SIAPKAH KALIAN"
+ * pop satu per satu seperti "HALO," di hero, lalu "MEMBANTU KAMI?" menyusul.
+ */
+const BURST_STEP_S = 0.08;
+const TITLE_LETTERS = ajakan.titleLines.join("").length;
+const burstDelay = (i: number) => cssVars({ "--delay": `${i * BURST_STEP_S}s` });
+const subtitleDelay = cssVars({ "--delay": `${TITLE_LETTERS * BURST_STEP_S + 0.25}s` });
 
 /**
  * Section 3. Acuan: docs/mockup/section-3-ajakan.png & docs/mockup/halaman-penuh.png
@@ -37,20 +47,37 @@ export function Ajakan() {
 
       {/* Judul */}
       <div className="absolute top-[7%] left-0 w-full text-center md:top-[11.1%] md:left-[49.4%] md:w-auto md:text-left">
-        <h2
-          id="ajakan-title"
-          className="font-brick leading-none font-normal"
-        >
-          {ajakan.titleLines.map((line) => (
+        <h2 id="ajakan-title" data-reveal className="font-brick leading-none font-normal">
+          {/* Huruf dipecah supaya bisa pop satu per satu; pembaca layar membaca teks utuh. */}
+          <span aria-hidden>
+            {ajakan.titleLines.map((line, li) => {
+              const offset = ajakan.titleLines.slice(0, li).join("").length;
+              return (
+                <span
+                  key={line}
+                  className="block text-[15cqw] text-white [-webkit-text-stroke:0.2em_var(--color-ajakan-title-stroke)] [paint-order:stroke_fill] md:text-[6.7cqw] md:leading-[1.25]"
+                >
+                  {Array.from(line).map((char, ci) => (
+                    <span
+                      key={ci}
+                      style={burstDelay(offset + ci)}
+                      className="reveal-burst inline-block"
+                    >
+                      {char}
+                    </span>
+                  ))}
+                </span>
+              );
+            })}
             <span
-              key={line}
-              className="block text-[15cqw] text-white [-webkit-text-stroke:0.2em_var(--color-ajakan-title-stroke)] [paint-order:stroke_fill] md:text-[6.7cqw] md:leading-[1.25]"
+              style={subtitleDelay}
+              className="reveal-fade mt-[2cqw] block text-[7.4cqw] text-ajakan-blue md:mt-[0.6cqw] md:ml-[1.5cqw] md:text-[3.11cqw]"
             >
-              {line}
+              {ajakan.subtitle}
             </span>
-          ))}
-          <span className="mt-[2cqw] block text-[7.4cqw] text-ajakan-blue md:mt-[0.6cqw] md:ml-[1.5cqw] md:text-[3.11cqw]">
-            {ajakan.subtitle}
+          </span>
+          <span className="sr-only">
+            {[...ajakan.titleLines, ajakan.subtitle].join(" ")}
           </span>
         </h2>
       </div>
@@ -64,10 +91,17 @@ export function Ajakan() {
         <AjakanActions />
       </div>
 
-      {/* Kaca pembesar + teks di lensanya */}
-      <div className="@container pointer-events-none absolute top-[43%] left-[-22%] aspect-[905/1114] w-[120%] md:top-[-17.9%] md:left-[-15.08%] md:w-[64.27%]">
+      {/* Kaca pembesar + teks di lensanya. Animasi: geser dari kiri sambil fade in saat masuk layar. */}
+      <div
+        data-reveal
+        className="@container reveal-pan pointer-events-none absolute top-[43%] left-[-22%] aspect-[905/1114] w-[120%] md:top-[-17.9%] md:left-[-15.08%] md:w-[64.27%]"
+      >
         <PixelImage image={img.kacaPembesar} className="absolute inset-0 size-full" />
-        <p className="absolute top-[44%] left-[59%] w-[44%] -translate-x-1/2 -translate-y-1/2 rotate-[18deg] text-center font-retro text-[2.9cqw] leading-[1.3] tracking-[0.04em] text-white text-outline [--oc:#0a3d7a] [--ow:0.22cqw] md:w-[40%] md:text-[2.75cqw]">
+        {/* data-dodge-avoid: tombol NO yang kabur tidak boleh menutupi teks ini. */}
+        <p
+          data-dodge-avoid
+          className="absolute top-[44%] left-[59%] w-[44%] -translate-x-1/2 -translate-y-1/2 rotate-[18deg] text-center font-retro text-[2.9cqw] leading-[1.3] tracking-[0.04em] text-white text-outline [--oc:#0a3d7a] [--ow:0.22cqw] md:w-[40%] md:text-[2.75cqw]"
+        >
           {ajakan.lensText}
         </p>
       </div>

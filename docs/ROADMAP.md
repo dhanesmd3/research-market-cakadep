@@ -25,7 +25,8 @@ Setiap fase diakhiri dengan commit (oleh pemilik repo) dan, kalau relevan, demo 
 - [x] Kenalan / section 2 (mobil, lampu, 3 bubble). Isi bubble menunggu client
 - [x] Ajakan / section 3 (SIAPKAH KALIAN, YES/NO, kaca pembesar)
 - [x] Form / section 4 jendela Paint: langkah 4a (nama, fakultas, angkatan) dan 4b (2 skala 1–5) dengan validasi Zod di client
-- [ ] Form langkah 4c "Tentang Sosmas" (menunggu desain)
+- [x] Form halaman 4c (Opinimu lanjutan, pilihan ganda) dan 4d (Tentang Sosmas)
+- [ ] Form halaman 4e (menunggu desain)
 - [ ] ~~Percakapan~~ dan ~~word cloud~~: tidak ada di desain baru, menunggu keputusan client
 - [ ] Footer + tombol WhatsApp
 - [ ] Kursor kotak (desktop saja)
@@ -37,7 +38,7 @@ Setiap fase diakhiri dengan commit (oleh pemilik repo) dan, kalau relevan, demo 
 - [ ] `apps-script/Code.gs`: `setupSheet`, `doPost`, `submit_`, `words_`, `testSubmit`
 - [ ] Sheets **dev** di akun developer, jalankan `setupSheet`, deploy Web App
 - [ ] `src/lib/schema.ts` (skema client 4a/4b sudah) + `src/lib/sheets.ts`
-- [ ] Kolom Sheets untuk field baru: nama, fakultas, angkatan, 2 skala (tambah di kanan)
+- [ ] Kolom Sheets untuk field baru: nama, fakultas, angkatan, 3 skala, 3 pilihan ganda (tambah di kanan)
 - [ ] `POST /api/submit` (validasi, honeypot, waktu isi, device, rate limit)
 - [ ] `GET /api/words` (cache)
 - [ ] Semua state form (`FORM.md` §3) dan pesan error (`FORM.md` §4)

@@ -63,7 +63,7 @@ Acuan: `docs/mockup/section-3-ajakan.png` dan `docs/mockup/section-3-kaca-pembes
 
 ## 5. Form survei (section 4): `#form`
 
-Bentuknya jendela Paint jadul. Satu section berisi beberapa langkah (4a → 4b → 4c) yang diganti di tempat, tidak pindah halaman. Acuan: `docs/mockup/section-4a-form-tentang-kamu.png`, `section-4a-fakultas-zoom.png`, `section-4b-form-opinimu.png`. Field, validasi, dan pesan error ada di `FORM.md`.
+Bentuknya jendela Paint jadul. Satu section berisi lima halaman (4a → 4b → 4c → 4d → 4e) yang diganti di tempat, tidak pindah halaman. Sidebar punya tiga langkah: Tentang kamu (4a), Opinimu (4b, 4c), Tentang Sosmas (4d, 4e). Acuan: `docs/mockup/section-4a-form-tentang-kamu.png`, `section-4a-fakultas-zoom.png`, `section-4b-form-opinimu.png`, `section-4c-form-opinimu-lanjutan.png`, `section-4d-form-tentang-sosmas.png`. Field, validasi, dan pesan error ada di `FORM.md`.
 
 | Kunci | Isi |
 |---|---|
@@ -90,11 +90,30 @@ Bentuknya jendela Paint jadul. Satu section berisi beberapa langkah (4a → 4b �
 | `questions[0]` | **01. MENURUT KAMU,** SEBERAPA PENTING KEGIATAN SOSIAL MASYARAKAT BAGI IKM UI DAN MASYARAKAT? Skala 1–5: SANGAT TIDAK PENTING → SANGAT PENTING |
 | `questions[1]` | **02. SEBERAPA TERTARIK** KAMU UNTUK MENGIKUTI KEGIATAN SOSIAL MASYARAKAT? Skala 1–5: SANGAT TIDAK TERTARIK → SANGAT TERTARIK |
 
-### 4c. Tentang Sosmas (`form.tentangSosmas`)
+### 4c. Opinimu lanjutan (`form.opinimuLanjutan`)
 
-Desain belum ada. Sementara tampil `[BAGIAN TENTANG SOSMAS MENUNGGU DESAIN]`.
+Pilihan ganda (kotak centang). Catatan dalam kurung tampil kuning di pertanyaan putih.
 
-> Word cloud dan pesan sukses versi lama belum ada di desain baru. Copy-nya ditambahkan lagi setelah desain 4c dan halaman terima kasih dikirim.
+| Kunci | Isi |
+|---|---|
+| `questions[0]` | **03. JENIS KEGIATAN SOSIAL** APA YANG PALING MENARIK BAGI ANDA? *(BOLEH MEMILIH LEBIH DARI SATU JAWABAN)* |
+| `questions[0].options` | VOLUNTEERING, AKSI KEBENCANAAN, DONASI, SEMINAR, ONLINE CAMPAIGN |
+| `questions[1]` | **04. DARI BEBERAPA** ISU SOSIAL UTAMA BERIKUT, ISU APA SAJA YANG ANDA IKUTI AKHIR-AKHIR INI? |
+| `questions[1].options` | PENDIDIKAN, INKLUSIVITAS, KESEHATAN, EKONOMI, HAK ATAS KOTA, KEBENCANAAN |
+
+### 4d. Tentang Sosmas (`form.tentangSosmas`)
+
+| Kunci | Isi |
+|---|---|
+| `tahu` | **01. SEBERAPA TAHU** KAMU MENGENAI DEPARTEMEN SOSIAL MASYARAKAT BEM UI? Skala 1–5: SANGAT TIDAK TAHU → SANGAT TAHU |
+| `proker` | **02. DIANTARA PROGRAM KERJA** DAN KEGIATAN BERIKUT, MANA SAJAKAH YANG ANDA KETAHUI? (DAPAT MEMILIH LEBIH DARI SATU JAWABAN) |
+| `proker.options` | GERAKAN UI MENGAJAR, RUMAH BELAJAR BEM UI, UI UNTUK SEKITAR, SOSMAS AGENT |
+
+### 4e. Penutup (`form.penutup`)
+
+Desain belum ada (file mockup yang dikirim kosong). Sementara tampil `[BAGIAN 4E MENUNGGU DESAIN]`.
+
+> Word cloud dan pesan sukses versi lama belum ada di desain baru. Copy-nya ditambahkan lagi setelah desain 4e dan halaman terima kasih dikirim.
 
 ## 6. Footer
 

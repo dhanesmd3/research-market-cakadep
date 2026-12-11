@@ -43,7 +43,7 @@ Warna lain di hero (merah label, kuning tanda seru, hijau semak) sudah ada di ga
 | `--color-ajakan-blue` | `#0137B0` | "MEMBANTU KAMI?" |
 | `--color-ajakan-yes` / `--color-ajakan-no` | `#258119` / `#B00B01` | Teks tombol YES / NO |
 | `--color-form-canvas` | `#7BA79B` | Kanvas Paint, tampil sebelum lanskap dimuat |
-| `--color-form-dim` | `rgb(42 68 61 / .53)` | Lapisan redup di atas lanskap (langkah 4a, 4c) |
+| `--color-form-dim` | `rgb(42 68 61 / .53)` | Lapisan redup di atas lanskap (halaman 4a dan placeholder 4e) |
 | `--color-form-shadow` | `#06327D` | Bayangan judul pertanyaan putih |
 | `--color-form-text-shadow` | `#1B4782` | Outline teks pertanyaan putih |
 | `--color-form-blue` | `#0137B0` | Pertanyaan 2 di 4b |
@@ -119,7 +119,8 @@ Di HP, saat input fokus dan keyboard terbuka, tombol WA disembunyikan supaya tid
 | `AjakanActions` | `src/components/sections/AjakanActions.tsx` | Tombol YES/NO memakai `pixel-box` (9-slice `ui-tombol.png`) |
 | `ChoiceChips` | `src/components/form/ChoiceChips.tsx` | Radio group. Varian `chip` (gambar tombol fakultas dari `form.tentangKamu.fakultas.images`, rasio 126 × 43,5; kalau gambarnya belum ada, pakai pil CSS `pixel-pill` dengan rasio sama) dan `box` (kotak putih, angkatan). Terpilih: outline kuning + naik 2 px; yang lain jadi 60% |
 | `ScaleSlider` | `src/components/form/ScaleSlider.tsx` | `input[type=range]` 1–5, jempolnya `form-berlian.png`. Angka bisa diklik. Belum dianggap terisi sampai disentuh |
-| `NextArrow` | `src/components/form/NextArrow.tsx` | Panah pixel kuning SVG. Di 4b ukurannya 70% supaya tidak menabrak caption skala |
+| `CheckboxGroup` | `src/components/form/CheckboxGroup.tsx` | Pilihan ganda: kotak putih bergaris hitam + bayangan dalam ala Win95, centang pixel SVG, kuning saat dicentang. Layout `flow` (baris rata tengah, 4c no. 03) atau grid N kolom (4c no. 04, 4d no. 02). Di HP grid jadi 2 kolom |
+| `NextArrow` | `src/components/form/NextArrow.tsx` | Panah pixel kuning SVG. Di 4b–4d ukurannya 70% supaya tidak menabrak isi kanvas |
 | `FieldError` | `src/components/form/ChoiceChips.tsx` | Tinggi dicadangkan supaya layout tidak loncat saat error muncul |
 
 Utilitas CSS di `globals.css`: `text-outline` (outline 8 arah lewat `--ow`/`--oc`), `pixel-pill` (sudut berundak lewat `--u`), `pixel-box` (`--bw`), `win-raised` / `win-sunken` (bevel Win95), `.scale-range`.

@@ -154,9 +154,60 @@ export const site = {
       ],
     },
 
-    /** 4c: Tentang sosmas. Desain menyusul. */
+    /** 4c: Opinimu (lanjutan). Pilihan ganda, boleh lebih dari satu. */
+    opinimuLanjutan: {
+      questions: [
+        {
+          id: "jenisKegiatan",
+          heading: "03. JENIS KEGIATAN SOSIAL",
+          text: "APA YANG PALING MENARIK BAGI ANDA?",
+          note: "(BOLEH MEMILIH LEBIH DARI SATU JAWABAN)",
+          options: ["VOLUNTEERING", "AKSI KEBENCANAAN", "DONASI", "SEMINAR", "ONLINE CAMPAIGN"],
+        },
+        {
+          id: "isuSosial",
+          heading: "04. DARI BEBERAPA",
+          text: "ISU SOSIAL UTAMA BERIKUT, ISU APA SAJA YANG ANDA IKUTI AKHIR-AKHIR INI?",
+          note: "",
+          options: ["PENDIDIKAN", "INKLUSIVITAS", "KESEHATAN", "EKONOMI", "HAK ATAS KOTA", "KEBENCANAAN"],
+        },
+      ],
+    },
+
+    /** 4d: Tentang Sosmas. */
     tentangSosmas: {
-      placeholder: "[BAGIAN TENTANG SOSMAS MENUNGGU DESAIN]",
+      tahu: {
+        id: "tahuSosmas",
+        heading: "01. SEBERAPA TAHU",
+        text: "KAMU MENGENAI DEPARTEMEN SOSIAL MASYARAKAT BEM UI?",
+        minLabel: "SANGAT TIDAK TAHU",
+        maxLabel: "SANGAT TAHU",
+      },
+      proker: {
+        id: "prokerDiketahui",
+        heading: "02. DIANTARA PROGRAM KERJA",
+        text: "DAN KEGIATAN BERIKUT, MANA SAJAKAH YANG ANDA KETAHUI?",
+        note: "(DAPAT MEMILIH LEBIH DARI SATU JAWABAN)",
+        options: ["GERAKAN UI MENGAJAR", "RUMAH BELAJAR BEM UI", "UI UNTUK SEKITAR", "SOSMAS AGENT"],
+      },
+    },
+
+    /** Setelah jawaban terkirim (desain belum ada, copy sementara). */
+    selesai: {
+      title: "TERIMA KASIH!",
+      body: "Jawabanmu sudah kami terima. Makasih sudah bantu menyusun arah gerak Sosmas BEM UI 2027!",
+    },
+
+    /** Tombol NEXT di halaman terakhir (4d) mengirim jawaban. */
+    sending: "MENGIRIM...",
+    /** Label field jebakan bot (tidak terlihat, hanya untuk jaga-jaga pembaca layar). */
+    honeypotLabel: "Jangan isi kolom ini",
+    /** Pesan gagal kirim, sesuai kode dari /api/submit (docs/FORM.md §4). */
+    submitErrors: {
+      NETWORK: "Koneksi lagi putus. Jawabanmu belum terkirim, coba lagi ya.",
+      SERVER: "Server lagi sibuk. Jawabanmu belum terkirim, coba lagi sebentar lagi ya.",
+      RATE_LIMITED: "Kamu sudah mengirim beberapa kali. Coba lagi nanti ya.",
+      INVALID: "Ada jawaban yang belum lengkap. Cek lagi halaman sebelumnya ya.",
     },
 
     errors: {
@@ -165,6 +216,7 @@ export const site = {
       fakultas: "Pilih asal fakultasmu dulu ya.",
       angkatan: "Pilih angkatanmu dulu ya.",
       skala: "Geser berliannya dulu ya.",
+      pilihMinimal: "Pilih minimal satu ya.",
     },
 
     images: {

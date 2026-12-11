@@ -1,11 +1,18 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { site } from "@/content/site";
 import { PixelImage } from "@/components/ui/PixelImage";
-import { emptyDraft, validateStep, type FieldErrors, type FormDraft } from "@/lib/schema";
+import { answersSchema, emptyDraft, validatePage, type FieldErrors, type FormDraft, type Submission } from "@/lib/schema";
 import { NextArrow } from "@/components/form/NextArrow";
-import { StepOpinimu, StepTentangKamu, StepTentangSosmas } from "@/components/form/Steps";
+import {
+  StepOpinimu,
+  StepOpinimuLanjutan,
+  StepSelesai,
+  StepTentangKamu,
+  StepTentangSosmas,
+  type StepProps,
+} from "@/components/form/Steps";
 import { r } from "@/components/form/units";
 
 const { form } = site;
@@ -18,33 +25,91 @@ const STEP_LAYOUT = [
   { icon: "w-[13cqw] lg:w-[38.1cqw]", top: "lg:top-[67.4%]" },
 ] as const;
 
-/** Field pertama tiap langkah, untuk difokus saat ada error. */
+/**
+ * Halaman form (4a–4d). Satu langkah di sidebar bisa berisi beberapa halaman:
+ * Opinimu = 4b + 4c. Urutannya sama dengan PAGE_SCHEMAS di schema.ts.
+ * NEXT di halaman terakhir mengirim jawaban ke /api/submit.
+ */
+const PAGES: { step: number; Page: (props: StepProps) => ReactNode }[] = [
+  { step: 0, Page: StepTentangKamu },
+  { step: 1, Page: StepOpinimu },
+  { step: 1, Page: StepOpinimuLanjutan },
+  { step: 2, Page: StepTentangSosmas },
+];
+const firstPageOf = (step: number) => PAGES.findIndex((p) => p.step === step);
+
+type SendStatus = "idle" | "sending" | "error" | "done";
+type SubmitErrorCode = keyof typeof form.submitErrors;
+
+/** ID perangkat anonim (UUID acak), disimpan supaya rate limit per perangkat jalan. */
+function getClientId(): string {
+  const KEY = "titip-pesan:client-id";
+  try {
+    const saved = window.localStorage.getItem(KEY);
+    if (saved) return saved;
+    const id = crypto.randomUUID();
+    window.localStorage.setItem(KEY, id);
+    return id;
+  } catch {
+    // localStorage diblokir (mode privat tertentu): pakai ID sekali pakai.
+    return `anon-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  }
+}
+
+function readUtm() {
+  const q = new URLSearchParams(window.location.search);
+  const get = (k: string) => (q.get(k) ?? "").slice(0, 100);
+  return { source: get("utm_source"), medium: get("utm_medium"), campaign: get("utm_campaign") };
+}
+
+const isOk = (v: unknown) => typeof v === "object" && v !== null && (v as { ok?: unknown }).ok === true;
+
+function errorCode(v: unknown): SubmitErrorCode {
+  const code = typeof v === "object" && v !== null ? (v as { code?: unknown }).code : undefined;
+  return code === "RATE_LIMITED" || code === "INVALID" ? code : "SERVER";
+}
+
+/** Elemen yang difokus saat field itu error. */
 const FIELD_FOCUS: Record<keyof FormDraft, string> = {
   nama: "form-nama",
   fakultas: "form-fakultas-0",
   angkatan: "form-angkatan-0",
   pentingSosmas: "form-pentingSosmas",
   tertarikSosmas: "form-tertarikSosmas",
+  jenisKegiatan: "form-jenisKegiatan-0",
+  isuSosial: "form-isuSosial-0",
+  tahuSosmas: "form-tahuSosmas",
+  prokerDiketahui: "form-prokerDiketahui-0",
 };
 
 /**
  * Section 4: form bertahap di dalam jendela Paint.
- * Acuan: docs/mockup/section-4a-form-tentang-kamu.png, docs/mockup/section-4b-form-opinimu.png
+ * Acuan: docs/mockup/section-4a-form-tentang-kamu.png, section-4b-form-opinimu.png,
+ * section-4c-form-opinimu-lanjutan.png, section-4d-form-tentang-sosmas.png
  *
  * - lg ke atas: gambar jendela Paint asli, kanvas & sidebar ditumpuk di atasnya
  *   pada posisi persis mockup (1366 × 773, title bar tersembunyi).
  * - di bawah lg: jendela dibuat dengan CSS (menu → langkah → kanvas), isi kanvas
  *   mengalir ke bawah supaya terbaca di HP.
  *
- * Data belum dikirim ke mana pun: pengiriman ke Google Sheets dikerjakan di Fase 3.
+ * Jawaban dikirim ke /api/submit → Apps Script → Google Sheets (docs/GOOGLE-SHEETS.md).
  */
 export function FormSurvei() {
-  const [step, setStep] = useState(0);
-  const [maxStep, setMaxStep] = useState(0);
+  const [page, setPage] = useState(0);
+  const [maxPage, setMaxPage] = useState(0);
   const [draft, setDraft] = useState<FormDraft>(emptyDraft);
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [status, setStatus] = useState<SendStatus>("idle");
+  const [sendError, setSendError] = useState<string | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const honeypotRef = useRef<HTMLInputElement>(null);
+  const startedAt = useRef(0);
+
+  // Waktu form mulai tampil, untuk deteksi bot (kiriman yang terlalu cepat).
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   function update<K extends keyof FormDraft>(key: K, value: FormDraft[K]) {
     setDraft((d) => ({ ...d, [key]: value }));
@@ -58,8 +123,8 @@ export function FormSurvei() {
 
   function goTo(next: number) {
     setErrors({});
-    setStep(next);
-    setMaxStep((m) => Math.max(m, next));
+    setPage(next);
+    setMaxPage((m) => Math.max(m, next));
     // Bawa jendela ke layar dan umumkan langkah baru ke pembaca layar.
     const top = sectionRef.current?.getBoundingClientRect().top ?? 0;
     if (top < 0) sectionRef.current?.scrollIntoView({ block: "start" });
@@ -68,19 +133,67 @@ export function FormSurvei() {
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const found = validateStep(step, draft);
+    const found = validatePage(page, draft);
     const keys = Object.keys(found) as (keyof FormDraft)[];
     if (keys.length > 0) {
       setErrors(found);
       document.getElementById(FIELD_FOCUS[keys[0]])?.focus();
       return;
     }
-    if (step < form.steps.length - 1) goTo(step + 1);
+    if (page < PAGES.length - 1) goTo(page + 1);
+    else void send();
   }
 
-  const isLastStep = step === form.steps.length - 1;
-  const nextScale = step === 1 ? 0.7 : 1;
-  const dimmed = step !== 1; // 4a & 4c pakai lanskap redup, 4b terang (seperti mockup)
+  async function send() {
+    if (status === "sending") return;
+    // Cek semua halaman sekali lagi (seharusnya sudah lolos satu per satu).
+    const answers = answersSchema.safeParse(draft);
+    if (!answers.success) {
+      setSendError(form.submitErrors.INVALID);
+      setStatus("error");
+      return;
+    }
+    setStatus("sending");
+    setSendError(null);
+    const body: Submission = {
+      answers: answers.data,
+      meta: {
+        website: honeypotRef.current?.value ?? "",
+        startedAt: startedAt.current,
+        clientId: getClientId(),
+        utm: readUtm(),
+        referrer: document.referrer,
+        page: window.location.pathname,
+      },
+    };
+    try {
+      const res = await fetch("/api/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data: unknown = await res.json().catch(() => null);
+      if (res.ok && isOk(data)) {
+        setStatus("done");
+        window.setTimeout(() => headingRef.current?.focus({ preventScroll: true }), 50);
+        return;
+      }
+      const code = errorCode(data);
+      setSendError(form.submitErrors[code]);
+    } catch {
+      setSendError(form.submitErrors.NETWORK);
+    }
+    setStatus("error");
+  }
+
+  const done = status === "done";
+  const sending = status === "sending";
+  const { step, Page } = PAGES[page];
+  const isFirstPage = page === 0;
+  // Di mockup 4b–4d panah NEXT lebih kecil supaya tidak menabrak isi kanvas.
+  const nextScale = isFirstPage ? 1 : 0.7;
+  // 4a dan layar terima kasih pakai lanskap redup, 4b–4d terang seperti mockup.
+  const dimmed = isFirstPage || done;
 
   return (
     <section
@@ -117,14 +230,15 @@ export function FormSurvei() {
         >
           <ol className="grid grid-cols-3 gap-2 lg:block">
             {form.steps.map((s, i) => {
-              const reachable = i <= maxStep;
+              // Setelah terkirim, langkah dikunci supaya jawaban tidak terkirim dua kali.
+              const reachable = firstPageOf(i) <= maxPage && !done;
               return (
                 <li key={s.id} className={`lg:absolute lg:left-0 lg:w-full ${STEP_LAYOUT[i].top}`}>
                   <button
                     type="button"
                     disabled={!reachable}
-                    aria-current={i === step ? "step" : undefined}
-                    onClick={() => goTo(i)}
+                    aria-current={i === step && !done ? "step" : undefined}
+                    onClick={() => goTo(firstPageOf(i))}
                     className="mx-auto flex w-full flex-col items-center gap-[2.5cqw] disabled:cursor-default lg:gap-[11cqw] enabled:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
                   >
                     <PixelImage image={s.icon} className={`h-auto ${STEP_LAYOUT[i].icon}`} />
@@ -142,7 +256,7 @@ export function FormSurvei() {
         <div className="@container win-sunken relative mt-1 overflow-hidden bg-form-canvas lg:absolute lg:top-[8.15%] lg:left-[12.225%] lg:mt-0 lg:h-[84.09%] lg:w-[61.64%] lg:shadow-none">
           <PixelImage
             image={img.lanskap}
-            className="absolute bottom-0 left-0 h-[34%] w-auto max-w-none lg:h-auto lg:w-[117.8%]"
+            className="absolute bottom-0 left-0 h-[34%] w-auto max-w-none min-w-full object-cover object-left-bottom lg:h-auto lg:w-[117.8%]"
           />
           {dimmed ? <div aria-hidden className="absolute inset-0 bg-form-dim" /> : null}
 
@@ -150,49 +264,62 @@ export function FormSurvei() {
             className="relative [--r:0.78px] sm:[--r:0.95px] md:[--r:1.05px] lg:absolute lg:inset-0 lg:[--r:calc(100cqw/842)]"
             style={{ padding: `${r(25)} ${r(30)} ${r(24)} ${r(45)}` } as CSSProperties}
           >
-            {/* Kilau dekoratif (posisi beda di 4a & 4b, seperti mockup) */}
+            {/* Kilau dekoratif (posisi 4a beda dengan 4b–4d, seperti mockup) */}
             <PixelImage
               image={img.kilau}
-              className={`absolute right-[calc(var(--r)*14)] lg:right-auto lg:left-[var(--kx)] ${step === 1 ? "hidden lg:block" : ""}`}
-              style={{ "--kx": r(step === 1 ? 658 : 513), top: r(step === 1 ? 24 : 32), width: r(97) } as CSSProperties}
+              className={`absolute right-[calc(var(--r)*14)] lg:right-auto lg:left-[var(--kx)] ${isFirstPage ? "" : "hidden lg:block"}`}
+              style={{ "--kx": r(isFirstPage ? 513 : 658), top: r(isFirstPage ? 32 : 24), width: r(97) } as CSSProperties}
             />
             <PixelImage
               image={img.kilau}
               className="absolute hidden lg:block"
-              style={{ left: r(step === 1 ? 754 : 761), top: r(step === 1 ? 387 : 377), width: r(97) }}
+              style={{ left: r(isFirstPage ? 761 : 754), top: r(isFirstPage ? 377 : 387), width: r(97) }}
             />
 
-            <form noValidate onSubmit={handleSubmit} className="relative lg:static">
-              {step === 0 ? (
-                <StepTentangKamu draft={draft} errors={errors} update={update} headingRef={headingRef} />
-              ) : step === 1 ? (
-                <StepOpinimu draft={draft} errors={errors} update={update} headingRef={headingRef} />
-              ) : (
-                <StepTentangSosmas headingRef={headingRef} />
-              )}
+            {done ? (
+              <StepSelesai headingRef={headingRef} />
+            ) : (
+              <form noValidate onSubmit={handleSubmit} aria-busy={sending} className="relative lg:static">
+                <Page draft={draft} errors={errors} update={update} headingRef={headingRef} />
 
-              {/* Di mockup 4b panah NEXT lebih kecil supaya tidak menabrak caption skala. */}
-              {!isLastStep ? (
+                {/* Jebakan bot: tidak terlihat dan tidak bisa di-Tab. Manusia tidak akan mengisinya. */}
+                <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
+                  <label>
+                    {form.honeypotLabel}
+                    <input ref={honeypotRef} type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+                  </label>
+                </div>
+
+                {/* Pesan gagal kirim */}
+                <p
+                  role="status"
+                  className="font-retro leading-[1.2] text-form-error text-outline [--oc:#06327d] empty:hidden lg:absolute"
+                  style={{ fontSize: r(17), "--ow": r(1.5), marginTop: r(10), left: r(45), bottom: r(28), maxWidth: r(520) } as CSSProperties}
+                >
+                  {sendError ?? ""}
+                </p>
+
                 <div className="flex justify-end" style={{ marginTop: r(10) }}>
                   <button
                     type="submit"
-                    className="group flex cursor-pointer items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white lg:absolute"
-                    style={{ gap: r(10 * nextScale), right: r(39), bottom: r(step === 1 ? 10 : 23) } as CSSProperties}
+                    disabled={sending}
+                    className="group flex cursor-pointer items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-wait disabled:opacity-70 lg:absolute"
+                    style={{ gap: r(10 * nextScale), right: r(39), bottom: r(isFirstPage ? 23 : 10) } as CSSProperties}
                   >
                     <span
                       className="font-retro leading-none text-white text-outline [--oc:#163f74]"
                       style={{ fontSize: r(31 * nextScale), "--ow": r(2) } as CSSProperties}
                     >
-                      {form.next}
+                      {sending ? form.sending : form.next}
                     </span>
                     <NextArrow
-                      className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+                      className={`transition-transform group-hover:translate-x-1 motion-reduce:transition-none ${sending ? "motion-safe:animate-pulse" : ""}`}
                       style={{ width: r(118 * nextScale), height: r(103 * nextScale) }}
                     />
                   </button>
                 </div>
-              ) : null}
-            </form>
+              </form>
+            )}
           </div>
         </div>
       </div>

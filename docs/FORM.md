@@ -6,7 +6,7 @@ Form adalah bagian terpenting di proyek ini. Semua keputusan di sini mengutamaka
 
 ### Terlihat oleh pengisi (desain section 4)
 
-Form berbentuk jendela Paint dengan tiga langkah di section yang sama (`#form`). Langkah berikutnya baru terbuka setelah langkah sekarang valid. Langkah yang sudah dilewati bisa dibuka lagi lewat sidebar.
+Form berbentuk jendela Paint dengan lima halaman (4a–4e) di section yang sama (`#form`), dikelompokkan jadi tiga langkah di sidebar: Tentang kamu (4a), Opinimu (4b, 4c), Tentang Sosmas (4d, 4e). NEXT memvalidasi halaman sekarang dulu. Langkah yang sudah dicapai bisa dibuka lagi lewat sidebar (masuk ke halaman pertamanya).
 
 | Langkah | Field | Tipe | Wajib | Aturan |
 |---|---|---|---|---|
@@ -15,9 +15,13 @@ Form berbentuk jendela Paint dengan tiga langkah di section yang sama (`#form`).
 | 4a | `angkatan` | pilihan tunggal (kotak) | ya | salah satu dari `form.tentangKamu.angkatan.options` |
 | 4b Opinimu | `pentingSosmas` | skala 1–5 (slider berlian) | ya | bilangan bulat 1–5. Dianggap belum diisi sampai slider disentuh |
 | 4b | `tertarikSosmas` | skala 1–5 (slider berlian) | ya | bilangan bulat 1–5 |
-| 4c Tentang Sosmas | — | — | — | **menunggu desain** |
+| 4c Opinimu | `jenisKegiatan` | pilihan ganda (kotak centang) | ya, min. 1 | subset dari `form.opinimuLanjutan.questions[0].options`, urutan mengikuti urutan opsi |
+| 4c | `isuSosial` | pilihan ganda | ya, min. 1 | subset dari `questions[1].options` |
+| 4d Tentang Sosmas | `tahuSosmas` | skala 1–5 (slider berlian) | ya | bilangan bulat 1–5 |
+| 4d | `prokerDiketahui` | pilihan ganda | **tidak** (boleh kosong) | subset dari `form.tentangSosmas.proker.options`. Boleh kosong karena orang yang belum kenal Sosmas memang mungkin tidak tahu satu pun |
+| 4e | — | — | — | **menunggu desain** |
 
-Skema Zod per langkah ada di `src/lib/schema.ts` (`tentangKamuSchema`, `opinimuSchema`, `validateStep`). Pilihan fakultas dan angkatan dibaca dari `site.ts`, jadi menambah opsi cukup di satu tempat.
+Skema Zod per halaman ada di `src/lib/schema.ts` (`tentangKamuSchema`, `opinimuSchema`, `opinimuLanjutanSchema`, `tentangSosmasSchema`, `validatePage`). Semua daftar opsi dibaca dari `site.ts`, jadi menambah opsi cukup di satu tempat. Untuk Sheets nanti, pilihan ganda disimpan sebagai satu sel berisi opsi yang dipisah koma.
 
 > **Status:** pengiriman ke `/api/submit` dan Google Sheets belum dibuat (Fase 3). Field `word` (satu kata) dan word cloud dari v1 tidak ada di desain baru dan menunggu keputusan client. Bagian §2–§8 di bawah masih menjelaskan alur v1 dan akan diperbarui saat Fase 3.
 
@@ -84,6 +88,7 @@ Pesan error form section 4 (teks di `form.errors` pada `site.ts`). Tampil di baw
 | `fakultas` | belum pilih fakultas | Pilih asal fakultasmu dulu ya. |
 | `angkatan` | belum pilih angkatan | Pilih angkatanmu dulu ya. |
 | `skala` | slider belum disentuh | Geser berliannya dulu ya. |
+| `pilihMinimal` | pilihan ganda wajib belum dicentang | Pilih minimal satu ya. |
 
 ## 5. Kontrak API
 

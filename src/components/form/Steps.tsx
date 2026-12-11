@@ -3,7 +3,8 @@
 import type { CSSProperties, Ref } from "react";
 import { site } from "@/content/site";
 import type { FieldErrors, FormDraft } from "@/lib/schema";
-import { ANGKATAN, FAKULTAS } from "@/lib/schema";
+import { ANGKATAN, FAKULTAS, ISU_SOSIAL, JENIS_KEGIATAN, PROKER } from "@/lib/schema";
+import { CheckboxGroup } from "./CheckboxGroup";
 import { ChoiceChips, FieldError } from "./ChoiceChips";
 import { ScaleSlider } from "./ScaleSlider";
 import { r } from "./units";
@@ -82,74 +83,185 @@ export function StepTentangKamu({ draft, errors, update, headingRef }: StepProps
   );
 }
 
-/** Gaya tiap pertanyaan di 4b (Q1 putih di langit, Q2 biru di atas awan). */
+/** Gaya pertanyaan per urutan di halaman: pertama putih (di langit), kedua biru (di atas awan). */
 const QUESTION_STYLES = [
   {
     heading: { color: "#fff", ...headingWhite },
     text: "text-white text-outline [--oc:var(--color-form-text-shadow)]",
+    /** Catatan "(boleh memilih…)" kuning di pertanyaan putih, seperti mockup 4c. */
+    note: "text-form-selected",
     track: "#ffffff",
   },
   {
     heading: { color: "var(--color-form-blue)" },
     text: "text-form-blue",
+    note: "",
     track: "var(--color-form-track-2)",
   },
 ] as const;
 
-/** 4b: Opinimu */
-export function StepOpinimu({ draft, errors, update, headingRef }: StepProps) {
+type QuestionText = { heading: string; text: string; note?: string };
+
+/** Judul bernomor + teks pertanyaan. Pakai <span> blok supaya bisa ditaruh di dalam <legend>. */
+function QuestionHeader({ q, index, textWidth = 574 }: { q: QuestionText; index: number; textWidth?: number }) {
+  const style = QUESTION_STYLES[index % QUESTION_STYLES.length];
+  return (
+    <>
+      <span className="block font-brick leading-[1.1]" style={{ ...style.heading, fontSize: r(29), marginLeft: r(-5) }}>
+        {q.heading}
+      </span>
+      <span
+        className={`block font-retro lg:text-justify ${style.text}`}
+        style={{ fontSize: r(29), lineHeight: r(27), marginTop: r(8), marginLeft: r(52), maxWidth: r(textWidth), "--ow": r(1.5) } as CSSProperties}
+      >
+        {q.text}
+        {q.note ? <span className={style.note}> {q.note}</span> : null}
+      </span>
+    </>
+  );
+}
+
+type SliderKey = "pentingSosmas" | "tertarikSosmas" | "tahuSosmas";
+type SliderQ = QuestionText & { id: SliderKey; minLabel: string; maxLabel: string };
+
+/** Satu pertanyaan skala 1–5 (4b, 4d). */
+function SliderQuestion({ q, index, hint, sliderTop, draft, errors, update }: Omit<StepProps, "headingRef"> & { q: SliderQ; index: number; hint?: string; sliderTop: number }) {
+  const style = QUESTION_STYLES[index % QUESTION_STYLES.length];
+  return (
+    <>
+      <p>
+        <QuestionHeader q={q} index={index} />
+      </p>
+      {hint ? (
+        <p className="text-center font-retro leading-none text-black" style={{ fontSize: r(14), marginTop: r(6), maxWidth: r(700) }}>
+          {hint}
+        </p>
+      ) : null}
+      <div style={{ marginTop: r(sliderTop), marginLeft: r(33) }}>
+        <ScaleSlider
+          id={`form-${q.id}`}
+          label={`${q.heading} ${q.text}`}
+          minLabel={q.minLabel}
+          maxLabel={q.maxLabel}
+          value={draft[q.id]}
+          onChange={(v) => update(q.id, v)}
+          trackColor={style.track}
+          error={errors[q.id]}
+        />
+      </div>
+    </>
+  );
+}
+
+/** Judul halaman untuk pembaca layar; difokus saat pindah halaman. */
+function PageHeading({ headingRef, step }: Pick<StepProps, "headingRef"> & { step: number }) {
+  return (
+    <h3 ref={headingRef} tabIndex={-1} className="sr-only">
+      {form.steps[step].label}
+    </h3>
+  );
+}
+
+/** 4b: Opinimu (skala) */
+export function StepOpinimu({ headingRef, ...rest }: StepProps) {
   const { hint, questions } = form.opinimu;
   return (
     <div>
-      <h3 ref={headingRef} tabIndex={-1} className="sr-only">
-        {form.steps[1].label}
-      </h3>
-
-      {questions.map((q, i) => {
-        const style = QUESTION_STYLES[i % QUESTION_STYLES.length];
-        const key = q.id;
-        return (
-          <div key={q.id} style={{ marginTop: i === 0 ? r(6) : r(14) }}>
-            <p className="font-brick leading-[1.1]" style={{ ...style.heading, fontSize: r(29), marginLeft: r(-5) }}>
-              {q.heading}
-            </p>
-            <p
-              className={`font-retro lg:text-justify ${style.text}`}
-              style={{ fontSize: r(29), lineHeight: r(27), marginTop: r(8), marginLeft: r(52), maxWidth: r(574), "--ow": r(1.5) } as CSSProperties}
-            >
-              {q.text}
-            </p>
-            {i === 0 ? (
-              <p className="text-center font-retro leading-none text-black" style={{ fontSize: r(14), marginTop: r(6), maxWidth: r(700) }}>
-                {hint}
-              </p>
-            ) : null}
-            <div style={{ marginTop: i === 0 ? r(16) : r(8), marginLeft: r(33) }}>
-              <ScaleSlider
-                id={`form-${key}`}
-                label={`${q.heading} ${q.text}`}
-                minLabel={q.minLabel}
-                maxLabel={q.maxLabel}
-                value={draft[key]}
-                onChange={(v) => update(key, v)}
-                trackColor={style.track}
-                error={errors[key]}
-              />
-            </div>
-          </div>
-        );
-      })}
+      <PageHeading headingRef={headingRef} step={1} />
+      {questions.map((q, i) => (
+        <div key={q.id} style={{ marginTop: i === 0 ? r(6) : r(14) }}>
+          <SliderQuestion q={q} index={i} hint={i === 0 ? hint : undefined} sliderTop={i === 0 ? 16 : 8} {...rest} />
+        </div>
+      ))}
     </div>
   );
 }
 
-/** 4c: Tentang sosmas. Menunggu desain dari client. */
-export function StepTentangSosmas({ headingRef }: Pick<StepProps, "headingRef">) {
+/** 4c: Opinimu lanjutan (pilihan ganda) */
+export function StepOpinimuLanjutan({ draft, errors, update, headingRef }: StepProps) {
+  const [jenis, isu] = form.opinimuLanjutan.questions;
   return (
-    <div className="flex min-h-[inherit] items-center justify-center text-center" style={{ minHeight: r(500) }}>
-      <h3 ref={headingRef} tabIndex={-1} className="font-retro text-white text-outline [--oc:var(--color-form-shadow)]" style={{ fontSize: r(26), "--ow": r(2) } as CSSProperties}>
-        {form.tentangSosmas.placeholder}
+    <div>
+      <PageHeading headingRef={headingRef} step={1} />
+
+      <div style={{ marginTop: r(6) }}>
+        <CheckboxGroup
+          name={jenis.id}
+          legend={<QuestionHeader q={jenis} index={0} />}
+          options={JENIS_KEGIATAN}
+          value={draft.jenisKegiatan}
+          onChange={(v) => update("jenisKegiatan", v)}
+          error={errors.jenisKegiatan}
+          layout="flow"
+          spacing={{ top: 22, left: 10, maxWidth: 560 }}
+        />
+      </div>
+
+      <div style={{ marginTop: r(28) }}>
+        <CheckboxGroup
+          name={isu.id}
+          legend={<QuestionHeader q={isu} index={1} />}
+          options={ISU_SOSIAL}
+          value={draft.isuSosial}
+          onChange={(v) => update("isuSosial", v)}
+          error={errors.isuSosial}
+          layout={3}
+          colWidth={205}
+          spacing={{ top: 22, left: 9, rowGap: 33 }}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** 4d: Tentang Sosmas */
+export function StepTentangSosmas({ headingRef, ...rest }: StepProps) {
+  const { tahu, proker } = form.tentangSosmas;
+  const { draft, errors, update } = rest;
+  return (
+    <div>
+      <PageHeading headingRef={headingRef} step={2} />
+
+      <div style={{ marginTop: r(6) }}>
+        <SliderQuestion q={tahu} index={0} sliderTop={18} {...rest} />
+      </div>
+
+      <div style={{ marginTop: r(14) }}>
+        <CheckboxGroup
+          name={proker.id}
+          legend={<QuestionHeader q={proker} index={1} textWidth={640} />}
+          options={PROKER}
+          value={draft.prokerDiketahui}
+          onChange={(v) => update("prokerDiketahui", v)}
+          error={errors.prokerDiketahui}
+          layout={2}
+          colWidth={284}
+          spacing={{ top: 24, left: 54, rowGap: 26 }}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** Layar setelah jawaban terkirim (desain belum ada, copy sementara di site.ts). */
+export function StepSelesai({ headingRef }: Pick<StepProps, "headingRef">) {
+  const { title, body } = form.selesai;
+  return (
+    <div className="flex flex-col items-center justify-center text-center lg:h-full" style={{ minHeight: r(460), gap: r(18) }}>
+      <h3
+        ref={headingRef}
+        tabIndex={-1}
+        className="font-brick leading-none text-white outline-none"
+        style={{ ...headingWhite, fontSize: r(56) }}
+      >
+        {title}
       </h3>
+      <p
+        className="font-retro text-white text-outline [--oc:var(--color-form-text-shadow)]"
+        style={{ fontSize: r(26), lineHeight: r(32), maxWidth: r(560), "--ow": r(1.5) } as CSSProperties}
+      >
+        {body}
+      </p>
     </div>
   );
 }

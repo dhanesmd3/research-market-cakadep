@@ -90,12 +90,12 @@ Cara membuat `SHEETS_WEBAPP_URL` dan `SHEETS_SECRET`: [`docs/GOOGLE-SHEETS.md`](
 │   │   └── page.tsx
 │   ├── components/
 │   │   ├── sections/       # Hero, Kenalan, Ajakan (+ AjakanActions), FormSurvei, Footer
-│   │   ├── form/           # ChoiceChips, ScaleSlider, Steps, NextArrow, units (r())
+│   │   ├── form/           # ChoiceChips, CheckboxGroup, ScaleSlider, Steps, NextArrow, units (r())
 │   │   └── ui/             # PixelImage, Sparkle, ...
 │   ├── content/
 │   │   └── site.ts         # SEMUA teks halaman di satu file
 │   └── lib/
-│       ├── schema.ts       # skema Zod per langkah form (4a, 4b)
+│       ├── schema.ts       # skema Zod per halaman form (4a–4d)
 │       ├── sheets.ts       # helper panggil Apps Script
 │       └── words.ts        # normalisasi & gaya word cloud
 ├── AGENTS.md               # dibuat otomatis oleh Next.js (aturan untuk AI agent)

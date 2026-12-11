@@ -10,121 +10,97 @@ sequenceDiagram
   participant N as Next.js /api/submit
   participant A as Apps Script Web App
   participant S as Google Sheets
-  B->>N: POST kata + metadata
+  B->>N: POST { answers, meta }
   N->>N: validasi (Zod), deteksi bot, deteksi perangkat
   N->>A: POST { secret, action: "submit", data }
-  A->>A: cek secret, rate limit, daftar blokir, kunci (LockService)
+  A->>A: cek secret, validasi ulang, rate limit, kunci (LockService)
   A->>S: tambah baris di tab Jawaban
-  A-->>N: { ok, id, display }
-  N-->>B: { ok, id, display }
+  A-->>N: { ok, id }
+  N-->>B: { ok, id }
 ```
 
-- Browser **tidak pernah** berhubungan langsung dengan Apps Script. URL dan secret hanya ada di server Next.js.
+- Browser **tidak pernah** berhubungan langsung dengan Apps Script. URL dan secret hanya ada di server Next.js (`src/lib/sheets.ts`).
 - Apps Script menulis kolom **berdasarkan nama header**, bukan urutan. Menambah kolom di kanan tidak merusak apa pun.
+- Kode: `src/app/api/submit/route.ts` (server Next.js) dan `apps-script/Code.gs` (Apps Script).
 
 ## 2. Struktur spreadsheet
 
-Nama file disarankan: `Titip Pesan — Jawaban [NAMA KAMPANYE]`.
+Nama file disarankan: `Survei Sosmas BEM UI 2027 — Jawaban`.
 Zona waktu spreadsheet: **Asia/Jakarta (WIB)**, diatur otomatis oleh `setupSheet()`.
 
-Ada 4 tab. Semuanya dibuat dan diformat otomatis oleh fungsi `setupSheet()`.
+Ada 3 tab. Semuanya dibuat dan diformat otomatis oleh fungsi `setupSheet()`.
 
 ### Tab 1 — `Jawaban`
 
 Tempat semua jawaban. Satu baris = satu kiriman. Baris terbaru ditambahkan di bawah.
 
-| Kol | Header | Isi | Diisi oleh | Lebar |
-|---|---|---|---|---|
-| A | `Waktu` | tanggal & jam kirim, format `11 Des 2026, 21.40` | script | 150 |
-| B | `ID` | kode pendek unik, contoh `J-8F3K2A` | script | 100 |
-| C | `Kata` | persis seperti diketik | script | 180 |
-| D | `Kata (normal)` | huruf kecil, untuk hitungan | script | 180 |
-| E | `Tampilkan` | ☑ checkbox. Kosongkan untuk menyembunyikan dari web | script, **client boleh ubah** | 100 |
-| F | `Catatan` | bebas, untuk client | **client** | 240 |
-| G | `Perangkat` | `HP` / `Tablet` / `Desktop` | script | 100 |
-| H | `Sumber` | `utm_source`, atau domain referrer kalau UTM kosong | script | 130 |
-| I | `Medium` | `utm_medium` | script | 110 |
-| J | `Kampanye` | `utm_campaign` | script | 130 |
-| K | `Referrer` | URL asal lengkap | script | 220 |
-| L | `Halaman` | path halaman | script | 90 |
-| M | `ID Perangkat` | UUID anonim | script | 120 |
-| N | `Alasan disembunyikan` | `daftar blokir` atau kosong | script | 160 |
+| Kol | Header | Isi | Diisi oleh |
+|---|---|---|---|
+| A | `Waktu` | tanggal & jam kirim (WIB) | script |
+| B | `ID` | kode pendek unik, contoh `J-8F3K2A` | script |
+| C | `Nama` | nama atau inisial (4a no. 01) | pengisi |
+| D | `Fakultas` | kode fakultas, contoh `FASILKOM` | pengisi |
+| E | `Angkatan` | 2023–2026 | pengisi |
+| F | `Penting Sosmas (1-5)` | 4b no. 01 | pengisi |
+| G | `Tertarik Ikut (1-5)` | 4b no. 02 | pengisi |
+| H | `Jenis Kegiatan Menarik` | 4c no. 03, pilihan dipisah koma | pengisi |
+| I | `Isu Sosial Diikuti` | 4c no. 04, pilihan dipisah koma | pengisi |
+| J | `Tahu Sosmas BEM UI (1-5)` | 4d no. 01 | pengisi |
+| K | `Proker Diketahui` | 4d no. 02, pilihan dipisah koma, **boleh kosong** | pengisi |
+| L | `Catatan` | bebas, untuk tim (header biru) | **client** |
+| M | `Perangkat` | `HP` / `Tablet` / `Desktop` | server |
+| N | `Sumber` | `utm_source`, atau domain referrer kalau UTM kosong | server |
+| O | `Medium` | `utm_medium` | server |
+| P | `Kampanye` | `utm_campaign` | server |
+| Q | `Referrer` | URL asal lengkap | server |
+| R | `Halaman` | path halaman | server |
+| S | `ID Perangkat` | UUID anonim dari browser | server |
+
+Nama header C–K dan M–S harus sama persis dengan kunci di `toRow()` (`src/app/api/submit/route.ts`) dan `COLUMNS` (`apps-script/Code.gs`).
 
 Format otomatis:
 
-- Baris header dibekukan, tebal, teks putih di latar hitam `#111111`, tinggi 36 px.
-- Warna selang-seling (banding) pada baris data supaya mudah dibaca.
-- Filter aktif di header.
-- Kolom G–N dikelompokkan (**bisa dilipat** dengan tombol `−` di atas kolom), supaya tampilan harian cukup Waktu → Catatan.
-- Baris dengan *Tampilkan* tidak tercentang otomatis berwarna abu-abu dan teksnya dicoret.
+- Baris header dibekukan, tebal, teks putih di latar hitam `#111111`. Kolom Waktu & ID ikut dibekukan.
+- Warna selang-seling pada baris data, filter aktif di header.
+- Kolom M–S (teknis) dikelompokkan dan **terlipat**. Buka dengan tombol `+` di atas kolom.
 - Header dilindungi (peringatan saat diedit) supaya tidak berubah tanpa sengaja.
+- Teks dari pengisi yang diawali `=`, `+`, `-`, atau `@` diberi petik di depan supaya tidak dijalankan sebagai rumus.
 
 ### Tab 2 — `Ringkasan`
 
-Angka dan grafik yang langsung terbaca. Isinya rumus, jadi diperbarui otomatis.
+Isinya rumus, jadi diperbarui otomatis. Huruf kolom dicari dari nama header saat `setupSheet()` dijalankan.
 
-| Blok | Rumus inti |
+| Blok | Isi |
 |---|---|
-| Total jawaban | `=COUNTA(Jawaban!B2:B)` |
-| Kata unik | `=COUNTUNIQUE(Jawaban!D2:D)` |
-| Jawaban hari ini | `=COUNTIFS(Jawaban!A2:A, ">="&TODAY())` |
-| 7 hari terakhir | `=COUNTIFS(Jawaban!A2:A, ">="&TODAY()-6)` |
-| Pengisi unik | `=COUNTUNIQUE(Jawaban!M2:M)` |
-| Ditampilkan / disembunyikan | `=COUNTIF(Jawaban!E2:E, TRUE)` / `=COUNTIF(Jawaban!E2:E, FALSE)` |
-| Top 20 kata | `=QUERY(Jawaban!D2:D, "select D, count(D) where D is not null group by D order by count(D) desc limit 20 label D 'Kata', count(D) 'Jumlah'", 0)` |
-| Jawaban per hari | `=QUERY({ARRAYFORMULA(INT(Jawaban!A2:A)), Jawaban!B2:B}, "select Col1, count(Col2) where Col1 > 0 group by Col1 order by Col1 label Col1 'Tanggal', count(Col2) 'Jawaban'", 0)` |
-| Per perangkat | `=QUERY(Jawaban!G2:G, "select G, count(G) where G is not null group by G order by count(G) desc label G 'Perangkat', count(G) 'Jumlah'", 0)` |
-| Per sumber | `=QUERY(Jawaban!H2:H, "select H, count(H) where H is not null group by H order by count(H) desc label H 'Sumber', count(H) 'Jumlah'", 0)` |
+| Angka utama | Total jawaban, jawaban hari ini, 7 hari terakhir, perangkat unik |
+| Rata-rata skala | Rata-rata ketiga skala 1–5 |
+| Per fakultas, per angkatan | `QUERY … group by … order by count desc` |
+| Jenis kegiatan, isu sosial, proker | Sel pilihan ganda dipecah per koma (`SPLIT` + `FLATTEN`), lalu dihitung per opsi |
+| Sebaran skala | Jumlah jawaban untuk nilai 1–5 tiap skala |
 
-Grafik yang dibuat otomatis:
+Grafik otomatis: batang per fakultas, kolom per angkatan, batang jenis kegiatan, isu sosial, dan proker.
 
-1. Garis: jawaban per hari.
-2. Batang horizontal: 10 kata teratas.
-3. Donat: perangkat.
+Tab ini diberi proteksi peringatan supaya rumusnya tidak terhapus tanpa sengaja.
 
-Tab ini dilindungi penuh (hanya pemilik yang bisa mengubah) supaya rumusnya tidak terhapus.
+### Tab 3 — `Panduan`
 
-### Tab 3 — `Blokir`
+Petunjuk singkat untuk client: membaca tab Jawaban, kolom Catatan, filter, membuka kolom teknis, cara membaca pilihan ganda, mengunduh data, dan larangan mengubah header/tab serta membagikan secret.
 
-Daftar kata yang otomatis disembunyikan dari word cloud. Client bisa menambah sendiri.
-
-| Kol | Header | Isi |
-|---|---|---|
-| A | `Kata` | kata yang diblokir, huruf kecil |
-| B | `Cara cocok` | dropdown: `sama persis` atau `mengandung` |
-
-- `sama persis`: hanya kata yang identik.
-- `mengandung`: kata yang memuat potongan ini (hati-hati, kata pendek bisa ikut memblokir kata yang wajar).
-- Diisi awal dengan daftar kata kasar umum bahasa Indonesia & Inggris.
-- Kata yang diblokir **tetap tercatat** di tab Jawaban, hanya `Tampilkan` = FALSE dan kolom N terisi `daftar blokir`.
-- Perubahan daftar hanya berlaku untuk jawaban baru. Untuk jawaban lama, kosongkan checkbox secara manual.
-
-### Tab 4 — `Panduan`
-
-Teks petunjuk singkat untuk client, dibuat oleh `setupSheet()`:
-
-1. **Menyembunyikan kata dari web:** kosongkan checkbox di kolom *Tampilkan*. Web diperbarui dalam ±1–2 menit.
-2. **Mencari atau menyaring:** klik ikon filter di header kolom.
-3. **Melihat kolom teknis:** klik tombol `+` di atas kolom G.
-4. **Mengunduh data:** File → Download → CSV atau Excel.
-5. **Jangan** mengganti nama tab, mengubah teks header, atau menghapus kolom. Menambah kolom baru di paling kanan boleh.
-6. **Jangan** membagikan isi Script Properties (secret) ke siapa pun.
+> Tab `Blokir` dan word cloud dari rancangan v1 tidak dipakai lagi, karena form baru tidak punya jawaban satu kata yang ditampilkan publik.
 
 ## 3. Apps Script
 
-Kode ada di `apps-script/Code.gs` (dibuat di Fase 3) dan disalin manual ke editor Apps Script.
+Kode ada di `apps-script/Code.gs` dan disalin manual ke editor Apps Script.
 
 ### Fungsi
 
 | Fungsi | Dipanggil oleh | Tugas |
 |---|---|---|
-| `setupSheet()` | manual, sekali | Membuat/memformat 4 tab, zona waktu, grafik, proteksi. Aman dijalankan ulang (tidak menghapus data) |
-| `doPost(e)` | Next.js | Router: `action: "submit"` atau `action: "words"` |
-| `submit_(data)` | `doPost` | Cek rate limit, daftar blokir, tulis baris dengan `LockService` |
-| `words_()` | `doPost` | Hitung kata dengan *Tampilkan* = TRUE, urut, maks. 150, cache 30 detik (`CacheService`) |
-| `testSubmit()` | manual | Mengirim jawaban percobaan untuk tes cepat dari editor |
-
-Kedua aksi memakai POST supaya secret tidak muncul di URL atau log.
+| `setupSheet()` | manual, sekali | Membuat/memformat 3 tab, zona waktu, grafik, proteksi. Aman dijalankan ulang: data tidak dihapus, header yang belum ada ditambahkan di kanan |
+| `doPost(e)` | Next.js | Cek secret, lalu `action: "submit"` |
+| `submit_(data)` | `doPost` | Validasi ulang ringan, rate limit, tulis baris dengan `LockService` |
+| `doGet()` | browser | Hanya membalas teks "OK", supaya URL bisa dicek |
+| `testSubmit()` | manual | Menambah satu baris contoh untuk tes cepat dari editor |
 
 ### Script Properties
 
@@ -132,21 +108,21 @@ Diisi di Apps Script → Project Settings → Script Properties.
 
 | Kunci | Contoh | Keterangan |
 |---|---|---|
-| `SECRET` | string acak 32+ karakter | Sama dengan `SHEETS_SECRET` di Vercel |
-| `AUTO_APPROVE` | `true` | `true`: jawaban langsung tampil. `false`: semua jawaban baru `Tampilkan` = FALSE sampai dicentang client |
-| `RATE_LIMIT_PER_HOUR` | `10` | Maks. kiriman per ID perangkat per jam |
+| `SECRET` | string acak 32+ karakter | **Wajib.** Sama dengan `SHEETS_SECRET` di Vercel/`.env.local` |
+| `RATE_LIMIT_PER_HOUR` | `10` | Opsional. Maks. kiriman per ID perangkat per jam (default 10) |
 
-Membuat secret (di terminal): `openssl rand -hex 24`
+Membuat secret (di terminal): `openssl rand -hex 24`. Di Windows tanpa openssl: `node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"`.
 
-### Respons error dari Apps Script
+### Respons dari Apps Script
 
-| `code` | Arti |
+| Body | Arti |
 |---|---|
-| `UNAUTHORIZED` | secret salah |
-| `RATE_LIMITED` | melewati batas per jam (disertai `retryAfter`) |
-| `INVALID` | data tidak lolos validasi ulang |
-| `BUSY` | tidak dapat kunci dalam 10 detik |
-| `ERROR` | error lain (detail ditulis ke log Apps Script, bukan ke respons) |
+| `{ ok: true, id }` | tersimpan |
+| `{ ok: false, code: "UNAUTHORIZED" }` | secret salah |
+| `{ ok: false, code: "RATE_LIMITED", retryAfter }` | melewati batas per jam |
+| `{ ok: false, code: "INVALID" }` | data tidak lolos validasi ulang |
+| `{ ok: false, code: "BUSY" }` | tidak dapat kunci dalam 10 detik |
+| `{ ok: false, code: "ERROR" }` | error lain (detail di log Apps Script → Executions) |
 
 ## 4. Setup (dua lingkungan)
 
@@ -163,7 +139,7 @@ Data uji tidak pernah masuk ke Sheets client.
 2. **Extensions → Apps Script.** Hapus isi `Code.gs`, tempel kode dari `apps-script/Code.gs`.
 3. Klik ⚙️ **Project Settings**:
    - Centang *Show "appsscript.json" manifest file*, lalu set `"timeZone": "Asia/Jakarta"` di file itu.
-   - Tambahkan 3 Script Properties dari tabel di atas.
+   - Tambahkan Script Properties dari tabel di atas (minimal `SECRET`).
 4. Pilih fungsi `setupSheet` → **Run**. Google meminta izin:
    - *Review permissions* → pilih akun → muncul "Google hasn't verified this app" → **Advanced** → **Go to (nama project)** → **Allow**. Ini wajar karena script buatan sendiri.
 5. **Deploy → New deployment** → ikon ⚙️ → **Web app**:
@@ -171,8 +147,8 @@ Data uji tidak pernah masuk ke Sheets client.
    - Execute as: **Me**
    - Who has access: **Anyone**
    - Klik **Deploy**, salin **Web app URL** (berakhiran `/exec`).
-6. Masukkan URL ke `SHEETS_WEBAPP_URL` dan secret ke `SHEETS_SECRET` (di `.env.local` untuk dev, di Vercel untuk production).
-7. Jalankan `testSubmit` dari editor, atau kirim satu kata dari web, lalu cek baris baru di tab Jawaban.
+6. Masukkan URL ke `SHEETS_WEBAPP_URL` dan secret ke `SHEETS_SECRET`. Lokal: salin `.env.example` jadi `.env.local` lalu isi, kemudian restart `npm run dev`. Production: Vercel → Settings → Environment Variables, lalu redeploy.
+7. Jalankan `testSubmit` dari editor, atau isi form di web sampai layar "TERIMA KASIH!", lalu cek baris baru di tab Jawaban. Hapus baris tes setelahnya.
 
 > "Who has access: Anyone" diperlukan supaya server Vercel bisa memanggilnya tanpa login Google. Keamanannya dijaga oleh `SECRET`: permintaan tanpa secret yang benar ditolak.
 
@@ -198,9 +174,9 @@ Apps Script punya kuota harian dan batas eksekusi bersamaan. Untuk skala survei 
 
 | Gejala | Penyebab umum | Solusi |
 |---|---|---|
-| Web menampilkan "Kotak suratnya lagi macet" terus | URL/secret salah, atau deployment belum diperbarui | Cek env Vercel, cek log di Apps Script → Executions |
+| Web menampilkan "Server lagi sibuk…" terus | Env belum diisi, URL/secret salah, atau deployment belum diperbarui | Cek env (log server menulis `[sheets] …`), cek log di Apps Script → Executions |
 | Respons berisi halaman HTML login Google | "Who has access" bukan *Anyone* | Edit deployment, ubah akses |
 | Perubahan kode tidak berpengaruh | Belum buat *New version* | Lihat "Saat kode Apps Script diubah" |
 | Jam di Sheets selisih 7 jam | Zona waktu belum WIB | Jalankan ulang `setupSheet()` |
-| Kata yang disembunyikan masih tampil | Cache | Tunggu ±1–2 menit |
-| Kolom baru tidak terisi | Judul header tidak sama persis dengan `id` pertanyaan | Samakan teks header |
+| Kolom baru tidak terisi | Judul header tidak sama persis dengan kunci di `toRow()` | Samakan teks header, atau jalankan ulang `setupSheet()` |
+| Web bilang sukses tapi baris tidak muncul | Kiriman dianggap bot (diisi < 5 detik atau field jebakan terisi) | Wajar untuk bot. Untuk tes manual, isi form dengan normal |

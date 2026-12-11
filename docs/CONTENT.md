@@ -63,7 +63,7 @@ Acuan: `docs/mockup/section-3-ajakan.png` dan `docs/mockup/section-3-kaca-pembes
 
 ## 5. Form survei (section 4): `#form`
 
-Bentuknya jendela Paint jadul. Satu section berisi lima halaman (4a → 4b → 4c → 4d → 4e) yang diganti di tempat, tidak pindah halaman. Sidebar punya tiga langkah: Tentang kamu (4a), Opinimu (4b, 4c), Tentang Sosmas (4d, 4e). Acuan: `docs/mockup/section-4a-form-tentang-kamu.png`, `section-4a-fakultas-zoom.png`, `section-4b-form-opinimu.png`, `section-4c-form-opinimu-lanjutan.png`, `section-4d-form-tentang-sosmas.png`. Field, validasi, dan pesan error ada di `FORM.md`.
+Bentuknya jendela Paint jadul. Satu section berisi empat halaman (4a → 4b → 4c → 4d) yang diganti di tempat, tidak pindah halaman. Sidebar punya tiga langkah: Tentang kamu (4a), Opinimu (4b, 4c), Tentang Sosmas (4d). NEXT di 4d mengirim jawaban. Acuan: `docs/mockup/section-4a-form-tentang-kamu.png`, `section-4a-fakultas-zoom.png`, `section-4b-form-opinimu.png`, `section-4c-form-opinimu-lanjutan.png`, `section-4d-form-tentang-sosmas.png`. Field, validasi, dan pesan error ada di `FORM.md`.
 
 | Kunci | Isi |
 |---|---|
@@ -109,11 +109,17 @@ Pilihan ganda (kotak centang). Catatan dalam kurung tampil kuning di pertanyaan 
 | `proker` | **02. DIANTARA PROGRAM KERJA** DAN KEGIATAN BERIKUT, MANA SAJAKAH YANG ANDA KETAHUI? (DAPAT MEMILIH LEBIH DARI SATU JAWABAN) |
 | `proker.options` | GERAKAN UI MENGAJAR, RUMAH BELAJAR BEM UI, UI UNTUK SEKITAR, SOSMAS AGENT |
 
-### 4e. Penutup (`form.penutup`)
+### Kirim & terima kasih
 
-Desain belum ada (file mockup yang dikirim kosong). Sementara tampil `[BAGIAN 4E MENUNGGU DESAIN]`.
+Desain layar terima kasih belum ada, jadi semua teks di bawah **copy sementara**.
 
-> Word cloud dan pesan sukses versi lama belum ada di desain baru. Copy-nya ditambahkan lagi setelah desain 4e dan halaman terima kasih dikirim.
+| Kunci | Isi |
+|---|---|
+| `form.sending` | MENGIRIM... (label NEXT saat mengirim) |
+| `form.selesai.title` | TERIMA KASIH! |
+| `form.selesai.body` | Jawabanmu sudah kami terima. Makasih sudah bantu menyusun arah gerak Sosmas BEM UI 2027! |
+| `form.submitErrors` | Pesan gagal kirim, lihat `FORM.md` §4 |
+| `form.honeypotLabel` | Jangan isi kolom ini (label field jebakan bot, tidak terlihat) |
 
 ## 6. Footer
 

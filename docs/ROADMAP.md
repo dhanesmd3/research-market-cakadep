@@ -26,7 +26,7 @@ Setiap fase diakhiri dengan commit (oleh pemilik repo) dan, kalau relevan, demo 
 - [x] Ajakan / section 3 (SIAPKAH KALIAN, YES/NO, kaca pembesar)
 - [x] Form / section 4 jendela Paint: langkah 4a (nama, fakultas, angkatan) dan 4b (2 skala 1–5) dengan validasi Zod di client
 - [x] Form halaman 4c (Opinimu lanjutan, pilihan ganda) dan 4d (Tentang Sosmas)
-- [ ] Form halaman 4e (menunggu desain)
+- [ ] Desain layar terima kasih (sementara teks saja)
 - [ ] ~~Percakapan~~ dan ~~word cloud~~: tidak ada di desain baru, menunggu keputusan client
 - [ ] Footer + tombol WhatsApp
 - [ ] Kursor kotak (desktop saja)
@@ -35,15 +35,15 @@ Setiap fase diakhiri dengan commit (oleh pemilik repo) dan, kalau relevan, demo 
 
 ## Fase 3 — Form & Google Sheets
 
-- [ ] `apps-script/Code.gs`: `setupSheet`, `doPost`, `submit_`, `words_`, `testSubmit`
-- [ ] Sheets **dev** di akun developer, jalankan `setupSheet`, deploy Web App
-- [ ] `src/lib/schema.ts` (skema client 4a/4b sudah) + `src/lib/sheets.ts`
-- [ ] Kolom Sheets untuk field baru: nama, fakultas, angkatan, 3 skala, 3 pilihan ganda (tambah di kanan)
-- [ ] `POST /api/submit` (validasi, honeypot, waktu isi, device, rate limit)
-- [ ] `GET /api/words` (cache)
-- [ ] Semua state form (`FORM.md` §3) dan pesan error (`FORM.md` §4)
-- [ ] Word cloud membaca data asli + pop-in optimistic
-- [ ] Uji: kirim normal, kata terblokir, spam cepat, offline, secret salah
+- [x] `apps-script/Code.gs`: `setupSheet`, `doPost`, `submit_`, `testSubmit`
+- [x] `src/lib/schema.ts` + `src/lib/sheets.ts`
+- [x] Kolom Sheets untuk form baru: nama, fakultas, angkatan, 3 skala, 3 pilihan ganda
+- [x] `POST /api/submit` (validasi, honeypot, waktu isi, device; rate limit di Apps Script)
+- [x] State form kirim/gagal/terima kasih (`FORM.md` §3) dan pesan error (`FORM.md` §4)
+- [x] Uji dengan tiruan Apps Script: kirim normal, bot cepat, honeypot, data rusak, rate limit, teks berawalan `=`
+- [ ] Sheets **dev** di akun developer, jalankan `setupSheet`, deploy Web App, isi `.env.local`
+- [ ] Uji ke Sheets asli: kirim normal, offline, secret salah
+- [ ] ~~`GET /api/words` + word cloud~~: tidak dipakai di desain baru
 
 ## Fase 4 — Aset & konten final
 

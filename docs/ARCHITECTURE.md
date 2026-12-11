@@ -9,71 +9,66 @@ flowchart LR
   end
   subgraph Vercel
     R1["/api/submit<br/>(route handler)"]
-    R2["/api/words<br/>(route handler, cache 60 dtk)"]
   end
   subgraph Google
     AS[Apps Script Web App]
     GS[(Google Sheets<br/>milik client)]
   end
-  P -- POST kata --> R1 --> AS --> GS
-  P -- GET daftar kata --> R2 --> AS
+  P -- POST jawaban --> R1 --> AS --> GS
   GS -. dibaca client .-> C[Client buka Sheets]
 ```
 
-- Halaman dirender statis saat build (cepat, murah). Bagian interaktif (form, word cloud, animasi) adalah client component.
-- Server Next.js hanya jadi perantara tipis: validasi, sembunyikan secret, cache.
+- Halaman dirender statis saat build (cepat, murah). Bagian interaktif (tombol YES/NO, form) adalah client component.
+- Server Next.js hanya jadi perantara tipis: validasi ulang, deteksi bot, sembunyikan secret.
 - Tidak ada database lain. Sheets adalah satu-satunya sumber data.
 
 ## 2. Komponen
 
 | Lapisan | File | Tanggung jawab |
 |---|---|---|
-| Halaman | `src/app/page.tsx` | Menyusun section dari `site.ts` |
-| Section | `src/components/sections/*` | `Hero`, `Kenalan`, `Percakapan`, `KotakPesan`, `Footer` |
-| UI | `src/components/ui/*` | `WordPill`, `WordCloud`, `SpeechBubbleInput`, `ChatBubble`, `ProfileCard`, `DitherBg`, `SquareCursor`, `WhatsAppButton` |
+| Halaman | `src/app/page.tsx` | Menyusun section |
+| Section | `src/components/sections/*` | `Hero`, `Kenalan`, `Ajakan` (+ `AjakanActions`), `FormSurvei` |
+| Form | `src/components/form/*` | `Steps` (halaman 4a–4d + layar terima kasih), `ChoiceChips`, `CheckboxGroup`, `ScaleSlider`, `NextArrow` |
+| UI | `src/components/ui/*` | `PixelImage`, `Sparkle` |
 | Konten | `src/content/site.ts` | Semua teks dan path aset |
-| Skema | `src/lib/schema.ts` | Skema Zod form, dipakai client & server |
-| Sheets | `src/lib/sheets.ts` | `callSheets(action, payload)` dengan timeout 8 detik |
-| Kata | `src/lib/words.ts` | Normalisasi, pemilihan gaya pill (hash kata → varian, ukuran, rotasi) |
+| Skema | `src/lib/schema.ts` | Skema Zod per halaman + `submissionSchema`, dipakai client & server |
+| Sheets | `src/lib/sheets.ts` | `callSheets("submit", row)` dengan timeout 10 detik. **Server only** |
+| API | `src/app/api/submit/route.ts` | Validasi, deteksi bot & perangkat, ubah jawaban jadi baris Sheets |
 | Apps Script | `apps-script/Code.gs` | Lihat `GOOGLE-SHEETS.md` §3 |
 
 ## 3. Alur kirim jawaban
 
-1. `KotakPesan` memvalidasi input dengan skema Zod.
-2. `fetch("/api/submit")` dengan body sesuai `FORM.md` §5.
+1. Tiap NEXT memvalidasi halaman sekarang (`validatePage`). Di halaman 4d, semua jawaban divalidasi sekali lagi (`answersSchema`).
+2. `fetch("/api/submit")` dengan body sesuai `FORM.md` §5 (jawaban + honeypot, waktu mulai, ID perangkat, UTM, referrer, path).
 3. Route handler:
-   1. Parse & validasi ulang dengan skema yang sama.
-   2. Honeypot terisi atau `startedAt` < 1,5 detik → balas `200 { ok: true, display: false }` tanpa menyimpan.
-   3. Hitung `device` dari header `user-agent`.
-   4. Rate limit ringan per IP di memori (best-effort, karena serverless bisa punya banyak instance). Rate limit utama ada di Apps Script per `clientId`.
-   5. `callSheets("submit", data)` dengan timeout 8 detik.
+   1. Tolak body > 10 KB atau bukan JSON.
+   2. Validasi ulang dengan `submissionSchema`.
+   3. Honeypot terisi atau diisi < 5 detik → balas `200 { ok: true }` tanpa menyimpan.
+   4. Hitung `device` dari header `user-agent` (User-Agent mentah tidak disimpan).
+   5. Ubah jawaban jadi baris berkunci nama header (`toRow()`), lalu `callSheets("submit", row)`.
    6. Teruskan hasilnya ke browser dengan kode status sesuai `FORM.md` §5.
-4. Sukses + `display: true` → kata ditambahkan ke word cloud secara optimistic.
+4. Sukses → layar "TERIMA KASIH!" dan sidebar dikunci. Gagal → pesan di kanvas, jawaban tetap ada, NEXT bisa ditekan lagi.
 
-## 4. Alur word cloud
+Rate limit utama ada di Apps Script per ID perangkat. Tidak ada batas per IP karena Wi-Fi kampus membuat banyak pengisi berbagi satu IP.
 
-1. Saat section kotak pesan hampir terlihat, `WordCloud` memanggil `GET /api/words`.
-2. Route handler memanggil `callSheets("words")` dan menyimpan hasil dengan `revalidate = WORDS_REVALIDATE_SECONDS` (default 60).
-3. Apps Script juga meng-cache hasil hitungan 30 detik, supaya Sheets tidak dihitung ulang di setiap permintaan.
-4. Ukuran kata mengikuti frekuensi (4 tingkat). Varian warna dan rotasi dipilih dari hash kata, sehingga kata yang sama selalu tampil sama.
-5. Kalau gagal dimuat: tampilkan kata contoh dari `site.ts` tanpa pesan error. Form tetap bisa dipakai.
+## 4. Word cloud
 
-Batas tampil: 150 kata di desktop, 60 di HP (dipotong di client).
+Tidak dipakai di desain baru (tidak ada jawaban satu kata yang ditampilkan publik). `GET /api/words` tidak dibuat.
 
 ## 5. Keamanan
 
 | Risiko | Penanganan |
 |---|---|
-| URL Apps Script bocor lalu dibanjiri | URL & secret hanya di env server. Apps Script menolak permintaan tanpa `SECRET` |
-| Spam / bot | Honeypot, waktu isi minimum, cooldown, rate limit per perangkat, daftar blokir, moderasi manual |
-| Kata kasar tampil publik | Daftar blokir + opsi `AUTO_APPROVE=false` |
-| XSS lewat kata | Kata hanya huruf/angka (regex), dan React selalu me-render sebagai teks |
-| Data pribadi | Tidak mengumpulkan IP, nama, atau lokasi. ID perangkat acak dan anonim |
-| Secret tertulis di repo | `.env*` di `.gitignore`, hanya `.env.example` yang di-commit |
+| URL Apps Script bocor lalu dibanjiri | URL & secret hanya di env server (`src/lib/sheets.ts`, tanpa prefix `NEXT_PUBLIC_`). Apps Script menolak permintaan tanpa `SECRET` |
+| Spam / bot | Honeypot, waktu isi minimum 5 detik, rate limit per perangkat, batas ukuran body |
+| Rumus disisipkan lewat isian (CSV/formula injection) | Apps Script memberi petik di depan teks yang diawali `=`, `+`, `-`, `@` |
+| XSS | Semua teks dirender React sebagai teks. Pilihan hanya boleh dari daftar opsi (`z.enum`) |
+| Data pribadi | Form menanyakan **nama atau inisial**. Tidak mengumpulkan IP, lokasi, atau User-Agent mentah. ID perangkat acak dan anonim |
+| Secret tertulis di repo | `.env*` di `.gitignore`, hanya `.env.example` (kosong) yang di-commit |
 
-Header keamanan dasar di `next.config`: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` minimal.
+Header keamanan dasar di `next.config` (`X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` minimal) belum dipasang.
 
-Kalau nanti form mengumpulkan data pribadi (nama, nomor HP, email), wajib menambahkan persetujuan yang jelas dan kebijakan privasi singkat sesuai UU Pelindungan Data Pribadi (UU No. 27 Tahun 2022).
+Karena form mengumpulkan nama, sebaiknya ada kalimat singkat di dekat form tentang untuk apa data dipakai dan siapa yang bisa melihatnya, sesuai semangat UU Pelindungan Data Pribadi (UU No. 27 Tahun 2022). Teksnya menunggu client.
 
 ## 6. Performa
 
@@ -82,7 +77,7 @@ Kalau nanti form mengumpulkan data pribadi (nama, nomor HP, email), wajib menamb
 | LCP < 2,5 dtk di HP | Gambar hero diprioritaskan (`priority`), SVG dioptimalkan dengan SVGO, font `display: swap` lewat `next/font` |
 | JS kecil | Section statis tetap server component. Motion hanya dimuat di komponen yang beranimasi |
 | Gambar ringan | Foto: WebP/AVIF lewat `next/image`, ukuran sesuai breakpoint. Ilustrasi besar: SVG atau WebP ≤ 300 KB |
-| Tidak ada layout shift | Semua gambar punya `width`/`height` atau `aspect-ratio`. Word cloud punya tinggi minimum |
+| Tidak ada layout shift | Semua gambar punya `width`/`height` atau `aspect-ratio`. Tempat pesan error dicadangkan |
 | Dither | Pola CSS (`radial-gradient`), bukan gambar besar dan bukan WebGL |
 
 ## 7. SEO & share

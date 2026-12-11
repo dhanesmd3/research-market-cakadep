@@ -43,7 +43,7 @@ Warna lain di hero (merah label, kuning tanda seru, hijau semak) sudah ada di ga
 | `--color-ajakan-blue` | `#0137B0` | "MEMBANTU KAMI?" |
 | `--color-ajakan-yes` / `--color-ajakan-no` | `#258119` / `#B00B01` | Teks tombol YES / NO |
 | `--color-form-canvas` | `#7BA79B` | Kanvas Paint, tampil sebelum lanskap dimuat |
-| `--color-form-dim` | `rgb(42 68 61 / .53)` | Lapisan redup di atas lanskap (halaman 4a dan placeholder 4e) |
+| `--color-form-dim` | `rgb(42 68 61 / .53)` | Lapisan redup di atas lanskap (halaman 4a dan layar terima kasih) |
 | `--color-form-shadow` | `#06327D` | Bayangan judul pertanyaan putih |
 | `--color-form-text-shadow` | `#1B4782` | Outline teks pertanyaan putih |
 | `--color-form-blue` | `#0137B0` | Pertanyaan 2 di 4b |

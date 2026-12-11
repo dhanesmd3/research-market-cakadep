@@ -53,9 +53,8 @@ npm run dev        # http://localhost:3000
 |---|---|---|---|
 | `SHEETS_WEBAPP_URL` | ya | `https://script.google.com/macros/s/AKfy.../exec` | URL deployment Apps Script. **Server only**, jangan pakai prefix `NEXT_PUBLIC_` |
 | `SHEETS_SECRET` | ya | string acak 32+ karakter | Harus sama dengan Script Property `SECRET` di Apps Script |
-| `NEXT_PUBLIC_SITE_URL` | ya | `https://titippesan.id` | Untuk meta tag & Open Graph |
-| `NEXT_PUBLIC_WA_NUMBER` | tidak | `628xxxxxxxxxx` | Nomor tombol WhatsApp, format internasional tanpa `+` |
-| `WORDS_REVALIDATE_SECONDS` | tidak | `60` | Seberapa sering word cloud mengambil data baru dari Sheets |
+| `NEXT_PUBLIC_SITE_URL` | nanti | `https://titippesan.id` | Untuk meta tag & Open Graph (belum dipakai) |
+| `NEXT_PUBLIC_WA_NUMBER` | tidak | `628xxxxxxxxxx` | Nomor tombol WhatsApp, format internasional tanpa `+` (belum dipakai) |
 
 Cara membuat `SHEETS_WEBAPP_URL` dan `SHEETS_SECRET`: [`docs/GOOGLE-SHEETS.md`](docs/GOOGLE-SHEETS.md).
 

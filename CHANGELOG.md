@@ -15,6 +15,8 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 - Section 3 "Siapkah kalian membantu kami?": tombol YES (scroll ke form) dan NO, kaca pembesar berisi teks ajakan.
 - Section 4 form survei bergaya jendela Paint: langkah 4a (nama/inisial, fakultas, angkatan) dan 4b (dua skala 1–5 dengan slider berlian), validasi Zod per langkah dan pesan error. Belum mengirim ke Google Sheets.
 - Tombol fakultas di form memakai gambar dari desain (`form-fakultas-*.png`, 14 fakultas).
-- Form halaman 4c (jenis kegiatan & isu sosial, pilihan ganda) dan 4d (seberapa tahu Sosmas + program kerja yang diketahui). Halaman 4e sementara placeholder.
+- Form halaman 4c (jenis kegiatan & isu sosial, pilihan ganda) dan 4d (seberapa tahu Sosmas + program kerja yang diketahui).
+- Pengiriman jawaban ke Google Sheets: `POST /api/submit` (validasi Zod ulang, honeypot, batas waktu isi, deteksi perangkat), `apps-script/Code.gs` (tab Jawaban, Ringkasan dengan grafik, Panduan; rate limit per perangkat), layar terima kasih, dan pesan gagal kirim.
+- `.env.example` untuk `SHEETS_WEBAPP_URL` dan `SHEETS_SECRET`.
 - Font RetroPix (CC BY 3.0) untuk teks kecil.
 - Dependency `zod` untuk validasi form.

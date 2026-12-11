@@ -81,7 +81,7 @@ Cara membuat `SHEETS_WEBAPP_URL` dan `SHEETS_SECRET`: [`docs/GOOGLE-SHEETS.md`](
 │   └── assets/             # aset dari client (lihat docs/ASSETS.md)
 ├── src/
 │   ├── app/
-│   │   ├── fonts/          # font lokal (NT Brick Sans)
+│   │   ├── fonts/          # font lokal: NT Brick Sans, retropix/ (CC BY 3.0, wajib atribusi)
 │   │   ├── api/
 │   │   │   ├── submit/route.ts   # POST jawaban → Apps Script
 │   │   │   └── words/route.ts    # GET daftar kata untuk word cloud
@@ -89,12 +89,13 @@ Cara membuat `SHEETS_WEBAPP_URL` dan `SHEETS_SECRET`: [`docs/GOOGLE-SHEETS.md`](
 │   │   ├── layout.tsx
 │   │   └── page.tsx
 │   ├── components/
-│   │   ├── sections/       # Hero, Kenalan, Percakapan, KotakPesan, Footer
-│   │   └── ui/             # WordPill, SpeechBubble, Cursor, WhatsAppButton, ...
+│   │   ├── sections/       # Hero, Kenalan, Ajakan (+ AjakanActions), FormSurvei, Footer
+│   │   ├── form/           # ChoiceChips, ScaleSlider, Steps, NextArrow, units (r())
+│   │   └── ui/             # PixelImage, Sparkle, ...
 │   ├── content/
 │   │   └── site.ts         # SEMUA teks halaman di satu file
 │   └── lib/
-│       ├── schema.ts       # skema Zod form
+│       ├── schema.ts       # skema Zod per langkah form (4a, 4b)
 │       ├── sheets.ts       # helper panggil Apps Script
 │       └── words.ts        # normalisasi & gaya word cloud
 ├── AGENTS.md               # dibuat otomatis oleh Next.js (aturan untuk AI agent)

@@ -4,11 +4,22 @@ Form adalah bagian terpenting di proyek ini. Semua keputusan di sini mengutamaka
 
 ## 1. Field
 
-### Terlihat oleh pengisi (v1)
+### Terlihat oleh pengisi (desain section 4)
 
-| Field | Tipe | Wajib | Aturan |
-|---|---|---|---|
-| `word` | teks satu baris | ya | 1–24 karakter, hanya huruf dan angka (`/^[\p{L}\p{N}]+$/u`), tanpa spasi |
+Form berbentuk jendela Paint dengan tiga langkah di section yang sama (`#form`). Langkah berikutnya baru terbuka setelah langkah sekarang valid. Langkah yang sudah dilewati bisa dibuka lagi lewat sidebar.
+
+| Langkah | Field | Tipe | Wajib | Aturan |
+|---|---|---|---|---|
+| 4a Tentang kamu | `nama` | teks satu baris | ya | di-`trim`, 1–50 karakter. Boleh inisial |
+| 4a | `fakultas` | pilihan tunggal (chip) | ya | salah satu dari `form.tentangKamu.fakultas.options` |
+| 4a | `angkatan` | pilihan tunggal (kotak) | ya | salah satu dari `form.tentangKamu.angkatan.options` |
+| 4b Opinimu | `pentingSosmas` | skala 1–5 (slider berlian) | ya | bilangan bulat 1–5. Dianggap belum diisi sampai slider disentuh |
+| 4b | `tertarikSosmas` | skala 1–5 (slider berlian) | ya | bilangan bulat 1–5 |
+| 4c Tentang Sosmas | — | — | — | **menunggu desain** |
+
+Skema Zod per langkah ada di `src/lib/schema.ts` (`tentangKamuSchema`, `opinimuSchema`, `validateStep`). Pilihan fakultas dan angkatan dibaca dari `site.ts`, jadi menambah opsi cukup di satu tempat.
+
+> **Status:** pengiriman ke `/api/submit` dan Google Sheets belum dibuat (Fase 3). Field `word` (satu kata) dan word cloud dari v1 tidak ada di desain baru dan menunggu keputusan client. Bagian §2–§8 di bawah masih menjelaskan alur v1 dan akan diperbarui saat Fase 3.
 
 ### Tersembunyi (diisi otomatis)
 
@@ -22,7 +33,7 @@ Form adalah bagian terpenting di proyek ini. Semua keputusan di sini mengutamaka
 | `page` | `location.pathname` | ya | Berguna kalau nanti ada lebih dari satu halaman survei |
 | `device` | dihitung di server dari User-Agent | ya | `HP`, `Tablet`, atau `Desktop`. User-Agent mentah tidak disimpan |
 
-**Tidak disimpan:** alamat IP, User-Agent lengkap, lokasi, nama, atau data pribadi lainnya.
+**Tidak disimpan:** alamat IP, User-Agent lengkap, lokasi, atau data pribadi lain di luar field yang diisi sendiri oleh pengisi. Desain baru menanyakan `nama` (boleh inisial), jadi teks privasi di halaman perlu menyebutkan hal itu.
 
 ## 2. Normalisasi
 
@@ -63,6 +74,16 @@ Aturan:
 | `NETWORK` | fetch gagal / offline | Koneksi lagi putus. Kata kamu belum terkirim, coba lagi ya. |
 | `SERVER` | Apps Script error / timeout | Kotak suratnya lagi macet. Coba lagi sebentar lagi ya. |
 | `BOT` | honeypot terisi / terlalu cepat | Tidak ditampilkan. Server membalas sukses palsu supaya bot tidak belajar |
+
+Pesan error form section 4 (teks di `form.errors` pada `site.ts`). Tampil di bawah field dan terhubung lewat `aria-describedby` + `aria-invalid`. Saat NEXT ditekan, fokus pindah ke field pertama yang salah sehingga pembaca layar ikut membacakan errornya.
+
+| Kunci | Kapan | Teks |
+|---|---|---|
+| `namaKosong` | nama kosong | Isi dulu nama atau inisialmu ya. |
+| `namaPanjang` | nama > 50 karakter | Maksimal 50 karakter ya. |
+| `fakultas` | belum pilih fakultas | Pilih asal fakultasmu dulu ya. |
+| `angkatan` | belum pilih angkatan | Pilih angkatanmu dulu ya. |
+| `skala` | slider belum disentuh | Geser berliannya dulu ya. |
 
 ## 5. Kontrak API
 

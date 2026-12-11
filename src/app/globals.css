@@ -2,7 +2,10 @@
 
 /* Token desain. Rincian & aturan: docs/DESIGN-SYSTEM.md */
 @theme inline {
+  /* Judul, angka, heading pertanyaan */
   --font-brick: var(--font-nt-brick), "Arial Black", sans-serif;
+  /* Teks kecil: isi bubble, label chip, teks pertanyaan, sidebar, NEXT */
+  --font-retro: var(--font-retropix), ui-monospace, monospace;
 }
 
 @theme {
@@ -10,6 +13,29 @@
   --color-hero-sky: #00e6ff;
   --color-hero-title-shadow: #004681;
   --color-hero-label-shadow: #06327d;
+
+  /* Kenalan (section 2) */
+  --color-kenalan-night: #00408c;
+
+  /* Ajakan (section 3) */
+  --color-ajakan-sky: #c2edff;
+  --color-ajakan-title-stroke: #1270bc;
+  --color-ajakan-blue: #0137b0;
+  --color-ajakan-yes: #258119;
+  --color-ajakan-no: #b00b01;
+
+  /* Form (section 4), jendela Paint */
+  --color-form-canvas: #7ba79b;
+  --color-form-dim: rgb(42 68 61 / 0.53);
+  --color-form-shadow: #06327d;
+  --color-form-text-shadow: #1b4782;
+  --color-form-blue: #0137b0;
+  --color-form-track-2: #b01f5f;
+  --color-form-selected: #ffe14d;
+  --color-form-error: #ffe14d;
+  --color-win-face: #afafaf;
+  --color-win-panel: #d2d2d2;
+  --color-win-dark: #686868;
 
   /* Awan: fade in dulu, lalu "drift" pelan. Kiri bergerak ke kanan, kanan ke kiri. */
   --animate-awan-kiri:
@@ -99,6 +125,138 @@
 /* Aset pixel art harus tetap tajam saat diperbesar. */
 @utility pixelated {
   image-rendering: pixelated;
+}
+
+/*
+ * Outline teks ala pixel art (8 arah). Atur lewat variabel:
+ *   [--ow:2px] tebal outline, [--oc:#06327d] warna outline.
+ */
+@utility text-outline {
+  text-shadow:
+    var(--ow, 1px) 0 0 var(--oc, #000),
+    calc(var(--ow, 1px) * -1) 0 0 var(--oc, #000),
+    0 var(--ow, 1px) 0 var(--oc, #000),
+    0 calc(var(--ow, 1px) * -1) 0 var(--oc, #000),
+    var(--ow, 1px) var(--ow, 1px) 0 var(--oc, #000),
+    calc(var(--ow, 1px) * -1) var(--ow, 1px) 0 var(--oc, #000),
+    var(--ow, 1px) calc(var(--ow, 1px) * -1) 0 var(--oc, #000),
+    calc(var(--ow, 1px) * -1) calc(var(--ow, 1px) * -1) 0 var(--oc, #000);
+}
+
+/* Bentuk pil bertangga (sudut pixel). Ukuran "piksel" diatur lewat --u. */
+@utility pixel-pill {
+  --u: 2px;
+  clip-path: polygon(
+    calc(var(--u) * 4) 0,
+    calc(100% - var(--u) * 4) 0,
+    calc(100% - var(--u) * 4) var(--u),
+    calc(100% - var(--u) * 2) var(--u),
+    calc(100% - var(--u) * 2) calc(var(--u) * 2),
+    calc(100% - var(--u)) calc(var(--u) * 2),
+    calc(100% - var(--u)) calc(var(--u) * 4),
+    100% calc(var(--u) * 4),
+    100% calc(100% - var(--u) * 4),
+    calc(100% - var(--u)) calc(100% - var(--u) * 4),
+    calc(100% - var(--u)) calc(100% - var(--u) * 2),
+    calc(100% - var(--u) * 2) calc(100% - var(--u) * 2),
+    calc(100% - var(--u) * 2) calc(100% - var(--u)),
+    calc(100% - var(--u) * 4) calc(100% - var(--u)),
+    calc(100% - var(--u) * 4) 100%,
+    calc(var(--u) * 4) 100%,
+    calc(var(--u) * 4) calc(100% - var(--u)),
+    calc(var(--u) * 2) calc(100% - var(--u)),
+    calc(var(--u) * 2) calc(100% - var(--u) * 2),
+    var(--u) calc(100% - var(--u) * 2),
+    var(--u) calc(100% - var(--u) * 4),
+    0 calc(100% - var(--u) * 4),
+    0 calc(var(--u) * 4),
+    var(--u) calc(var(--u) * 4),
+    var(--u) calc(var(--u) * 2),
+    calc(var(--u) * 2) calc(var(--u) * 2),
+    calc(var(--u) * 2) var(--u),
+    calc(var(--u) * 4) var(--u)
+  );
+}
+
+/*
+ * Kotak putih berbingkai hitam bertangga dari ui-tombol.png (9-slice).
+ * Tebal bingkai diatur lewat --bw.
+ */
+@utility pixel-box {
+  border-style: solid;
+  border-width: var(--bw, 12px);
+  border-image: url("/assets/ui-tombol.png") 26 fill / var(--bw, 12px) stretch;
+  image-rendering: pixelated;
+}
+
+/* Bevel ala Windows 95 */
+@utility win-raised {
+  box-shadow:
+    inset -1px -1px 0 #0a0a0a,
+    inset 1px 1px 0 #ffffff,
+    inset -2px -2px 0 #808080,
+    inset 2px 2px 0 #dfdfdf;
+}
+@utility win-sunken {
+  box-shadow:
+    inset 1px 1px 0 #808080,
+    inset -1px -1px 0 #ffffff,
+    inset 2px 2px 0 #0a0a0a,
+    inset -2px -2px 0 #dfdfdf;
+}
+
+/*
+ * Slider skala 1–5 dengan berlian sebagai pegangan.
+ * --thumb-w / --thumb-h diatur di komponen supaya ikut ukuran layout.
+ */
+.scale-range {
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.scale-range::-webkit-slider-runnable-track {
+  background: transparent;
+  height: var(--thumb-h);
+}
+.scale-range::-moz-range-track {
+  background: transparent;
+  height: var(--thumb-h);
+}
+.scale-range::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb-w);
+  height: var(--thumb-h);
+  border: 0;
+  background: url("/assets/form-berlian.png") center / contain no-repeat;
+  image-rendering: pixelated;
+  cursor: grab;
+}
+.scale-range::-moz-range-thumb {
+  width: var(--thumb-w);
+  height: var(--thumb-h);
+  border: 0;
+  border-radius: 0;
+  background: url("/assets/form-berlian.png") center / contain no-repeat;
+  image-rendering: pixelated;
+  cursor: grab;
+}
+.scale-range:focus-visible {
+  outline: none;
+}
+.scale-range:focus-visible::-webkit-slider-thumb {
+  filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 3px #ffe14d) drop-shadow(0 0 3px #ffe14d);
+}
+.scale-range:focus-visible::-moz-range-thumb {
+  filter: drop-shadow(0 0 3px #ffe14d) drop-shadow(0 0 3px #ffe14d);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {

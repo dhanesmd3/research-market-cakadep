@@ -35,62 +35,66 @@ Desain final, acuan: `docs/mockup/section-1-hero.png`. Gaya pixel art: langit, a
 
 Tidak ada teks isi atau link "scroll" di desain section 1, jadi `hero.body` dan `hero.scrollCta` versi lama dihapus. Kebutuhan F-09 di PRD menunggu konfirmasi client.
 
-## 3. Kenalan — `#kenalan`
+## 3. Kenalan (section 2): `#kenalan`
 
-Dua kartu profil berdampingan (desktop) atau bertumpuk (HP).
+Desain final, acuan: `docs/mockup/section-2-kenalan.png`. Latar malam biru tua, mobil merah di tengah, lampu warna-warni, pohon pink di kiri-kanan.
 
-| Kunci | Kartu 1 | Kartu 2 |
+| Kunci | Isi | Catatan |
 |---|---|---|
-| `people[n].name` | [NAMA LENGKAP 1] | [NAMA LENGKAP 2] |
-| `people[n].role` | [FAKULTAS/JABATAN] [ANGKATAN] | [FAKULTAS/JABATAN] [ANGKATAN] |
-| `people[n].photo` | `assets/orang-1.webp` (latar transparan) | `assets/orang-2.webp` |
-| `people[n].bg` | `assets/orang-1-bg.webp` | `assets/orang-2-bg.webp` |
-| `people[n].avatar` | `assets/orang-1-avatar.webp` | `assets/orang-2-avatar.webp` |
-| `people[n].alt` | Foto [NAMA LENGKAP 1] | Foto [NAMA LENGKAP 2] |
+| `kenalan.title` | Mari saling mengenal | Teksnya sudah tergambar di `kenalan-judul.png`. String ini dipakai sebagai `alt` dan isi `<h2>` |
+| `kenalan.bubbles[0]` | [ISI BUBBLE KIRI] | Font RetroPix |
+| `kenalan.bubbles[1]` | [ISI BUBBLE ATAS] | Font RetroPix |
+| `kenalan.bubbles[2]` | [ISI BUBBLE KANAN] | Font RetroPix |
 
-## 4. Percakapan
+Di mockup, isi ketiga bubble masih kosong, jadi teksnya **menunggu client**. Konten kartu profil, avatar, dan percakapan versi lama tidak dipakai di desain ini.
 
-Daftar pesan bergantian ala chat. Tiap pesan punya avatar pengirim. Pesan muncul satu per satu saat di-scroll.
+## 4. Ajakan (section 3): `#ajakan`
 
-| # | Pengirim | Isi sementara |
+Acuan: `docs/mockup/section-3-ajakan.png` dan `docs/mockup/section-3-kaca-pembesar-dengan-teks.png`.
+
+| Kunci | Isi | Catatan |
 |---|---|---|
-| 1 | Orang 1 | Hai! Aku [NAMA PANGGILAN 1] dari [ASAL]. |
-| 2 | Orang 2 | Aku [NAMA PANGGILAN 2] dari [ASAL]. Kami lagi menyusun ide untuk [TUJUAN]. |
-| 3 | Orang 1 | Ide yang bagus nggak cuma datang dari ruang rapat. Kami mau dengar langsung dari kamu. |
-| 4 | Orang 2 | Soalnya ini nggak bisa kami kerjakan berdua saja. |
-| 5 | Orang 1 | Semua jawaban kami baca satu-satu, dan jadi bahan buat langkah berikutnya. |
-| 6 | Orang 2 | Cuma butuh sekitar 2 menit. Makasih sudah mau bersuara! |
-| — | Penutup | Salam hangat, [NAMA 1] & [NAMA 2] |
+| `ajakan.titleLines` | SIAPKAH / KALIAN | `<h2>`, NT Brick Sans putih dengan outline biru |
+| `ajakan.subtitle` | MEMBANTU KAMI? | Bagian dari `<h2>` yang sama, biru tua |
+| `ajakan.lensText` | KAMI SEDANG MENYUSUN ARAH GERAK SOSMAS BEM UI 2027 YANG LEBIH ADAPTIF, INKLUSIF SERTA MAMPU MEMBERIKAN KEBERMANFAATAN. TETAPI TENTUNYA, KAMI JUGA BUTUH BANTUAN TEMAN-TEMAN SEKALIAN | Di dalam lensa kaca pembesar, miring, RetroPix |
+| `ajakan.yes` | YES | Scroll ke form lalu fokus ke kolom nama |
+| `ajakan.no` | NO | Menampilkan `ajakan.noMessage` |
+| `ajakan.noMessage` | Yaah... kalau berubah pikiran, form-nya ada di bawah ya! | **Copy sementara.** Perilaku tombol NO belum ada di desain, menunggu client |
 
-Struktur data di `site.ts`:
+## 5. Form survei (section 4): `#form`
 
-```ts
-chat: [
-  { from: 0, text: "…" }, // 0 = people[0], 1 = people[1]
-  { from: 1, text: "…" },
-],
-chatSignoff: "Salam hangat, … & …",
-```
+Bentuknya jendela Paint jadul. Satu section berisi beberapa langkah (4a → 4b → 4c) yang diganti di tempat, tidak pindah halaman. Acuan: `docs/mockup/section-4a-form-tentang-kamu.png`, `section-4a-fakultas-zoom.png`, `section-4b-form-opinimu.png`. Field, validasi, dan pesan error ada di `FORM.md`.
 
-Jumlah pesan bebas. Komponen membaca array, jadi menambah atau menghapus pesan tidak perlu mengubah kode.
-
-## 5. Kotak pesan (form + word cloud) — `#kotak-pesan`
-
-| Kunci | Isi sementara |
+| Kunci | Isi |
 |---|---|
-| `form.title` (H2) | Yuk, bantu [NAMA 1] & [NAMA 2] wujudkan [TUJUAN] |
-| `form.body` | Satu kata darimu, tapi penting banget buat kami. |
-| `form.label` (aksesibilitas) | Tulis satu kata untuk kami |
-| `form.placeholder` | Tinggalkan satu kata… |
-| `form.hint` | Satu kata, huruf atau angka, maks. 24 karakter. |
-| `form.submit` | Kirim |
-| `form.sending` | Mengirim… |
-| `form.success` | Terkirim! Kata kamu sudah masuk kotak. |
-| `form.loadingCloud` | Membuka kotak surat… |
-| `form.emptyCloud` | Belum ada kata. Jadilah yang pertama! |
-| Ilustrasi | Kotak surat (`assets/kotak-surat.svg`), bendera bergerak saat kata terkirim |
+| `form.srTitle` | Form survei (judul untuk screen reader saja) |
+| `form.menu` | File, Edit, View, Image, Options, Help (menu bar Paint versi HP) |
+| `form.next` | NEXT |
+| `form.steps[0..2].label` | TENTANG KAMU, OPINIMU, TENTANG SOSMAS (sidebar langkah) |
 
-Pesan error ada di `FORM.md` §4.
+### 4a. Tentang kamu (`form.tentangKamu`)
+
+| Kunci | Isi |
+|---|---|
+| `nama.label` | 01. NAMA ATAU INISIAL |
+| `fakultas.label` | 02. ASAL FAKULTAS |
+| `fakultas.options` | FK, FH, FT, FEB, FISIP, FPSI, FKM, FIB, FIK, FASILKOM, FMIPA, FF, VOKASI, FKG |
+| `angkatan.label` | 03. ANGKATAN |
+| `angkatan.options` | 2023, 2024, 2025, 2026 |
+
+### 4b. Opinimu (`form.opinimu`)
+
+| Kunci | Isi |
+|---|---|
+| `hint` | (GESER BERLIANNYA) |
+| `questions[0]` | **01. MENURUT KAMU,** SEBERAPA PENTING KEGIATAN SOSIAL MASYARAKAT BAGI IKM UI DAN MASYARAKAT? Skala 1–5: SANGAT TIDAK PENTING → SANGAT PENTING |
+| `questions[1]` | **02. SEBERAPA TERTARIK** KAMU UNTUK MENGIKUTI KEGIATAN SOSIAL MASYARAKAT? Skala 1–5: SANGAT TIDAK TERTARIK → SANGAT TERTARIK |
+
+### 4c. Tentang Sosmas (`form.tentangSosmas`)
+
+Desain belum ada. Sementara tampil `[BAGIAN TENTANG SOSMAS MENUNGGU DESAIN]`.
+
+> Word cloud dan pesan sukses versi lama belum ada di desain baru. Copy-nya ditambahkan lagi setelah desain 4c dan halaman terima kasih dikirim.
 
 ## 6. Footer
 
@@ -118,13 +122,9 @@ Link dibuat dengan `https://wa.me/<nomor>?text=<pesan ter-encode>`. Posisi: kana
 export const site = {
   meta: { title: "…", description: "…", ogImage: "/og.png" },
   hero: { greeting: "HALO,", audience: "TEMAN - TEMAN", images: { langit: …, awan: …, /* dst. */ } },
-  people: [
-    { name: "…", role: "…", photo: "/assets/orang-1.webp", bg: "/assets/orang-1-bg.webp", avatar: "/assets/orang-1-avatar.webp", alt: "…" },
-    { name: "…", role: "…", photo: "/assets/orang-2.webp", bg: "/assets/orang-2-bg.webp", avatar: "/assets/orang-2-avatar.webp", alt: "…" },
-  ],
-  chat: [{ from: 0, text: "…" }],
-  chatSignoff: "…",
-  form: { title: "…", body: "…", label: "…", placeholder: "…", hint: "…", submit: "…", sending: "…", success: "…", loadingCloud: "…", emptyCloud: "…" },
+  kenalan: { title: "…", bubbles: ["…", "…", "…"], images: { … } },
+  ajakan: { titleLines: ["…", "…"], subtitle: "…", lensText: "…", yes: "…", no: "…", noMessage: "…", images: { … } },
+  form: { srTitle: "…", menu: […], next: "…", steps: […], tentangKamu: { … }, opinimu: { … }, tentangSosmas: { … }, errors: { … }, images: { … } },
   footer: { credit: "…" },
   whatsapp: { message: "…", label: "…" },
 } as const;

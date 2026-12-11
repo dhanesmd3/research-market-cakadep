@@ -33,6 +33,24 @@ Ditulis di `src/app/globals.css` (`@theme`), dipakai lewat kelas Tailwind (`bg-h
 
 Warna lain di hero (merah label, kuning tanda seru, hijau semak) sudah ada di gambar pixel art, bukan token.
 
+### Warna section 2–4 (final)
+
+| Token | Hex | Dipakai untuk |
+|---|---|---|
+| `--color-kenalan-night` | `#00408C` | Latar malam section 2 |
+| `--color-ajakan-sky` | `#C2EDFF` | Latar section 3 (dan latar form di HP/tablet) |
+| `--color-ajakan-title-stroke` | `#1270BC` | Outline "SIAPKAH KALIAN" |
+| `--color-ajakan-blue` | `#0137B0` | "MEMBANTU KAMI?" |
+| `--color-ajakan-yes` / `--color-ajakan-no` | `#258119` / `#B00B01` | Teks tombol YES / NO |
+| `--color-form-canvas` | `#7BA79B` | Kanvas Paint, tampil sebelum lanskap dimuat |
+| `--color-form-dim` | `rgb(42 68 61 / .53)` | Lapisan redup di atas lanskap (langkah 4a, 4c) |
+| `--color-form-shadow` | `#06327D` | Bayangan judul pertanyaan putih |
+| `--color-form-text-shadow` | `#1B4782` | Outline teks pertanyaan putih |
+| `--color-form-blue` | `#0137B0` | Pertanyaan 2 di 4b |
+| `--color-form-track-2` | `#B01F5F` | Garis slider pertanyaan 2 |
+| `--color-form-selected` / `--color-form-error` | `#FFE14D` | Outline pilihan aktif, teks error (kuning, kontras tinggi di kanvas hijau gelap) |
+| `--color-win-face` / `--color-win-panel` / `--color-win-dark` | `#AFAFAF` / `#D2D2D2` / `#686868` | Bingkai jendela Paint versi CSS (HP/tablet) |
+
 ## 2. Tipografi
 
 **Judul hero:** NT Brick Sans (`next/font/local`, `src/app/fonts/nt-brick-sans.ttf`), kelas `font-brick`. Status lisensi: `ASSETS.md` §4.
@@ -43,6 +61,12 @@ Warna lain di hero (merah label, kuning tanda seru, hijau semak) sudah ada di ga
 | "TEMAN - TEMAN" | ≈ 3,2% lebar hero (desktop) | putih, bayangan keras `0.08em 0.08em` biru tua, di tengah label merah |
 
 Ukuran judul memakai unit `cqw`, jadi ikut lebar grup judul, bukan breakpoint.
+
+**Teks kecil pixel:** RetroPix (`next/font/local`, `src/app/fonts/retropix/retropix.otf`), kelas `font-retro`. Dipakai untuk bubble section 2, teks lensa section 3, chip fakultas, input nama, isi pertanyaan, caption skala, label sidebar, dan NEXT. Lisensi CC BY 3.0, wajib atribusi (`ASSETS.md` §4).
+
+NT Brick Sans juga dipakai untuk judul section 3, tombol YES/NO, judul pertanyaan form, angkatan, dan angka skala.
+
+**Unit di form (`--r`):** satu `--r` = satu piksel kanvas mockup (lebar kanvas 842). Di desktop `--r = 100cqw / 842`, jadi seluruh isi kanvas ikut skala jendela. Di HP `--r` tetap (0,78 px; `sm` 0,95 px; `md` 1,05 px). Helper: `r(n)` di `src/components/form/units.ts`.
 
 Font teks lain sementara: **Figtree** (Google Fonts) lewat `next/font/google`, belum dipasang. Ganti dengan font dari desain client, dengan syarat tersedia untuk web (lihat `ASSETS.md` §4).
 
@@ -75,9 +99,9 @@ Padding samping: `clamp(16px, 4vw, 56px)`.
 |---|---|---|
 | Header | Tidak ada di desain (lihat `CONTENT.md` §1) | – |
 | Hero | Tinggi 1 layar (`100svh`, min. 560 px, maks. 860 px). Grup judul 88% lebar, di tengah (±38% dari atas). Awan kiri atas & kanan tengah, semak di atas tanah, tanah tinggi 22% lebar layar | **Mulai `md` (768):** kanvas rasio mockup 1456 × 798, semua elemen diposisikan dalam persen sesuai `docs/mockup/section-1-hero.png` |
-| Kenalan | Kartu bertumpuk, foto 4:5 | Dua kartu berdampingan |
-| Percakapan | Bubble lebar 85%, avatar 36 px | Bubble maks. 560 px, avatar 48 px |
-| Kotak pesan | Ilustrasi kotak surat (tinggi maks. 280 px) → input → word cloud | Word cloud kiri, kotak surat + input kanan |
+| Kenalan (section 2) | Kanvas 9:16. Badge di atas, tiga bubble bertumpuk zig-zag, lampu di belakang, mobil + pohon di bawah | **Mulai `md`:** kanvas rasio 1366 × 702, posisi persen sesuai mockup |
+| Ajakan (section 3) | Kanvas 9:19. Judul → YES/NO → kaca pembesar besar di bawah | **Mulai `md`:** kanvas 1366 × 704. Kaca pembesar di kiri, menjorok ke section 2 dan ke jendela Paint. Latar skala 1:1 dari `section-3-latar-lengkap.png`: dua awan berjarak di tengah, kotak-kotak biru mentok ke tepi kanan |
+| Form (section 4) | Jendela Paint dibuat dengan CSS (bevel Win95): menu bar → strip 3 langkah → kanvas. Chip fakultas 3 kolom (`sm` 4 kolom) | **Mulai `lg`:** gambar `form-jendela-paint.png` rasio 1366 × 773, sidebar dan kanvas ditumpuk tepat di atas gambar |
 | Footer | Ilustrasi dipotong tengah (`object-position: center`) | Ilustrasi penuh selebar layar |
 | Tombol WA | 56 px, kanan bawah 16 px | 76 px, kanan bawah 40 px |
 | Kursor kotak | **Tidak tampil** (perangkat sentuh) | Tampil, hanya jika `(hover: hover) and (pointer: fine)` |
@@ -85,6 +109,22 @@ Padding samping: `clamp(16px, 4vw, 56px)`.
 Di HP, saat input fokus dan keyboard terbuka, tombol WA disembunyikan supaya tidak menutupi tombol kirim.
 
 ## 5. Komponen
+
+### Section 2–4 (sudah dibuat)
+
+| Komponen | File | Catatan |
+|---|---|---|
+| `PixelImage` / `Deco` | `src/components/ui/PixelImage.tsx` | `next/image` + `unoptimized` + `pixelated`. `alt` kosong otomatis `aria-hidden` |
+| `Sparkle` | `src/components/ui/Sparkle.tsx` | Kilau kuning 4 sudut, SVG grid 9 × 11 |
+| `AjakanActions` | `src/components/sections/AjakanActions.tsx` | Tombol YES/NO memakai `pixel-box` (9-slice `ui-tombol.png`) |
+| `ChoiceChips` | `src/components/form/ChoiceChips.tsx` | Radio group. Varian `chip` (gambar tombol fakultas dari `form.tentangKamu.fakultas.images`, rasio 126 × 43,5; kalau gambarnya belum ada, pakai pil CSS `pixel-pill` dengan rasio sama) dan `box` (kotak putih, angkatan). Terpilih: outline kuning + naik 2 px; yang lain jadi 60% |
+| `ScaleSlider` | `src/components/form/ScaleSlider.tsx` | `input[type=range]` 1–5, jempolnya `form-berlian.png`. Angka bisa diklik. Belum dianggap terisi sampai disentuh |
+| `NextArrow` | `src/components/form/NextArrow.tsx` | Panah pixel kuning SVG. Di 4b ukurannya 70% supaya tidak menabrak caption skala |
+| `FieldError` | `src/components/form/ChoiceChips.tsx` | Tinggi dicadangkan supaya layout tidak loncat saat error muncul |
+
+Utilitas CSS di `globals.css`: `text-outline` (outline 8 arah lewat `--ow`/`--oc`), `pixel-pill` (sudut berundak lewat `--u`), `pixel-box` (`--bw`), `win-raised` / `win-sunken` (bevel Win95), `.scale-range`.
+
+> Komponen di bawah ini dari rancangan v1 (sebelum desain client) dan belum dipakai.
 
 ### `WordPill`
 
@@ -126,6 +166,8 @@ Kotak 48 px dengan border titik-titik hitam dan titik tengah, mengikuti kursor. 
 | Awan kanan di hero (`animate-awan-kanan`) | Fade in, lalu **drift** pelan ke kiri sejauh 8% lebar awan, lalu kembali | fade 1,2 dtk, drift 30 dtk bolak-balik |
 | Vines di hero (`animate-vines`) | Bergoyang ±3° dari titik atas | 3 dtk, bolak-balik |
 | Tanda seru di hero (`animate-seru`) | Diam, lalu "boing" goyang + membesar sedikit. Patah-patah (`steps`) biar terasa 8-bit | 2,6 dtk loop |
+| Tombol YES | Scroll halus ke form lalu fokus ke kolom nama (`scroll-behavior: smooth`, jadi `auto` saat reduced motion) | ±0,4 dtk |
+| Panah NEXT | Geser 4 px ke kanan saat hover | transisi default |
 | Pesan chat | Fade + naik 16 px saat terlihat | 0,4 dtk |
 | Bendera kotak surat | Turun lalu naik saat terkirim | 0,7 dtk, easing memantul |
 | Kata baru | `pop` | 0,8 dtk |

@@ -28,6 +28,23 @@ Simpan di `public/assets/`. Status: ☐ belum, ◐ sementara, ☑ final.
 | `hero-semak-kiri.png` | Semak + jamur (kiri bawah) | PNG | 395 × 205 | transparan | ☑ |
 | `hero-semak-kanan.png` | Semak berbunga (kanan bawah) | PNG | 609 × 177 | transparan | ☑ |
 | `hero-tanah.png` | Rumput + tanah (paling bawah) | PNG | 1749 × 152 | penuh | ☑ |
+| `kenalan-judul.png` | Badge "MARI SALING MENGENAL" (teks sudah di gambar) | PNG | 508 × 151 | transparan | ☑ |
+| `kenalan-mobil.png` | Mobil merah | PNG | 680 × 544 | transparan | ☑ |
+| `kenalan-lampu.png` | Lampu warna-warni (grid titik) | PNG | 1477 × 695 | transparan | ☑ |
+| `kenalan-bubble.png` | Bubble percakapan kosong (dipakai 3×) | PNG | 345 × 107 | transparan | ☑ |
+| `kenalan-pohon-kiri.png` / `kenalan-pohon-kanan.png` | Pohon pink | PNG | 422 × 422 / 435 × 438 | transparan | ☑ |
+| `kenalan-kilau-kiri.png` / `kenalan-kilau-kanan.png` | Kilau bintang | PNG | 118 × 256 / 209 × 238 | transparan | ☑ |
+| `kenalan-bintang-warna.png` | Bintang warna (dipakai 2×, satu dicerminkan) | PNG | 219 × 178 | transparan | ☑ |
+| `ajakan-latar.png` | Latar langit + grid biru section 3 | PNG | 1503 × 705 | transparan | ☑ |
+| `ajakan-awan-kiri.png` / `ajakan-awan-kanan.png` | Awan di atas section 3 (kiri dan kanan, ada jarak di tengah) | PNG | 620 × 167 | transparan | ☑ |
+| `ajakan-kaca-pembesar.png` | Kaca pembesar + bunga (teks lensa ditulis di web) | PNG | 905 × 1114 | transparan | ☑ |
+| `ui-tombol.png` | Kotak tombol putih (9-slice, sudut 26 px) untuk YES/NO dan angkatan | PNG | 250 × 133 | transparan | ☑ |
+| `form-jendela-paint.png` | Jendela Paint (toolbox, kanvas, sidebar) untuk desktop | PNG | 1379 × 829 | penuh | ◐ (ikon bola tenis di toolbox belum ada) |
+| `form-lanskap.png` | Lanskap pixel di kanvas form | PNG | 992 × 418 | penuh | ☑ (lihat §6) |
+| `form-ikon-tentang-kamu.png` / `form-ikon-opinimu.png` / `form-ikon-tentang-sosmas.png` | Ikon sidebar langkah form | PNG | ±100 × 110 | transparan | ☑ |
+| `form-kilau.png` | Kilau kuning di kanvas | PNG | 97 × 90 | transparan | ☑ |
+| `form-fakultas-<kode>.png` | Tombol fakultas berisi teks nama fakultas (14 file: fk, fh, ft, feb, fisip, fpsi, fkm, fib, fik, fasilkom, fmipa, ff, vokasi, fkg). Dicrop ke 126 × 43–44 | PNG | **504 px lebar (export 4×)** | transparan | ◐ (file sekarang cuma 126 px dan sudah blur dari export, jadi buram di layar retina. Minta export ulang 4×) |
+| `form-berlian.png` | Berlian pink, jempol slider skala | PNG | 65 × 51 | transparan | ☑ |
 | `orang-1.webp` | Foto orang 1 (badan, tanpa latar) | PNG/WebP | 1200 px tinggi | transparan | ☐ |
 | `orang-1-bg.webp` | Latar kartu orang 1 | PNG/JPG | 1200 × 1500 | penuh | ☐ |
 | `orang-1-avatar.webp` | Avatar bulat untuk chat | PNG/JPG persegi | 256 × 256 | bebas | ☐ |
@@ -43,7 +60,18 @@ Nama file kebab-case, huruf kecil, tanpa spasi. Aset per section diberi awalan n
 
 Mockup utuh per section disimpan di `docs/mockup/` sebagai acuan, misalnya `docs/mockup/section-1-hero.png`. File ini tidak dipasang di web.
 
-### Aset pixel art (section 1)
+| Mockup | Isi |
+|---|---|
+| `halaman-penuh.png` | Seluruh halaman 1366 px (konten sampai y 2925) |
+| `section-2-kenalan.png`, `section-3-ajakan.png` | Section 2 dan 3 |
+| `section-3-kaca-pembesar-dengan-teks.png` | Acuan posisi teks di lensa |
+| `section-3-latar-lengkap.png` | Latar section 3 utuh (awan + kotak-kotak, 1503 × 709). Acuan posisi: skala 1:1, digeser 37 px ke kiri, jadi kotak-kotak terpotong di tepi kanan dan ada jarak di antara dua awan |
+| `section-4a-form-tentang-kamu.png`, `section-4a-fakultas-zoom.png`, `section-4b-form-opinimu.png` | Form langkah 4a dan 4b |
+| `section-4-jendela-paint-tanpa-sidebar.png`, `section-4-lanskap-asli.png` | Versi aset yang tidak dipakai (cadangan) |
+
+Elemen kecil yang tidak dikirim sebagai file dibuat developer sebagai SVG/CSS: panah NEXT (`NextArrow.tsx`), kilau kuning section 3 (`Sparkle.tsx`), bingkai jendela Paint versi HP, dan tombol fakultas cadangan (tombol CSS, dipakai otomatis kalau gambarnya belum ada).
+
+### Aset pixel art (section 1–4)
 
 Ukuran file pixel art boleh kecil, karena di web diperbesar dengan `image-rendering: pixelated` sehingga tetap tajam. Yang penting: kirim ulang dengan **skala yang sama** antar-elemen, dan jangan di-export dengan efek blur/halus.
 
@@ -76,7 +104,8 @@ Jangan pakai trik menambah elemen tak terlihat untuk mengakali export, karena it
 
 | Font | File | Dipakai untuk | Lisensi |
 |---|---|---|---|
-| NT Brick Sans (Nurrontype, 2022) | `src/app/fonts/nt-brick-sans.ttf` | Judul hero: "HALO," dan "TEMAN - TEMAN" | ⚠️ **Belum ada bukti lisensi web.** Metadata font menandai embedding terbatas (`fsType` 4). Pemilik repo sedang mencari versi berlisensi; ganti file-nya di path yang sama, tidak perlu ubah kode |
+| NT Brick Sans (Nurrontype, 2022) | `src/app/fonts/nt-brick-sans.ttf` | Judul dan angka: "HALO,", "TEMAN - TEMAN", "SIAPKAH KALIAN", YES/NO, judul pertanyaan form, angkatan, angka skala | ⚠️ **Belum ada bukti lisensi web.** Metadata font menandai embedding terbatas (`fsType` 4). Pemilik repo sedang mencari versi berlisensi; ganti file-nya di path yang sama, tidak perlu ubah kode |
+| RetroPix (Brandon Kleeman) | `src/app/fonts/retropix/retropix.otf` | Teks kecil: bubble section 2, teks lensa, chip fakultas, input nama, isi pertanyaan, caption skala, label sidebar, NEXT | CC BY 3.0. **Wajib atribusi** (nama pembuat + link lisensi) di halaman, misalnya di footer. `license.txt` dan `readme.txt` harus tetap ikut di folder font |
 
 ## 5. Efek dither / halftone
 
@@ -101,3 +130,4 @@ Client cukup mengirim versi gumpalan polos (warna rata). Teksturnya ditambahkan 
    ```bash
    python -c "from PIL import Image;import base64,io;b=io.BytesIO();Image.open('public/assets/hero-langit.png').convert('RGB').resize((24,18),Image.BOX).save(b,'PNG',optimize=True);print('data:image/png;base64,'+base64.b64encode(b.getvalue()).decode())"
    ```
+6. **`form-lanskap.png`** dibuat dari `docs/mockup/section-4-lanskap-asli.png`. File asli sudah ditimpa lapisan gelap (rgba(42, 68, 61, 0.53) di x 101–981), jadi lapisan itu dihitung balik supaya lanskapnya terang lagi. Efek redup di langkah 4a/4c sekarang dibuat dengan CSS (`bg-form-dim`), sedangkan 4b memakai lanskap terang seperti di mockup.

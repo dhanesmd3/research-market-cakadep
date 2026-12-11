@@ -3,7 +3,7 @@
  * Rincian per section: docs/CONTENT.md. Ubah file itu juga kalau teks berubah.
  */
 
-type PixelImage = {
+export type PixelImage = {
   src: string;
   /** Ukuran asli file, dipakai next/image untuk mencegah layout shift. */
   width: number;
@@ -47,6 +47,130 @@ export const site = {
       semakKiri: img("/assets/hero-semak-kiri.png", 395, 205),
       semakKanan: img("/assets/hero-semak-kanan.png", 609, 177),
       tanah: img("/assets/hero-tanah.png", 1749, 152),
+    },
+  },
+
+  /** Section 2: "Mari saling mengenal" (mobil + 3 bubble). */
+  kenalan: {
+    /** Teks judul. Judulnya berupa gambar, teks ini jadi alt-nya. */
+    title: "Mari saling mengenal",
+    /**
+     * Isi 3 bubble: kiri, atas, kanan. Di desain masih kosong, isi dari client.
+     * String kosong = bubble tampil kosong seperti desain.
+     */
+    bubbles: ["[ISI BUBBLE KIRI]", "[ISI BUBBLE ATAS]", "[ISI BUBBLE KANAN]"],
+    images: {
+      judul: img("/assets/kenalan-judul.png", 508, 151),
+      mobil: img("/assets/kenalan-mobil.png", 680, 544),
+      bubble: img("/assets/kenalan-bubble.png", 345, 107),
+      lampu: img("/assets/kenalan-lampu.png", 1477, 695),
+      pohonKiri: img("/assets/kenalan-pohon-kiri.png", 422, 422),
+      pohonKanan: img("/assets/kenalan-pohon-kanan.png", 435, 438),
+      kilauKiri: img("/assets/kenalan-kilau-kiri.png", 118, 256),
+      kilauKanan: img("/assets/kenalan-kilau-kanan.png", 209, 238),
+      bintangWarna: img("/assets/kenalan-bintang-warna.png", 219, 178),
+    },
+  },
+
+  /** Section 3: "Siapkah kalian membantu kami?" */
+  ajakan: {
+    titleLines: ["SIAPKAH", "KALIAN"],
+    subtitle: "MEMBANTU KAMI?",
+    /** Teks di dalam kaca pembesar. */
+    lensText:
+      "KAMI SEDANG MENYUSUN ARAH GERAK SOSMAS BEM UI 2027 YANG LEBIH ADAPTIF, INKLUSIF SERTA MAMPU MEMBERIKAN KEBERMANFAATAN. TETAPI TENTUNYA, KAMI JUGA BUTUH BANTUAN TEMAN-TEMAN SEKALIAN",
+    yes: "YES",
+    no: "NO",
+    /** Muncul setelah klik NO. Teks sementara, belum ada di desain. */
+    noMessage: "Yaah... kalau berubah pikiran, form-nya ada di bawah ya!",
+    images: {
+      latar: img("/assets/ajakan-latar.png", 1503, 705),
+      awanKiri: img("/assets/ajakan-awan-kiri.png", 620, 167),
+      awanKanan: img("/assets/ajakan-awan-kanan.png", 620, 167),
+      kacaPembesar: img("/assets/ajakan-kaca-pembesar.png", 905, 1114),
+    },
+  },
+
+  /** Section 4: form bertahap di dalam jendela Paint. */
+  form: {
+    /** Judul untuk pembaca layar (tidak tampil). */
+    srTitle: "Form survei",
+    menu: ["File", "Edit", "View", "Image", "Options", "Help"],
+    next: "NEXT",
+    steps: [
+      { id: "tentang-kamu", label: "TENTANG KAMU", icon: img("/assets/form-ikon-tentang-kamu.png", 97, 109) },
+      { id: "opinimu", label: "OPINIMU", icon: img("/assets/form-ikon-opinimu.png", 119, 122) },
+      { id: "tentang-sosmas", label: "TENTANG SOSMAS", icon: img("/assets/form-ikon-tentang-sosmas.png", 96, 110) },
+    ],
+
+    /** 4a: Tentang kamu */
+    tentangKamu: {
+      nama: { label: "01. NAMA ATAU INISIAL", maxLength: 50 },
+      fakultas: {
+        label: "02. ASAL FAKULTAS",
+        options: ["FK", "FH", "FT", "FEB", "FISIP", "FPSI", "FKM", "FIB", "FIK", "FASILKOM", "FMIPA", "FF", "VOKASI", "FKG"],
+        /**
+         * Gambar tombol dari desain (teks nama fakultas sudah ada di gambar).
+         * Fakultas tanpa gambar otomatis memakai tombol CSS (ChoiceChips).
+         */
+        images: {
+          FK: img("/assets/form-fakultas-fk.png", 126, 43),
+          FH: img("/assets/form-fakultas-fh.png", 126, 44),
+          FT: img("/assets/form-fakultas-ft.png", 126, 44),
+          FEB: img("/assets/form-fakultas-feb.png", 126, 44),
+          FISIP: img("/assets/form-fakultas-fisip.png", 126, 44),
+          FPSI: img("/assets/form-fakultas-fpsi.png", 126, 44),
+          FKM: img("/assets/form-fakultas-fkm.png", 126, 44),
+          FIB: img("/assets/form-fakultas-fib.png", 126, 44),
+          FIK: img("/assets/form-fakultas-fik.png", 126, 43),
+          FASILKOM: img("/assets/form-fakultas-fasilkom.png", 126, 43),
+          FMIPA: img("/assets/form-fakultas-fmipa.png", 126, 43),
+          FF: img("/assets/form-fakultas-ff.png", 126, 43),
+          VOKASI: img("/assets/form-fakultas-vokasi.png", 126, 44),
+          FKG: img("/assets/form-fakultas-fkg.png", 126, 43),
+        },
+      },
+      angkatan: { label: "03. ANGKATAN", options: ["2023", "2024", "2025", "2026"] },
+    },
+
+    /** 4b: Opinimu. Skala 1–5, geser berlian. */
+    opinimu: {
+      hint: "(GESER BERLIANNYA)",
+      questions: [
+        {
+          id: "pentingSosmas",
+          heading: "01. MENURUT KAMU,",
+          text: "SEBERAPA PENTING KEGIATAN SOSIAL MASYARAKAT BAGI IKM UI DAN MASYARAKAT?",
+          minLabel: "SANGAT TIDAK PENTING",
+          maxLabel: "SANGAT PENTING",
+        },
+        {
+          id: "tertarikSosmas",
+          heading: "02. SEBERAPA TERTARIK",
+          text: "KAMU UNTUK MENGIKUTI KEGIATAN SOSIAL MASYARAKAT?",
+          minLabel: "SANGAT TIDAK TERTARIK",
+          maxLabel: "SANGAT TERTARIK",
+        },
+      ],
+    },
+
+    /** 4c: Tentang sosmas. Desain menyusul. */
+    tentangSosmas: {
+      placeholder: "[BAGIAN TENTANG SOSMAS MENUNGGU DESAIN]",
+    },
+
+    errors: {
+      namaKosong: "Isi dulu nama atau inisialmu ya.",
+      namaPanjang: "Maksimal 50 karakter ya.",
+      fakultas: "Pilih asal fakultasmu dulu ya.",
+      angkatan: "Pilih angkatanmu dulu ya.",
+      skala: "Geser berliannya dulu ya.",
+    },
+
+    images: {
+      jendela: img("/assets/form-jendela-paint.png", 1379, 829),
+      lanskap: img("/assets/form-lanskap.png", 992, 418),
+      kilau: img("/assets/form-kilau.png", 97, 90),
     },
   },
 } as const;

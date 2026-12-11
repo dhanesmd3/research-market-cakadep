@@ -1,6 +1,5 @@
-import Image from "next/image";
-import type { ComponentProps } from "react";
 import { site } from "@/content/site";
+import { Deco } from "@/components/ui/PixelImage";
 
 const { hero } = site;
 const img = hero.images;
@@ -8,31 +7,6 @@ const img = hero.images;
 /** "HALO," mulai muncul saat awan masih fade in, lalu huruf berikutnya tiap 90 ms. */
 const BURST_START_MS = 300;
 const BURST_STEP_MS = 90;
-
-type DecoProps = Omit<ComponentProps<typeof Image>, "alt" | "src" | "width" | "height"> & {
-  image: { src: string; width: number; height: number };
-};
-
-/**
- * Ilustrasi dekoratif pixel art. Tidak lewat Image Optimization karena
- * resampling membuat tepi piksel blur; file PNG-nya sudah kecil (< 50 KB).
- */
-function Deco({ image, className = "", ...rest }: DecoProps) {
-  return (
-    <Image
-      src={image.src}
-      width={image.width}
-      height={image.height}
-      alt=""
-      aria-hidden
-      unoptimized
-      loading="eager"
-      draggable={false}
-      className={`pixelated pointer-events-none absolute select-none ${className}`}
-      {...rest}
-    />
-  );
-}
 
 /**
  * Section 1. Acuan: docs/mockup/section-1-hero.png

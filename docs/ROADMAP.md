@@ -13,8 +13,8 @@ Setiap fase diakhiri dengan commit (oleh pemilik repo) dan, kalau relevan, demo 
 ## Fase 1 — Fondasi
 
 - [x] Inisialisasi Next.js 16 + TypeScript + Tailwind 4 + ESLint
-- [ ] Token warna & font di `globals.css` sesuai `DESIGN-SYSTEM.md` (token & font hero sudah)
-- [ ] `src/content/site.ts` berisi teks sementara dari `CONTENT.md` (meta + hero sudah)
+- [ ] Token warna & font di `globals.css` sesuai `DESIGN-SYSTEM.md` (section 1–4 sudah)
+- [ ] `src/content/site.ts` berisi teks sementara dari `CONTENT.md` (meta + section 1–4 sudah)
 - [x] `.gitignore`
 - [ ] `.env.example`, header keamanan dasar
 - [ ] Deploy kosong ke Vercel (cek pipeline jalan)
@@ -22,9 +22,11 @@ Setiap fase diakhiri dengan commit (oleh pemilik repo) dan, kalau relevan, demo 
 ## Fase 2 — Tampilan (pakai aset sementara)
 
 - [x] Hero / section 1 (desain & aset final, pixel art). Header tidak ada di desain
-- [ ] Kenalan (2 kartu profil)
-- [ ] Percakapan (chat bubble + animasi muncul)
-- [ ] Kotak pesan: ilustrasi, `SpeechBubbleInput`, `WordCloud` dengan data contoh
+- [x] Kenalan / section 2 (mobil, lampu, 3 bubble). Isi bubble menunggu client
+- [x] Ajakan / section 3 (SIAPKAH KALIAN, YES/NO, kaca pembesar)
+- [x] Form / section 4 jendela Paint: langkah 4a (nama, fakultas, angkatan) dan 4b (2 skala 1–5) dengan validasi Zod di client
+- [ ] Form langkah 4c "Tentang Sosmas" (menunggu desain)
+- [ ] ~~Percakapan~~ dan ~~word cloud~~: tidak ada di desain baru, menunggu keputusan client
 - [ ] Footer + tombol WhatsApp
 - [ ] Kursor kotak (desktop saja)
 - [ ] Cek responsive di 360, 390, 768, 1024, 1440
@@ -34,7 +36,8 @@ Setiap fase diakhiri dengan commit (oleh pemilik repo) dan, kalau relevan, demo 
 
 - [ ] `apps-script/Code.gs`: `setupSheet`, `doPost`, `submit_`, `words_`, `testSubmit`
 - [ ] Sheets **dev** di akun developer, jalankan `setupSheet`, deploy Web App
-- [ ] `src/lib/schema.ts` + `src/lib/sheets.ts`
+- [ ] `src/lib/schema.ts` (skema client 4a/4b sudah) + `src/lib/sheets.ts`
+- [ ] Kolom Sheets untuk field baru: nama, fakultas, angkatan, 2 skala (tambah di kanan)
 - [ ] `POST /api/submit` (validasi, honeypot, waktu isi, device, rate limit)
 - [ ] `GET /api/words` (cache)
 - [ ] Semua state form (`FORM.md` §3) dan pesan error (`FORM.md` §4)

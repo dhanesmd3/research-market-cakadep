@@ -11,3 +11,9 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 - Proyek Next.js 16 (App Router, TypeScript, Tailwind CSS 4, ESLint).
 - Section 1 (hero) pixel art "HALO, TEMAN - TEMAN" dengan font NT Brick Sans, responsive HP–desktop, animasi ringan yang mati saat `prefers-reduced-motion`: huruf "HALO," muncul ala burst, awan fade in lalu drift pelan berlawanan arah.
 - Aset section 1 di `public/assets/hero-*.png` dan mockup acuan di `docs/mockup/`.
+- Section 2 "Mari saling mengenal": mobil, lampu, pohon, dan tiga bubble (isi menunggu client).
+- Section 3 "Siapkah kalian membantu kami?": tombol YES (scroll ke form) dan NO, kaca pembesar berisi teks ajakan.
+- Section 4 form survei bergaya jendela Paint: langkah 4a (nama/inisial, fakultas, angkatan) dan 4b (dua skala 1–5 dengan slider berlian), validasi Zod per langkah dan pesan error. Belum mengirim ke Google Sheets.
+- Tombol fakultas di form memakai gambar dari desain (`form-fakultas-*.png`, 14 fakultas).
+- Font RetroPix (CC BY 3.0) untuk teks kecil.
+- Dependency `zod` untuk validasi form.

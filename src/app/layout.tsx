@@ -10,6 +10,13 @@ const brick = localFont({
   display: "swap",
 });
 
+// Font pixel untuk teks kecil. Lisensi CC BY 3.0 (wajib atribusi): src/app/fonts/retropix/license.txt
+const retropix = localFont({
+  src: "./fonts/retropix/retropix.otf",
+  variable: "--font-retropix",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: site.meta.title,
   description: site.meta.description,
@@ -17,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang={site.meta.lang} className={`${brick.variable} antialiased`}>
+    <html lang={site.meta.lang} className={`${brick.variable} ${retropix.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );

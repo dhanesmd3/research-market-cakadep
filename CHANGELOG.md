@@ -20,3 +20,6 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 - `.env.example` untuk `SHEETS_WEBAPP_URL` dan `SHEETS_SECRET`.
 - Font RetroPix (CC BY 3.0) untuk teks kecil.
 - Dependency `zod` untuk validasi form.
+- Section 5 penutup: komputer retro berisi "Terima Kasih", tombol CONTACT US (link menunggu client), pohon, kelinci, bunga, tanah batu, dan atribusi font RetroPix.
+- Section 2 menampilkan wajah Faisal, Najwa, dan Neyzha di kaca mobil; bubble berisi nama dan fakultas.
+- Sidebar form menyala di langkah aktif (4a TENTANG KAMU, 4b/4c OPINIMU, 4d TENTANG SOSMAS), langkah lain redup.

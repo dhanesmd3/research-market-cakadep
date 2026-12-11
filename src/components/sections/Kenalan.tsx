@@ -1,29 +1,41 @@
+import Image from "next/image";
 import { site } from "@/content/site";
 import { Deco, PixelImage } from "@/components/ui/PixelImage";
 
 const { kenalan } = site;
 const img = kenalan.images;
 
-/** Posisi 3 bubble: [kiri, atas, kanan]. HP dulu, lalu md (rasio mockup). */
+/**
+ * Posisi 3 bubble: [kiri, atas, kanan]. HP dulu, lalu md (rasio mockup).
+ * Di desain tiap bubble ditarik dengan rasio berbeda, jadi aspect-nya per bubble.
+ */
 const BUBBLE_POS = [
-  "top-[19%] left-[3%] md:top-[30.2%] md:left-[9.66%]",
-  "top-[31%] right-[3%] md:top-[16.4%] md:right-auto md:left-[52.1%]",
-  "top-[43%] left-[6%] md:top-[49.7%] md:left-[70.3%]",
+  "top-[19%] left-[3%] md:top-[29%] md:left-[9.66%] md:w-[22.9%] md:aspect-[186/63]",
+  "top-[31%] right-[3%] md:top-[15.3%] md:right-auto md:left-[47.6%] md:w-[25%] md:aspect-[204/50]",
+  "top-[43%] left-[6%] md:top-[39.2%] md:left-[67.1%] md:w-[22.7%] md:aspect-[185/62]",
+] as const;
+
+/** Posisi wajah, relatif terhadap kotak mobil: [kiri, tengah, kanan]. */
+const FACE_POS = [
+  "top-[0.9%] left-[11.1%] w-[25.3%]",
+  "top-[-1.7%] left-[37.2%] w-[22.8%]",
+  "top-[6.2%] left-[61.8%] w-[24.8%]",
 ] as const;
 
 /**
- * Section 2. Acuan: docs/mockup/section-2-kenalan.png & docs/mockup/halaman-penuh.png
+ * Section 2. Acuan: docs/mockup/section-2-kenalan-baru.png
  *
  * - md ke atas: kanvas rasio mockup (1366 × 702), posisi dalam persen.
  * - HP: kanvas 9:16, mobil di bawah, bubble bertumpuk di atasnya.
  * Judul & bintang sengaja menjorok ke atas, menimpa tanah hero (seperti mockup).
+ * Urutan tumpukan: mobil < bubble < wajah (wajah menutupi ujung bubble).
  */
 export function Kenalan() {
   return (
     <section
       id="kenalan"
       aria-labelledby="kenalan-title"
-      className="relative z-10 aspect-[9/16] w-full bg-kenalan-night md:aspect-[1366/702]"
+      className="@container relative z-10 aspect-[9/16] w-full bg-kenalan-night md:aspect-[1366/702]"
     >
       {/* Lampu warna-warni di belakang mobil */}
       <Deco
@@ -59,11 +71,22 @@ export function Kenalan() {
         className="right-[-14%] bottom-0 w-[56%] md:top-[37.3%] md:right-auto md:bottom-auto md:left-[68.4%] md:w-[31.8%]"
       />
 
-      {/* Mobil */}
-      <Deco
-        image={img.mobil}
-        className="bottom-0 left-[7.5%] w-[85%] md:top-[25.6%] md:bottom-auto md:left-[25%] md:w-[48.4%]"
-      />
+      {/* Mobil + wajah di kaca. Tanpa z-index supaya wajah bisa naik di atas bubble. */}
+      <div className="absolute bottom-0 left-[7.5%] aspect-[680/544] w-[85%] md:top-[25.6%] md:bottom-auto md:left-[25%] md:w-[48.4%]">
+        <PixelImage image={img.mobil} className="absolute inset-0 h-auto w-full" />
+        {kenalan.tim.map((orang, i) => (
+          <Image
+            key={orang.nama}
+            src={orang.foto.src}
+            width={orang.foto.width}
+            height={orang.foto.height}
+            alt={`Foto ${orang.nama}`}
+            sizes="(min-width: 768px) 13vw, 22vw"
+            draggable={false}
+            className={`absolute z-20 h-auto select-none ${FACE_POS[i]}`}
+          />
+        ))}
+      </div>
 
       {/* Judul (gambar berisi teks; teksnya jadi alt) */}
       <h2
@@ -73,18 +96,17 @@ export function Kenalan() {
         <PixelImage image={img.judul} alt={kenalan.title} className="h-auto w-full" />
       </h2>
 
-      {/* Bubble percakapan */}
-      {kenalan.bubbles.map((text, i) => (
+      {/* Bubble nama */}
+      {kenalan.tim.map((orang, i) => (
         <div
-          key={i}
-          className={`@container absolute aspect-[345/107] w-[62%] md:w-[25.3%] ${BUBBLE_POS[i]}`}
+          key={orang.nama}
+          className={`absolute z-10 aspect-[3/1] w-[62%] ${BUBBLE_POS[i]}`}
         >
           <PixelImage image={img.bubble} className="absolute inset-0 size-full" />
-          {text ? (
-            <p className="absolute inset-x-[7%] top-[12%] bottom-[30%] flex items-center justify-center text-center font-retro text-[5.6cqw] leading-[1.15] text-[#111]">
-              {text}
-            </p>
-          ) : null}
+          <p className="absolute inset-x-[6%] top-[8%] bottom-[24%] flex flex-col items-center justify-center text-center font-retro text-[5.4cqw] leading-[1.1] text-kenalan-text uppercase md:text-[2.05cqw]">
+            <span>{orang.nama}</span>
+            <span>{orang.asal}</span>
+          </p>
         </div>
       ))}
     </section>

@@ -37,16 +37,16 @@ Tidak ada teks isi atau link "scroll" di desain section 1, jadi `hero.body` dan 
 
 ## 3. Kenalan (section 2): `#kenalan`
 
-Desain final, acuan: `docs/mockup/section-2-kenalan.png`. Latar malam biru tua, mobil merah di tengah, lampu warna-warni, pohon pink di kiri-kanan.
+Desain final, acuan: `docs/mockup/section-2-kenalan-baru.png` (versi lama tanpa wajah: `section-2-kenalan.png`). Latar malam biru tua, mobil merah di tengah dengan tiga wajah di kacanya, lampu warna-warni, pohon pink di kiri-kanan.
 
 | Kunci | Isi | Catatan |
 |---|---|---|
 | `kenalan.title` | Mari saling mengenal | Teksnya sudah tergambar di `kenalan-judul.png`. String ini dipakai sebagai `alt` dan isi `<h2>` |
-| `kenalan.bubbles[0]` | [ISI BUBBLE KIRI] | Font RetroPix |
-| `kenalan.bubbles[1]` | [ISI BUBBLE ATAS] | Font RetroPix |
-| `kenalan.bubbles[2]` | [ISI BUBBLE KANAN] | Font RetroPix |
+| `kenalan.tim[0]` | Faisal Ghifari, (FMIPA'25) | Bubble kiri + wajah kiri |
+| `kenalan.tim[1]` | Najwa Eka Putri, (FPSI'25) | Bubble atas + wajah tengah |
+| `kenalan.tim[2]` | Neyzha Putri, (FPSI'25) | Bubble kanan + wajah kanan |
 
-Di mockup, isi ketiga bubble masih kosong, jadi teksnya **menunggu client**. Konten kartu profil, avatar, dan percakapan versi lama tidak dipakai di desain ini.
+Tiap item `tim` berisi `nama`, `asal`, dan `foto`. Di bubble, `nama` dan `asal` tampil dua baris, huruf kapital, font RetroPix biru (`kenalan-text`). Foto tampil di kaca mobil dengan alt "Foto <nama>". Mengganti orang: ganti ketiganya sekaligus (teks + file foto, lihat `ASSETS.md`).
 
 ## 4. Ajakan (section 3): `#ajakan`
 
@@ -121,13 +121,20 @@ Desain layar terima kasih belum ada, jadi semua teks di bawah **copy sementara**
 | `form.submitErrors` | Pesan gagal kirim, lihat `FORM.md` §4 |
 | `form.honeypotLabel` | Jangan isi kolom ini (label field jebakan bot, tidak terlihat) |
 
-## 6. Footer
+## 6. Penutup (section 5): `#penutup`
 
-| Kunci | Isi sementara |
-|---|---|
-| Ilustrasi | `assets/footer-ilustrasi.svg` (alt: Ilustrasi [TEMPAT] dalam warna merah dan kuning) |
-| Logo | `assets/logo.svg` |
-| `footer.credit` | by [NAMA DEVELOPER] © [TAHUN] for [NAMA CLIENT] |
+Desain final, acuan: `docs/mockup/section-5-penutup.png`. Komputer retro di tengah dengan pesan terima kasih di layarnya, pohon, kelinci, bunga matahari, dan tanah batu.
+
+| Kunci | Isi | Catatan |
+|---|---|---|
+| `penutup.title` | Terima Kasih | `<h2>` di layar komputer, font RetroPix |
+| `penutup.body` | Telah meluangkan / waktu | Satu item = satu baris |
+| `penutup.salam` | Salam hangat, / #RangkaiAsaBermakna | Satu item = satu baris |
+| `penutup.contact.label` | CONTACT US | Teks tombol (sudah tergambar di `ui-contact.png`; string ini jadi nama aksesibelnya) |
+| `penutup.contact.href` | *(kosong)* | **Menunggu client.** Link tujuan tombol. Selama kosong, tombol tampil sebagai gambar dan tidak bisa diklik |
+| `penutup.kredit` | Font RetroPix oleh Brandon Kleeman, CC BY 3.0 | Atribusi wajib lisensi font, teks kecil di pojok kanan bawah |
+
+Font di mockup layar komputer adalah font pixel mono yang tidak kita punya; di web dipakai RetroPix.
 
 ## 7. Tombol WhatsApp (melayang)
 
@@ -147,10 +154,10 @@ Link dibuat dengan `https://wa.me/<nomor>?text=<pesan ter-encode>`. Posisi: kana
 export const site = {
   meta: { title: "…", description: "…", ogImage: "/og.png" },
   hero: { greeting: "HALO,", audience: "TEMAN - TEMAN", images: { langit: …, awan: …, /* dst. */ } },
-  kenalan: { title: "…", bubbles: ["…", "…", "…"], images: { … } },
+  kenalan: { title: "…", tim: [{ nama: "…", asal: "…", foto: … }, /* 3 orang */], images: { … } },
   ajakan: { titleLines: ["…", "…"], subtitle: "…", lensText: "…", yes: "…", no: "…", noMessage: "…", images: { … } },
   form: { srTitle: "…", menu: […], next: "…", steps: […], tentangKamu: { … }, opinimu: { … }, tentangSosmas: { … }, errors: { … }, images: { … } },
-  footer: { credit: "…" },
+  penutup: { title: "…", body: ["…"], salam: ["…"], contact: { label: "…", href: "" }, kredit: { … }, images: { … } },
   whatsapp: { message: "…", label: "…" },
 } as const;
 ```

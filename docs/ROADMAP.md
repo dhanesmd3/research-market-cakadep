@@ -13,8 +13,8 @@ Setiap fase diakhiri dengan commit (oleh pemilik repo) dan, kalau relevan, demo 
 ## Fase 1 — Fondasi
 
 - [x] Inisialisasi Next.js 16 + TypeScript + Tailwind 4 + ESLint
-- [ ] Token warna & font di `globals.css` sesuai `DESIGN-SYSTEM.md` (section 1–4 sudah)
-- [ ] `src/content/site.ts` berisi teks sementara dari `CONTENT.md` (meta + section 1–4 sudah)
+- [ ] Token warna & font di `globals.css` sesuai `DESIGN-SYSTEM.md` (section 1–5 sudah)
+- [ ] `src/content/site.ts` berisi teks sementara dari `CONTENT.md` (meta + section 1–5 sudah)
 - [x] `.gitignore`
 - [ ] `.env.example`, header keamanan dasar
 - [ ] Deploy kosong ke Vercel (cek pipeline jalan)
@@ -22,13 +22,15 @@ Setiap fase diakhiri dengan commit (oleh pemilik repo) dan, kalau relevan, demo 
 ## Fase 2 — Tampilan (pakai aset sementara)
 
 - [x] Hero / section 1 (desain & aset final, pixel art). Header tidak ada di desain
-- [x] Kenalan / section 2 (mobil, lampu, 3 bubble). Isi bubble menunggu client
+- [x] Kenalan / section 2 (mobil, lampu, 3 bubble berisi nama + 3 wajah di kaca mobil)
 - [x] Ajakan / section 3 (SIAPKAH KALIAN, YES/NO, kaca pembesar)
 - [x] Form / section 4 jendela Paint: langkah 4a (nama, fakultas, angkatan) dan 4b (2 skala 1–5) dengan validasi Zod di client
 - [x] Form halaman 4c (Opinimu lanjutan, pilihan ganda) dan 4d (Tentang Sosmas)
 - [ ] Desain layar terima kasih (sementara teks saja)
 - [ ] ~~Percakapan~~ dan ~~word cloud~~: tidak ada di desain baru, menunggu keputusan client
-- [ ] Footer + tombol WhatsApp
+- [x] Penutup / section 5 (komputer retro + taman, atribusi font RetroPix). Link CONTACT US menunggu client
+- [x] Sidebar form: langkah aktif menyala, langkah lain redup
+- [ ] Tombol WhatsApp (belum ada di desain)
 - [ ] Kursor kotak (desktop saja)
 - [ ] Cek responsive di 360, 390, 768, 1024, 1440
 - [ ] Demo ke client: alur & rasa, sebelum aset final

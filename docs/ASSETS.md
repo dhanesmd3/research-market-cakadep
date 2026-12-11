@@ -45,6 +45,15 @@ Simpan di `public/assets/`. Status: ☐ belum, ◐ sementara, ☑ final.
 | `form-kilau.png` | Kilau kuning di kanvas | PNG | 97 × 90 | transparan | ☑ |
 | `form-fakultas-<kode>.png` | Tombol fakultas berisi teks nama fakultas (14 file: fk, fh, ft, feb, fisip, fpsi, fkm, fib, fik, fasilkom, fmipa, ff, vokasi, fkg). Dicrop ke 126 × 43–44 | PNG | **504 px lebar (export 4×)** | transparan | ◐ (file sekarang cuma 126 px dan sudah blur dari export, jadi buram di layar retina. Minta export ulang 4×) |
 | `form-berlian.png` | Berlian pink, jempol slider skala | PNG | 65 × 51 | transparan | ☑ |
+| `kenalan-wajah-faisal.png` / `kenalan-wajah-najwa.png` / `kenalan-wajah-neyzha.png` | Foto wajah di kaca mobil section 2 (bukan pixel art, tampil halus lewat `next/image`). Serpihan kecil di tepi sudah dibersihkan dan dicrop ke isi | PNG | 183 × 218 / 178 × 236 / 186 × 214 (lebih besar lebih tajam, idealnya 2×) | transparan | ☑ |
+| `penutup-komputer.png` | Komputer retro + bintang kuning + tombol CONTACT US (layar kosong; teksnya ditulis di web) | PNG | 1011 × 845 | transparan | ☑ |
+| `penutup-bintang.png` | Bintang kuning kanan section 5. Dipotong dari gambar komputer karena tidak dikirim terpisah | PNG | 284 × 279 | transparan | ◐ (warnanya lebih tua dari mockup; minta file terpisah kalau perlu persis) |
+| `penutup-pohon.png` | Pohon hijau + semak | PNG | 483 × 521 | transparan | ☑ |
+| `penutup-kelinci.png` | Kelinci pink | PNG | 154 × 160 | transparan | ☑ |
+| `penutup-bunga.png` | Bunga matahari | PNG | 85 × 212 | transparan | ☑ |
+| `penutup-rumput.png` | Strip rumput | PNG | 461 × 70 | transparan | ☑ |
+| `penutup-batu.png` | Strip batu (diulang ke samping selebar layar) | PNG | 461 × 83 | penuh | ☑ |
+| `ui-contact.png` | Tombol CONTACT US (menimpa tombol di gambar komputer, jadi link) | PNG | 252 × 97 | transparan | ☑ |
 | `orang-1.webp` | Foto orang 1 (badan, tanpa latar) | PNG/WebP | 1200 px tinggi | transparan | ☐ |
 | `orang-1-bg.webp` | Latar kartu orang 1 | PNG/JPG | 1200 × 1500 | penuh | ☐ |
 | `orang-1-avatar.webp` | Avatar bulat untuk chat | PNG/JPG persegi | 256 × 256 | bebas | ☐ |
@@ -53,7 +62,6 @@ Simpan di `public/assets/`. Status: ☐ belum, ◐ sementara, ☑ final.
 | `orang-2-avatar.webp` | Avatar orang 2 | PNG/JPG persegi | 256 × 256 | bebas | ☐ |
 | `kotak-surat.svg` | Ilustrasi kotak surat | SVG / PNG | 1200 px sisi terpanjang | transparan | ◐ (prototipe) |
 | `kotak-surat-bendera.svg` | Bendera kotak surat **terpisah** (untuk animasi) | SVG / PNG | sama skala dengan kotak surat | transparan | ☐ |
-| `footer-ilustrasi.svg` | Ilustrasi footer | SVG / PNG | lebar 2880 px | transparan atau penuh | ☐ |
 | `bg-*.svg` | Bentuk gumpalan latar, kalau tidak dibuat dengan CSS | SVG | – | transparan | ☐ |
 
 Nama file kebab-case, huruf kecil, tanpa spasi. Aset per section diberi awalan nama section-nya (`hero-…`, `kenalan-…`). Konversi ke WebP/AVIF dilakukan developer, **kecuali aset pixel art** (lihat §6).
@@ -63,15 +71,17 @@ Mockup utuh per section disimpan di `docs/mockup/` sebagai acuan, misalnya `docs
 | Mockup | Isi |
 |---|---|
 | `halaman-penuh.png` | Seluruh halaman 1366 px (konten sampai y 2925) |
-| `section-2-kenalan.png`, `section-3-ajakan.png` | Section 2 dan 3 |
+| `section-2-kenalan-baru.png` | Section 2 versi final (wajah di kaca mobil + nama di bubble) |
+| `section-2-kenalan.png`, `section-3-ajakan.png` | Section 2 versi lama (bubble kosong) dan section 3 |
 | `section-3-kaca-pembesar-dengan-teks.png` | Acuan posisi teks di lensa |
 | `section-3-latar-lengkap.png` | Latar section 3 utuh (awan + kotak-kotak, 1503 × 709). Acuan posisi: skala 1:1, digeser 37 px ke kiri, jadi kotak-kotak terpotong di tepi kanan dan ada jarak di antara dua awan |
 | `section-4a-form-tentang-kamu.png`, `section-4a-fakultas-zoom.png`, `section-4b-form-opinimu.png`, `section-4c-form-opinimu-lanjutan.png`, `section-4d-form-tentang-sosmas.png` | Form halaman 4a–4d (form selesai di 4d) |
 | `section-4-jendela-paint-tanpa-sidebar.png`, `section-4-lanskap-asli.png` | Versi aset yang tidak dipakai (cadangan) |
+| `section-5-penutup.png` | Section 5 penutup (komputer retro, terpotong di bawah) |
 
 Elemen kecil yang tidak dikirim sebagai file dibuat developer sebagai SVG/CSS: panah NEXT (`NextArrow.tsx`), kilau kuning section 3 (`Sparkle.tsx`), bingkai jendela Paint versi HP, dan tombol fakultas cadangan (tombol CSS, dipakai otomatis kalau gambarnya belum ada).
 
-### Aset pixel art (section 1–4)
+### Aset pixel art (section 1–5)
 
 Ukuran file pixel art boleh kecil, karena di web diperbesar dengan `image-rendering: pixelated` sehingga tetap tajam. Yang penting: kirim ulang dengan **skala yang sama** antar-elemen, dan jangan di-export dengan efek blur/halus.
 
@@ -105,7 +115,7 @@ Jangan pakai trik menambah elemen tak terlihat untuk mengakali export, karena it
 | Font | File | Dipakai untuk | Lisensi |
 |---|---|---|---|
 | NT Brick Sans (Nurrontype, 2022) | `src/app/fonts/nt-brick-sans.ttf` | Judul dan angka: "HALO,", "TEMAN - TEMAN", "SIAPKAH KALIAN", YES/NO, judul pertanyaan form, angkatan, angka skala | ⚠️ **Belum ada bukti lisensi web.** Metadata font menandai embedding terbatas (`fsType` 4). Pemilik repo sedang mencari versi berlisensi; ganti file-nya di path yang sama, tidak perlu ubah kode |
-| RetroPix (Brandon Kleeman) | `src/app/fonts/retropix/retropix.otf` | Teks kecil: bubble section 2, teks lensa, chip fakultas, input nama, isi pertanyaan, caption skala, label sidebar, NEXT | CC BY 3.0. **Wajib atribusi** (nama pembuat + link lisensi) di halaman, misalnya di footer. `license.txt` dan `readme.txt` harus tetap ikut di folder font |
+| RetroPix (Brandon Kleeman) | `src/app/fonts/retropix/retropix.otf` | Teks kecil: bubble section 2, teks lensa, chip fakultas, input nama, isi pertanyaan, caption skala, label sidebar, NEXT, teks layar komputer section 5 | CC BY 3.0. **Wajib atribusi** (nama pembuat + link lisensi) di halaman: sudah ada di pojok kanan bawah section 5 (`penutup.kredit`). `license.txt` dan `readme.txt` harus tetap ikut di folder font |
 
 ## 5. Efek dither / halftone
 

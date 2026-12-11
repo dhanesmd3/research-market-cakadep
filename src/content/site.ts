@@ -55,10 +55,27 @@ export const site = {
     /** Teks judul. Judulnya berupa gambar, teks ini jadi alt-nya. */
     title: "Mari saling mengenal",
     /**
-     * Isi 3 bubble: kiri, atas, kanan. Di desain masih kosong, isi dari client.
-     * String kosong = bubble tampil kosong seperti desain.
+     * 3 orang di kaca mobil, urutan: kiri, tengah (bubble atas), kanan.
+     * `nama` & `asal` tampil di bubble (otomatis huruf kapital);
+     * `foto` tampil di kaca mobil dengan alt "Foto <nama>".
      */
-    bubbles: ["[ISI BUBBLE KIRI]", "[ISI BUBBLE ATAS]", "[ISI BUBBLE KANAN]"],
+    tim: [
+      {
+        nama: "Faisal Ghifari",
+        asal: "(FMIPA'25)",
+        foto: img("/assets/kenalan-wajah-faisal.png", 183, 218),
+      },
+      {
+        nama: "Najwa Eka Putri",
+        asal: "(FPSI'25)",
+        foto: img("/assets/kenalan-wajah-najwa.png", 178, 236),
+      },
+      {
+        nama: "Neyzha Putri",
+        asal: "(FPSI'25)",
+        foto: img("/assets/kenalan-wajah-neyzha.png", 186, 214),
+      },
+    ],
     images: {
       judul: img("/assets/kenalan-judul.png", 508, 151),
       mobil: img("/assets/kenalan-mobil.png", 680, 544),
@@ -223,6 +240,41 @@ export const site = {
       jendela: img("/assets/form-jendela-paint.png", 1379, 829),
       lanskap: img("/assets/form-lanskap.png", 992, 418),
       kilau: img("/assets/form-kilau.png", 97, 90),
+    },
+  },
+
+  /** Section 5: penutup (komputer retro + taman). */
+  penutup: {
+    /** Judul besar di layar komputer. */
+    title: "Terima Kasih",
+    /** Baris di bawah judul. Tiap item = satu baris. */
+    body: ["Telah meluangkan", "waktu"],
+    /** Salam penutup. Tiap item = satu baris. */
+    salam: ["Salam hangat,", "#RangkaiAsaBermakna"],
+    contact: {
+      label: "CONTACT US",
+      /**
+       * Tujuan tombol CONTACT US (mis. link Instagram/WhatsApp/mailto).
+       * Kosong = tombol tampil sebagai gambar saja, tidak bisa diklik.
+       */
+      href: "",
+    },
+    /** Atribusi font RetroPix, wajib oleh lisensi CC BY 3.0. */
+    kredit: {
+      text: "Font RetroPix oleh Brandon Kleeman,",
+      fontHref: "https://fontstruct.com/fontstructions/show/1716995",
+      license: "CC BY 3.0",
+      licenseHref: "https://creativecommons.org/licenses/by/3.0/",
+    },
+    images: {
+      komputer: img("/assets/penutup-komputer.png", 1011, 845),
+      bintang: img("/assets/penutup-bintang.png", 284, 279),
+      pohon: img("/assets/penutup-pohon.png", 483, 521),
+      kelinci: img("/assets/penutup-kelinci.png", 154, 160),
+      bunga: img("/assets/penutup-bunga.png", 85, 212),
+      rumput: img("/assets/penutup-rumput.png", 461, 70),
+      batu: img("/assets/penutup-batu.png", 461, 83),
+      contact: img("/assets/ui-contact.png", 252, 97),
     },
   },
 } as const;

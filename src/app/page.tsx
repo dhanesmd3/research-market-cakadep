@@ -2,16 +2,19 @@ import { Hero } from "@/components/sections/Hero";
 import { Kenalan } from "@/components/sections/Kenalan";
 import { Ajakan } from "@/components/sections/Ajakan";
 import { FormSurvei } from "@/components/sections/FormSurvei";
+import { Penutup } from "@/components/sections/Penutup";
 
 export default function Home() {
   return (
-    // overflow-x-clip: dekorasi boleh keluar ke samping tanpa membuat scroll
-    // horizontal, tapi tetap boleh menjorok ke section atas/bawah.
-    <main className="overflow-x-clip">
+    // overflow-clip: dekorasi yang keluar ke samping atau melewati bawah halaman
+    // (komputer section 5) dipotong tanpa membuat scroll, tapi tetap boleh
+    // menjorok ke section lain di dalam halaman.
+    <main className="overflow-clip">
       <Hero />
       <Kenalan />
       <Ajakan />
       <FormSurvei />
+      <Penutup />
     </main>
   );
 }

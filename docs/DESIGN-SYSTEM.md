@@ -33,12 +33,13 @@ Ditulis di `src/app/globals.css` (`@theme`), dipakai lewat kelas Tailwind (`bg-h
 
 Warna lain di hero (merah label, kuning tanda seru, hijau semak) sudah ada di gambar pixel art, bukan token.
 
-### Warna section 2–4 (final)
+### Warna section 2–5 (final)
 
 | Token | Hex | Dipakai untuk |
 |---|---|---|
 | `--color-kenalan-night` | `#00408C` | Latar malam section 2 |
-| `--color-ajakan-sky` | `#C2EDFF` | Latar section 3 (dan latar form di HP/tablet) |
+| `--color-kenalan-text` | `#0137B0` | Nama & fakultas di bubble section 2 |
+| `--color-ajakan-sky` | `#C2EDFF` | Latar section 3 dan 5 (dan latar form di HP/tablet) |
 | `--color-ajakan-title-stroke` | `#1270BC` | Outline "SIAPKAH KALIAN" |
 | `--color-ajakan-blue` | `#0137B0` | "MEMBANTU KAMI?" |
 | `--color-ajakan-yes` / `--color-ajakan-no` | `#258119` / `#B00B01` | Teks tombol YES / NO |
@@ -48,7 +49,7 @@ Warna lain di hero (merah label, kuning tanda seru, hijau semak) sudah ada di ga
 | `--color-form-text-shadow` | `#1B4782` | Outline teks pertanyaan putih |
 | `--color-form-blue` | `#0137B0` | Pertanyaan 2 di 4b |
 | `--color-form-track-2` | `#B01F5F` | Garis slider pertanyaan 2 |
-| `--color-form-selected` / `--color-form-error` | `#FFE14D` | Outline pilihan aktif, teks error (kuning, kontras tinggi di kanvas hijau gelap) |
+| `--color-form-selected` / `--color-form-error` | `#FFE14D` | Outline pilihan aktif, teks error (kuning, kontras tinggi di kanvas hijau gelap), cahaya langkah aktif di sidebar |
 | `--color-win-face` / `--color-win-panel` / `--color-win-dark` | `#AFAFAF` / `#D2D2D2` / `#686868` | Bingkai jendela Paint versi CSS (HP/tablet) |
 
 ## 2. Tipografi
@@ -62,7 +63,7 @@ Warna lain di hero (merah label, kuning tanda seru, hijau semak) sudah ada di ga
 
 Ukuran judul memakai unit `cqw`, jadi ikut lebar grup judul, bukan breakpoint.
 
-**Teks kecil pixel:** RetroPix (`next/font/local`, `src/app/fonts/retropix/retropix.otf`), kelas `font-retro`. Dipakai untuk bubble section 2, teks lensa section 3, chip fakultas, input nama, isi pertanyaan, caption skala, label sidebar, dan NEXT. Lisensi CC BY 3.0, wajib atribusi (`ASSETS.md` §4).
+**Teks kecil pixel:** RetroPix (`next/font/local`, `src/app/fonts/retropix/retropix.otf`), kelas `font-retro`. Dipakai untuk bubble section 2, teks lensa section 3, chip fakultas, input nama, isi pertanyaan, caption skala, label sidebar, NEXT, dan teks layar komputer section 5 (mockup memakai font pixel mono yang tidak tersedia). Lisensi CC BY 3.0, wajib atribusi (`ASSETS.md` §4).
 
 NT Brick Sans juga dipakai untuk judul section 3, tombol YES/NO, judul pertanyaan form, angkatan, dan angka skala.
 
@@ -99,10 +100,10 @@ Padding samping: `clamp(16px, 4vw, 56px)`.
 |---|---|---|
 | Header | Tidak ada di desain (lihat `CONTENT.md` §1) | – |
 | Hero | Tinggi 1 layar (`100svh`, min. 560 px, maks. 860 px). Grup judul 88% lebar, di tengah (±38% dari atas). Awan kiri atas & kanan tengah, semak di atas tanah, tanah tinggi 22% lebar layar | **Mulai `md` (768):** kanvas rasio mockup 1456 × 798, semua elemen diposisikan dalam persen sesuai `docs/mockup/section-1-hero.png` |
-| Kenalan (section 2) | Kanvas 9:16. Badge di atas, tiga bubble bertumpuk zig-zag, lampu di belakang, mobil + pohon di bawah | **Mulai `md`:** kanvas rasio 1366 × 702, posisi persen sesuai mockup |
+| Kenalan (section 2) | Kanvas 9:16. Badge di atas, tiga bubble nama bertumpuk zig-zag, lampu di belakang, mobil (dengan 3 wajah di kaca) + pohon di bawah | **Mulai `md`:** kanvas rasio 1366 × 702, posisi persen sesuai `section-2-kenalan-baru.png`. Tiap bubble ditarik dengan rasio sendiri seperti di mockup. Urutan tumpukan: mobil < bubble < wajah |
 | Ajakan (section 3) | Kanvas 9:19. Judul → YES/NO → kaca pembesar besar di bawah | **Mulai `md`:** kanvas 1366 × 704. Kaca pembesar di kiri, menjorok ke section 2 dan ke jendela Paint. Latar skala 1:1 dari `section-3-latar-lengkap.png`: dua awan berjarak di tengah, kotak-kotak biru mentok ke tepi kanan |
 | Form (section 4) | Jendela Paint dibuat dengan CSS (bevel Win95): menu bar → strip 3 langkah → kanvas. Chip fakultas 3 kolom (`sm` 4 kolom) | **Mulai `lg`:** gambar `form-jendela-paint.png` rasio 1366 × 773, sidebar dan kanvas ditumpuk tepat di atas gambar |
-| Footer | Ilustrasi dipotong tengah (`object-position: center`) | Ilustrasi penuh selebar layar |
+| Penutup (section 5) | Kanvas 360 × 300. Komputer selebar layar (teks layar tetap terbaca), pohon & kelinci di kanan, rumput + batu di bawah. Bunga, kilau kiri, dan bintang kanan disembunyikan | **Mulai `md`:** kanvas 1366 × 655, posisi persen sesuai mockup. Bintang komputer menjorok ke jendela form; keyboard terpotong di bawah oleh `overflow-clip` di `<main>`. Strip batu diulang selebar layar |
 | Tombol WA | 56 px, kanan bawah 16 px | 76 px, kanan bawah 40 px |
 | Kursor kotak | **Tidak tampil** (perangkat sentuh) | Tampil, hanya jika `(hover: hover) and (pointer: fine)` |
 
@@ -110,7 +111,7 @@ Di HP, saat input fokus dan keyboard terbuka, tombol WA disembunyikan supaya tid
 
 ## 5. Komponen
 
-### Section 2–4 (sudah dibuat)
+### Section 2–5 (sudah dibuat)
 
 | Komponen | File | Catatan |
 |---|---|---|
@@ -122,6 +123,8 @@ Di HP, saat input fokus dan keyboard terbuka, tombol WA disembunyikan supaya tid
 | `CheckboxGroup` | `src/components/form/CheckboxGroup.tsx` | Pilihan ganda: kotak putih bergaris hitam + bayangan dalam ala Win95, centang pixel SVG, kuning saat dicentang. Layout `flow` (baris rata tengah, 4c no. 03) atau grid N kolom (4c no. 04, 4d no. 02). Di HP grid jadi 2 kolom |
 | `NextArrow` | `src/components/form/NextArrow.tsx` | Panah pixel kuning SVG. Di 4b–4d ukurannya 70% supaya tidak menabrak isi kanvas |
 | `FieldError` | `src/components/form/ChoiceChips.tsx` | Tinggi dicadangkan supaya layout tidak loncat saat error muncul |
+| Sidebar langkah | `src/components/sections/FormSurvei.tsx` (`STEP_LIT` / `STEP_DIM`) | Langkah aktif "nyala": ikon sedikit lebih terang + `drop-shadow` kuning, label putih bercahaya kuning. Langkah lain redup (ikon 45% + grayscale 60%, label 55%). 4a → TENTANG KAMU, 4b/4c → OPINIMU, 4d → TENTANG SOSMAS. Setelah terkirim, semua kembali normal. Transisi 300 ms, mati saat reduced motion |
+| `Penutup` | `src/components/sections/Penutup.tsx` | Teks layar & tombol CONTACT US diposisikan relatif terhadap gambar komputer (`@container`, unit `cqw`). Tombol jadi link hanya kalau `penutup.contact.href` diisi |
 
 Utilitas CSS di `globals.css`: `text-outline` (outline 8 arah lewat `--ow`/`--oc`), `pixel-pill` (sudut berundak lewat `--u`), `pixel-box` (`--bw`), `win-raised` / `win-sunken` (bevel Win95), `.scale-range`.
 

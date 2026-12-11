@@ -19,6 +19,22 @@ const { form } = site;
 const img = form.images;
 
 /** Ukuran ikon & posisi (desktop) tiap langkah di sidebar, dari mockup. */
+/** Bayangan bawaan label langkah (sama seperti mockup). */
+const STEP_LABEL_BASE = "[text-shadow:0.08em_0.08em_0_#7a7a7a]";
+
+/** Langkah aktif: ikon & label menyala kuning. Transisi mati saat reduced motion. */
+const STEP_LIT = {
+  icon: "brightness-110 drop-shadow-[0_0_0.35rem_#ffe14d] transition-[filter,opacity] duration-300 motion-reduce:transition-none",
+  label:
+    "[text-shadow:0_0_0.3em_#ffe14d,0_0_0.6em_#ffe14d,0.08em_0.08em_0_#7a7a7a] transition-opacity duration-300 motion-reduce:transition-none",
+};
+
+/** Langkah lain: redup. */
+const STEP_DIM = {
+  icon: "opacity-45 grayscale-[60%] transition-[filter,opacity] duration-300 motion-reduce:transition-none",
+  label: `${STEP_LABEL_BASE} opacity-55 transition-opacity duration-300 motion-reduce:transition-none`,
+};
+
 const STEP_LAYOUT = [
   { icon: "w-[13cqw] lg:w-[38.5cqw]", top: "lg:top-[9.2%]" },
   { icon: "w-[16cqw] lg:w-[47.2cqw]", top: "lg:top-[35.7%]" },
@@ -232,17 +248,20 @@ export function FormSurvei() {
             {form.steps.map((s, i) => {
               // Setelah terkirim, langkah dikunci supaya jawaban tidak terkirim dua kali.
               const reachable = firstPageOf(i) <= maxPage && !done;
+              const active = i === step && !done;
+              // Langkah aktif "nyala"; sisanya diredupkan. Setelah selesai, semua normal.
+              const lit = active ? STEP_LIT : done ? null : STEP_DIM;
               return (
                 <li key={s.id} className={`lg:absolute lg:left-0 lg:w-full ${STEP_LAYOUT[i].top}`}>
                   <button
                     type="button"
                     disabled={!reachable}
-                    aria-current={i === step && !done ? "step" : undefined}
+                    aria-current={active ? "step" : undefined}
                     onClick={() => goTo(firstPageOf(i))}
                     className="mx-auto flex w-full flex-col items-center gap-[2.5cqw] disabled:cursor-default lg:gap-[11cqw] enabled:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
                   >
-                    <PixelImage image={s.icon} className={`h-auto ${STEP_LAYOUT[i].icon}`} />
-                    <span className="max-w-[90%] text-center font-retro text-[3.6cqw] leading-[1.25] text-white [text-shadow:0.08em_0.08em_0_#7a7a7a] lg:text-[9.5cqw]">
+                    <PixelImage image={s.icon} className={`h-auto ${STEP_LAYOUT[i].icon} ${lit?.icon ?? ""}`} />
+                    <span className={`max-w-[90%] text-center font-retro text-[3.6cqw] leading-[1.25] text-white lg:text-[9.5cqw] ${lit?.label ?? STEP_LABEL_BASE}`}>
                       {s.label}
                     </span>
                   </button>

@@ -13,11 +13,10 @@ Desain final: dari client (Canva), menyusul.
 
 1. **Header**: tidak ada di desain saat ini
 2. **Hero (section 1)**: "HALO, TEMAN - TEMAN" dengan gaya pixel art (langit, awan, semak, tanah)
-3. **Kenalan**: 2 kartu profil pembuat survei
-4. **Percakapan**: pesan bergantian ala chat yang menjelaskan tujuan survei
-5. **Kotak pesan (form)**: input satu kata + word cloud jawaban
-6. **Footer**: ilustrasi, logo, kredit
-7. **Tombol WhatsApp** melayang
+3. **Kenalan (section 2)**: mobil dengan 3 wajah pembuat survei + bubble nama
+4. **Ajakan (section 3)**: "Siapkah kalian membantu kami?" + YES/NO
+5. **Form (section 4)**: survei bergaya jendela Paint (4a–4d), terkirim ke Google Sheets
+6. **Penutup (section 5)**: komputer retro berisi ucapan terima kasih, CONTACT US, atribusi font
 
 Rincian per section ada di [`docs/CONTENT.md`](docs/CONTENT.md).
 
@@ -88,7 +87,7 @@ Cara membuat `SHEETS_WEBAPP_URL` dan `SHEETS_SECRET`: [`docs/GOOGLE-SHEETS.md`](
 │   │   ├── layout.tsx
 │   │   └── page.tsx
 │   ├── components/
-│   │   ├── sections/       # Hero, Kenalan, Ajakan (+ AjakanActions), FormSurvei, Footer
+│   │   ├── sections/       # Hero, Kenalan, Ajakan (+ AjakanActions), FormSurvei, Penutup
 │   │   ├── form/           # ChoiceChips, CheckboxGroup, ScaleSlider, Steps, NextArrow, units (r())
 │   │   └── ui/             # PixelImage, Sparkle, ...
 │   ├── content/

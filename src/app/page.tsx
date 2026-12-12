@@ -4,6 +4,7 @@ import { Ajakan } from "@/components/sections/Ajakan";
 import { FormSurvei } from "@/components/sections/FormSurvei";
 import { Penutup } from "@/components/sections/Penutup";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { MusicToggle } from "@/components/ui/MusicToggle";
 
 export default function Home() {
   return (
@@ -18,6 +19,8 @@ export default function Home() {
       <Penutup />
       {/* Menjalankan animasi .reveal-* saat elemennya masuk layar. */}
       <ScrollReveal />
+      {/* Musik latar + tombol mute pixel di kanan atas (selalu terlihat). */}
+      <MusicToggle />
     </main>
   );
 }

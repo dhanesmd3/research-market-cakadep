@@ -23,6 +23,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 - Section 5 penutup: komputer retro berisi "Terima Kasih", tombol CONTACT US, pohon, kelinci, bunga, tanah batu, dan atribusi font RetroPix.
 - Section 2 menampilkan wajah Faisal, Najwa, dan Neyzha di kaca mobil; bubble berisi nama dan fakultas.
 - Animasi muncul saat di-scroll, sekali jalan dan tetap tampil saat scroll ke atas (tanpa library): mobil section 2 datang mendekat dan wajah naik, huruf "SIAPKAH KALIAN" pop satu per satu, kaca pembesar geser dari kiri sambil fade in, teks layar komputer section 5 diketik huruf per huruf. Mati saat reduced motion.
+- Musik latar dengan tombol pixel "PUTAR MUSIK" di kanan atas (selalu terlihat). Saat musik berbunyi, tombol mengecil jadi ikon speaker untuk mematikan.
 - Tombol BACK di form (halaman 4b–4d) untuk kembali ke halaman sebelumnya tanpa kehilangan jawaban.
 - Tombol CONTACT US terhubung ke LINE (ID `ghfriilagi`).
 - Tombol NO di section 3 kabur ke tempat acak setiap diklik, disentuh, atau ditekan lewat keyboard.

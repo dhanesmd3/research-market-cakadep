@@ -25,6 +25,18 @@ export const site = {
     lang: "id",
   },
 
+  /** Musik latar + tombol mute di kanan atas (MusicToggle.tsx). */
+  musik: {
+    src: "/assets/musik-latar.mp3",
+    /** 0–1. Sengaja pelan supaya tidak mengagetkan. */
+    volume: 0.4,
+    /** Teks tombol saat musik belum/tidak berbunyi. */
+    labelPutar: "PUTAR MUSIK",
+    /** Label tombol ikon untuk pembaca layar & tooltip. */
+    labelMatikan: "Matikan musik",
+    labelNyalakan: "Nyalakan musik",
+  },
+
   hero: {
     /** Baris besar, font NT Brick Sans. */
     greeting: "HALO,",

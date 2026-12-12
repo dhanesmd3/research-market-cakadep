@@ -117,6 +117,11 @@ Di HP, saat input fokus dan keyboard terbuka, tombol WA disembunyikan supaya tid
 
 | Komponen | File | Catatan |
 |---|---|---|
+| `MusicToggle` | `src/components/ui/MusicToggle.tsx` | Musik latar (`<audio loop>`, volume 0,4) + tombol di kanan atas, `fixed` dan selalu terlihat (`z-50`, tinggi 44 px; `md` 52 px; ikut safe area iPhone), kotak `pixel-box` seperti YES/NO. **Musik belum berbunyi:** tombol "PUTAR MUSIK" (NT Brick Sans biru + ikon not ♫ pixel yang goyang patah-patah tiap 3 dtk, `animate-musik-ajak`). **Musik berbunyi:** mengecil jadi ikon speaker pixel untuk mematikan. Browser memblokir suara sebelum pengunjung menekan sesuatu, dan scroll tidak dihitung, jadi musik dimulai lewat tombol ini (kalau browser mengizinkan autoplay, langsung berbunyi saat dibuka). Pilihan mute diingat di `localStorage` (`rangkai:musik-mati`). Musik dijeda saat tab disembunyikan |
+
+
+| Komponen | File | Catatan |
+|---|---|---|
 | `PixelImage` / `Deco` | `src/components/ui/PixelImage.tsx` | `next/image` + `unoptimized` + `pixelated`. `alt` kosong otomatis `aria-hidden` |
 | `Sparkle` | `src/components/ui/Sparkle.tsx` | Kilau kuning 4 sudut, SVG grid 9 × 11 |
 | `AjakanActions` | `src/components/sections/AjakanActions.tsx` | Tombol YES/NO memakai `pixel-box` (9-slice `ui-tombol.png`) |
@@ -171,6 +176,7 @@ Kotak 48 px dengan border titik-titik hitam dan titik tengah, mengikuti kursor. 
 | Awan kiri di hero (`animate-awan-kiri`) | Fade in, lalu **drift** pelan ke kanan sejauh 8% lebar awan, lalu kembali | fade 1,2 dtk, drift 14 dtk bolak-balik |
 | Awan kanan di hero (`animate-awan-kanan`) | Fade in, lalu **drift** pelan ke kiri sejauh 8% lebar awan, lalu kembali | fade 1,2 dtk, drift 14 dtk bolak-balik |
 | Vines di hero (`animate-vines`) | Bergoyang ±3° dari titik atas | 3 dtk, bolak-balik |
+| Ikon not di tombol PUTAR MUSIK (`animate-musik-ajak`) | Diam, lalu goyang + lompat kecil patah-patah (`steps`) | 3 dtk loop |
 | Tanda seru di hero (`animate-seru`) | Diam, lalu "boing" goyang + membesar sedikit. Patah-patah (`steps`) biar terasa 8-bit | 2,6 dtk loop |
 | Tombol YES | Scroll halus ke form lalu fokus ke kolom nama (`scroll-behavior: smooth`, jadi `auto` saat reduced motion) | ±0,4 dtk |
 | Panah NEXT | Geser 4 px ke kanan saat hover | transisi default |

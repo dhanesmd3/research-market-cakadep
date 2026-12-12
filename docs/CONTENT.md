@@ -17,6 +17,15 @@ Struktur dan teks **sementara** per section. Urutan dan alurnya mengikuti refere
 | `meta.ogImage` | `/og.png` (1200 × 630, dari client) |
 | `meta.lang` | `id` |
 
+## 0b. Musik latar
+
+| Kunci | Isi | Catatan |
+|---|---|---|
+| `musik.src` | `/assets/musik-latar.mp3` | "Kumpul Bocah" (MALIQ & D'Essentials, OST Jumbo). ⚠️ Lagu komersial, lihat `ASSETS.md` §2a soal izin |
+| `musik.volume` | 0.4 | 0–1 |
+| `musik.labelPutar` | PUTAR MUSIK | Teks tombol di kanan atas saat musik belum/tidak berbunyi |
+| `musik.labelMatikan` / `musik.labelNyalakan` | Matikan musik / Nyalakan musik | Label tombol ikon (pembaca layar) & tooltip |
+
 ## 1. Header
 
 Desain section 1 dari client **tidak memakai header/logo**. Hero langsung jadi bagian paling atas halaman. Kalau nanti client mengirim logo, tambahkan lagi di sini.

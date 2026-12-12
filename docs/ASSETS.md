@@ -104,6 +104,12 @@ Elemen berlabel Pro/Premium **tidak bisa di-download sendirian**, bahkan dengan 
 
 Jangan pakai trik menambah elemen tak terlihat untuk mengakali export, karena itu melanggar lisensi dan berisiko untuk proyek client.
 
+## 2a. Audio
+
+| File | Isi | Format | Catatan |
+|---|---|---|---|
+| `musik-latar.mp3` | Musik latar: "Kumpul Bocah", MALIQ & D'Essentials (OST Jumbo), diambil dari YouTube | MP3, 3,9 MB | ⚠️ **Lagu komersial berhak cipta.** Memutarnya di web publik butuh izin dari pemegang hak (label/penerbit). Tanpa izin, berisiko diturunkan (takedown) atau ditegur. Alternatif aman: musik bebas royalti (mis. chiptune berlisensi CC0/CC BY). Ganti file di path yang sama, tidak perlu ubah kode |
+
 ## 4. Font
 
 - Pilih font yang tersedia di [Google Fonts](https://fonts.google.com) (contoh: Figtree, Plus Jakarta Sans, Poppins, DM Sans).

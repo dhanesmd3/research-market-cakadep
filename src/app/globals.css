@@ -50,6 +50,8 @@
   --animate-huruf: huruf-burst 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
   --animate-vines: vines-sway 3s ease-in-out infinite alternate;
   --animate-seru: seru-boing 2.6s steps(1, end) infinite;
+  /* Ikon not di tombol "PUTAR MUSIK": diam, lalu goyang patah-patah tiap 3 dtk. */
+  --animate-musik-ajak: musik-ajak 3s steps(1, end) infinite;
 
   @keyframes awan-fade {
     from {
@@ -102,6 +104,23 @@
     }
     to {
       transform: rotate(3deg);
+    }
+  }
+
+  @keyframes musik-ajak {
+    0%,
+    76%,
+    100% {
+      transform: rotate(0) translateY(0);
+    }
+    80% {
+      transform: rotate(-12deg) translateY(-15%);
+    }
+    86% {
+      transform: rotate(10deg) translateY(-8%);
+    }
+    92% {
+      transform: rotate(-5deg) translateY(0);
     }
   }
 

@@ -20,9 +20,11 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 - `.env.example` untuk `SHEETS_WEBAPP_URL` dan `SHEETS_SECRET`.
 - Font RetroPix (CC BY 3.0) untuk teks kecil.
 - Dependency `zod` untuk validasi form.
-- Section 5 penutup: komputer retro berisi "Terima Kasih", tombol CONTACT US (link menunggu client), pohon, kelinci, bunga, tanah batu, dan atribusi font RetroPix.
+- Section 5 penutup: komputer retro berisi "Terima Kasih", tombol CONTACT US, pohon, kelinci, bunga, tanah batu, dan atribusi font RetroPix.
 - Section 2 menampilkan wajah Faisal, Najwa, dan Neyzha di kaca mobil; bubble berisi nama dan fakultas.
 - Animasi muncul saat di-scroll, sekali jalan dan tetap tampil saat scroll ke atas (tanpa library): mobil section 2 datang mendekat dan wajah naik, huruf "SIAPKAH KALIAN" pop satu per satu, kaca pembesar geser dari kiri sambil fade in, teks layar komputer section 5 diketik huruf per huruf. Mati saat reduced motion.
+- Tombol BACK di form (halaman 4b–4d) untuk kembali ke halaman sebelumnya tanpa kehilangan jawaban.
+- Tombol CONTACT US terhubung ke LINE (ID `ghfriilagi`).
 - Tombol NO di section 3 kabur ke tempat acak setiap diklik, disentuh, atau ditekan lewat keyboard.
 - Font Press Start 2P (Google Fonts) untuk teks layar komputer section 5, dimiringkan mengikuti komputer.
 - Sidebar form menyala di langkah aktif (4a TENTANG KAMU, 4b/4c OPINIMU, 4d TENTANG SOSMAS), langkah lain redup.
@@ -31,6 +33,9 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 
 - Awan hero bergerak lebih cepat (drift 30 dtk → 14 dtk).
 - Pohon pink section 2 menempel ke garis batas section 3.
+- Nama web jadi "RangkaiAsaBermakna" (judul tab dan deskripsi meta).
+- Section 2 di HP: bubble lebih kecil dan menunjuk kepala masing-masing; mobil & pohon naik ke area lampu (kanvas 360 × 414).
+- Celah antara section 3 dan form di HP dihapus.
 
 ### Dihapus
 

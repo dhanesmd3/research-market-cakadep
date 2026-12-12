@@ -12,8 +12,8 @@ Struktur dan teks **sementara** per section. Urutan dan alurnya mengikuti refere
 
 | Kunci | Isi sementara |
 |---|---|
-| `meta.title` | Titip Pesan untuk [NAMA ORGANISASI/PRODUK] |
-| `meta.description` | Survei singkat dari [NAMA 1] & [NAMA 2]: titipkan satu kata dan harapanmu. |
+| `meta.title` | RangkaiAsaBermakna (nama web, judul tab) |
+| `meta.description` | Survei singkat Sosmas BEM UI 2027: bantu kami menyusun arah gerak yang lebih adaptif, inklusif, dan bermanfaat. *(copy sementara)* |
 | `meta.ogImage` | `/og.png` (1200 × 630, dari client) |
 | `meta.lang` | `id` |
 
@@ -69,6 +69,7 @@ Bentuknya jendela Paint jadul. Satu section berisi empat halaman (4a → 4b → 
 | `form.srTitle` | Form survei (judul untuk screen reader saja) |
 | `form.menu` | File, Edit, View, Image, Options, Help (menu bar Paint versi HP) |
 | `form.next` | NEXT |
+| `form.back` | BACK (kembali ke halaman sebelumnya, muncul di 4b–4d) |
 | `form.steps[0..2].label` | TENTANG KAMU, OPINIMU, TENTANG SOSMAS (sidebar langkah) |
 
 ### 4a. Tentang kamu (`form.tentangKamu`)
@@ -130,7 +131,7 @@ Desain final, acuan: `docs/mockup/section-5-penutup.png`. Komputer retro di teng
 | `penutup.body` | Telah meluangkan / waktu | Satu item = satu baris |
 | `penutup.salam` | Salam hangat, / #RangkaiAsaBermakna | Satu item = satu baris |
 | `penutup.contact.label` | CONTACT US | Teks tombol (sudah tergambar di `ui-contact.png`; string ini jadi nama aksesibelnya) |
-| `penutup.contact.href` | *(kosong)* | **Menunggu client.** Link tujuan tombol. Selama kosong, tombol tampil sebagai gambar dan tidak bisa diklik |
+| `penutup.contact.href` | https://line.me/ti/p/~ghfriilagi | Tambah teman LINE lewat ID `ghfriilagi`, dibuka di tab baru. Link ini hanya jalan kalau pemilik akun mengaktifkan **Izinkan ditambahkan lewat ID** di LINE. Kosong = tombol tidak bisa diklik |
 | `penutup.kredit` | Font RetroPix oleh Brandon Kleeman, CC BY 3.0 | Atribusi wajib lisensi font, teks kecil di pojok kanan bawah |
 
 Teks layar memakai font Press Start 2P, dimiringkan −2° seperti mockup, dan diketik huruf per huruf saat layar komputer masuk layar. Baris panjang tidak dipotong otomatis: kalau teks diganti, usahakan tiap baris ≤ 19 huruf supaya muat di layar HP.

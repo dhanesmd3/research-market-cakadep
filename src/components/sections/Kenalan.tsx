@@ -7,14 +7,19 @@ const { kenalan } = site;
 const img = kenalan.images;
 
 /**
- * Posisi 3 bubble: [kiri, atas, kanan]. HP dulu, lalu md (rasio mockup).
- * Di desain tiap bubble ditarik dengan rasio berbeda, jadi aspect-nya per bubble.
+ * Posisi 3 bubble: [Faisal, Najwa, Neyzha]. HP dulu, lalu md (rasio mockup).
+ * HP: bubble kecil, ekornya menunjuk kepala masing-masing. Najwa di baris atas
+ * (tengah), Faisal & Neyzha di baris bawah (kiri & kanan).
+ * md: di desain tiap bubble ditarik dengan rasio berbeda, jadi aspect-nya per bubble.
  */
 const BUBBLE_POS = [
-  "top-[19%] left-[3%] md:top-[29%] md:left-[9.66%] md:w-[22.9%] md:aspect-[186/63]",
-  "top-[31%] right-[3%] md:top-[15.3%] md:right-auto md:left-[47.6%] md:w-[25%] md:aspect-[204/50]",
-  "top-[43%] left-[6%] md:top-[39.2%] md:left-[67.1%] md:w-[22.7%] md:aspect-[185/62]",
+  "top-[27.8%] left-[2%] md:top-[29%] md:left-[9.66%] md:w-[22.9%] md:aspect-[186/63]",
+  "top-[16.5%] left-[43.8%] md:top-[15.3%] md:left-[47.6%] md:w-[25%] md:aspect-[204/50]",
+  "top-[27.8%] left-[62%] md:top-[39.2%] md:left-[67.1%] md:w-[22.7%] md:aspect-[185/62]",
 ] as const;
+
+/** Di HP bubble Faisal dicerminkan supaya ekornya (kanan bawah) menunjuk kepalanya. */
+const BUBBLE_FLIP = ["-scale-x-100 md:scale-x-100", "", ""] as const;
 
 /** Kotak mobil. Dipakai 2×: gambar mobil, dan lapisan wajah di atas bubble. */
 const CAR_BOX =
@@ -34,7 +39,8 @@ const faceDelay = (i: number) => cssVars({ "--delay": `${0.75 + i * 0.18}s` });
  * Section 2. Acuan: docs/mockup/section-2-kenalan-baru.png
  *
  * - md ke atas: kanvas rasio mockup (1366 × 702), posisi dalam persen.
- * - HP: kanvas 9:16, mobil di bawah, bubble bertumpuk di atasnya.
+ * - HP: kanvas 360 × 414. Lampu memenuhi bagian bawah, mobil & pohon berdiri di
+ *   dalamnya; bubble kecil di atas kepala masing-masing.
  * Judul & bintang sengaja menjorok ke atas, menimpa tanah hero (seperti mockup).
  * Urutan tumpukan: mobil < bubble < wajah (wajah menutupi ujung bubble).
  * Animasi muncul saat di-scroll (sekali): mobil mendekat, lalu wajah naik satu per satu.
@@ -44,30 +50,30 @@ export function Kenalan() {
     <section
       id="kenalan"
       aria-labelledby="kenalan-title"
-      className="@container relative z-10 aspect-[9/16] w-full bg-kenalan-night md:aspect-[1366/702]"
+      className="@container relative z-10 aspect-[360/414] w-full bg-kenalan-night md:aspect-[1366/702]"
     >
       {/* Lampu warna-warni di belakang mobil */}
       <Deco
         image={img.lampu}
-        className="top-[8%] left-[-40%] w-[180%] max-w-none md:top-[1%] md:left-[-4.03%] md:w-[108.1%]"
+        className="top-[17.4%] left-[-50%] w-[200%] max-w-none md:top-[1%] md:left-[-4.03%] md:w-[108.1%]"
       />
 
       {/* Bintang & kilau */}
       <Deco
         image={img.bintangWarna}
-        className="top-[-5%] left-[2%] w-[30%] md:top-[-7.55%] md:left-[16.1%] md:w-[16%]"
+        className="top-[-7.7%] left-[2%] w-[30%] md:top-[-7.55%] md:left-[16.1%] md:w-[16%]"
       />
       <Deco
         image={img.bintangWarna}
-        className="top-[-7%] right-[2%] w-[30%] -scale-x-100 md:top-[-12.25%] md:right-auto md:left-[72.2%] md:w-[16%]"
+        className="top-[-10.8%] right-[2%] w-[30%] -scale-x-100 md:top-[-12.25%] md:right-auto md:left-[72.2%] md:w-[16%]"
       />
       <Deco
         image={img.kilauKiri}
-        className="top-[9%] left-[3%] w-[13%] md:top-[7.1%] md:left-[4.03%] md:w-[8.64%]"
+        className="top-[14%] left-[3%] w-[13%] md:top-[7.1%] md:left-[4.03%] md:w-[8.64%]"
       />
       <Deco
         image={img.kilauKanan}
-        className="top-[12%] right-[2%] w-[24%] md:top-[13.1%] md:right-auto md:left-[82.6%] md:w-[15.3%]"
+        className="top-[18.5%] right-[2%] w-[24%] md:top-[13.1%] md:right-auto md:left-[82.6%] md:w-[15.3%]"
       />
 
       {/* Pohon pink di kiri-kanan, menempel ke garis bawah section (awan section 3). */}
@@ -88,7 +94,7 @@ export function Kenalan() {
       {/* Judul (gambar berisi teks; teksnya jadi alt) */}
       <h2
         id="kenalan-title"
-        className="absolute top-[-4%] left-[12%] w-[76%] md:top-[-7.83%] md:left-[31.8%] md:w-[36.5%]"
+        className="absolute top-[-6%] left-[12%] w-[76%] md:top-[-7.83%] md:left-[31.8%] md:w-[36.5%]"
       >
         <PixelImage image={img.judul} alt={kenalan.title} className="h-auto w-full" />
       </h2>
@@ -97,10 +103,10 @@ export function Kenalan() {
       {kenalan.tim.map((orang, i) => (
         <div
           key={orang.nama}
-          className={`absolute z-10 aspect-[3/1] w-[62%] ${BUBBLE_POS[i]}`}
+          className={`absolute z-10 aspect-[2.9/1] w-[36%] ${BUBBLE_POS[i]}`}
         >
-          <PixelImage image={img.bubble} className="absolute inset-0 size-full" />
-          <p className="absolute inset-x-[6%] top-[8%] bottom-[24%] flex flex-col items-center justify-center text-center font-retro text-[5.4cqw] leading-[1.1] text-kenalan-text uppercase md:text-[2.05cqw]">
+          <PixelImage image={img.bubble} className={`absolute inset-0 size-full ${BUBBLE_FLIP[i]}`} />
+          <p className="absolute inset-x-[6%] top-[8%] bottom-[24%] flex flex-col items-center justify-center text-center font-retro text-[3.1cqw] leading-[1.1] text-kenalan-text uppercase md:text-[2.05cqw]">
             <span>{orang.nama}</span>
             <span>{orang.asal}</span>
           </p>

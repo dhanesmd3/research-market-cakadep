@@ -28,10 +28,11 @@ Setiap fase diakhiri dengan commit (oleh pemilik repo) dan, kalau relevan, demo 
 - [x] Form halaman 4c (Opinimu lanjutan, pilihan ganda) dan 4d (Tentang Sosmas)
 - [ ] Desain layar terima kasih (sementara teks saja)
 - [ ] ~~Percakapan~~ dan ~~word cloud~~: tidak ada di desain baru, menunggu keputusan client
-- [x] Penutup / section 5 (komputer retro + taman, atribusi font RetroPix). Link CONTACT US menunggu client
+- [x] Penutup / section 5 (komputer retro + taman, atribusi font RetroPix). CONTACT US ke LINE
 - [x] Sidebar form: langkah aktif menyala, langkah lain redup
 - [x] Animasi muncul saat di-scroll (sekali jalan) di section 2, 3, 5
 - [x] Tombol NO kabur saat mau dipencet
+- [x] Tombol BACK di form 4b–4d
 - [ ] Tombol WhatsApp (belum ada di desain)
 - [ ] Kursor kotak (desktop saja)
 - [ ] Cek responsive di 360, 390, 768, 1024, 1440

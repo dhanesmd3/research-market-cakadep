@@ -147,6 +147,16 @@ export function FormSurvei() {
     window.setTimeout(() => headingRef.current?.focus({ preventScroll: true }), 50);
   }
 
+  /** BACK: ke halaman sebelumnya tanpa validasi. Jawaban tetap tersimpan. */
+  function goBack() {
+    if (sending) return;
+    if (status === "error") {
+      setStatus("idle");
+      setSendError(null);
+    }
+    goTo(page - 1);
+  }
+
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const found = validatePage(page, draft);
@@ -206,6 +216,8 @@ export function FormSurvei() {
   const sending = status === "sending";
   const { step, Page } = PAGES[page];
   const isFirstPage = page === 0;
+  // BACK muncul di 4b–4d (bukan 4a, bukan layar terima kasih).
+  const showBack = !isFirstPage;
   // Di mockup 4b–4d panah NEXT lebih kecil supaya tidak menabrak isi kanvas.
   const nextScale = isFirstPage ? 1 : 0.7;
   // 4a dan layar terima kasih pakai lanskap redup, 4b–4d terang seperti mockup.
@@ -216,7 +228,7 @@ export function FormSurvei() {
       id="form"
       ref={sectionRef}
       aria-labelledby="form-title"
-      className="relative bg-ajakan-sky px-2 pt-[30vw] pb-6 md:pt-[16vw] lg:aspect-[1366/773] lg:overflow-hidden lg:bg-transparent lg:p-0"
+      className="relative bg-ajakan-sky px-2 pt-[4vw] pb-6 md:pt-[16vw] lg:aspect-[1366/773] lg:overflow-hidden lg:bg-transparent lg:p-0"
     >
       <h2 id="form-title" className="sr-only">
         {form.srTitle}
@@ -313,12 +325,34 @@ export function FormSurvei() {
                 <p
                   role="status"
                   className="font-retro leading-[1.2] text-form-error text-outline [--oc:#06327d] empty:hidden lg:absolute"
-                  style={{ fontSize: r(17), "--ow": r(1.5), marginTop: r(10), left: r(45), bottom: r(28), maxWidth: r(520) } as CSSProperties}
+                  // Desktop: di antara BACK (kiri) dan NEXT (kanan).
+                  style={{ fontSize: r(17), "--ow": r(1.5), marginTop: r(10), left: r(showBack ? 235 : 45), bottom: r(showBack ? 18 : 28), maxWidth: r(showBack ? 370 : 520) } as CSSProperties}
                 >
                   {sendError ?? ""}
                 </p>
 
-                <div className="flex justify-end" style={{ marginTop: r(10) }}>
+                <div className={`flex ${showBack ? "justify-between" : "justify-end"}`} style={{ marginTop: r(10) }}>
+                  {showBack ? (
+                    <button
+                      type="button"
+                      onClick={goBack}
+                      disabled={sending}
+                      className="group flex cursor-pointer items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-wait disabled:opacity-70 lg:absolute"
+                      style={{ gap: r(10 * nextScale), left: r(45), bottom: r(10) } as CSSProperties}
+                    >
+                      {/* Panah NEXT yang dicerminkan */}
+                      <NextArrow
+                        className="-scale-x-100 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none"
+                        style={{ width: r(118 * nextScale), height: r(103 * nextScale) }}
+                      />
+                      <span
+                        className="font-retro leading-none text-white text-outline [--oc:#163f74]"
+                        style={{ fontSize: r(31 * nextScale), "--ow": r(2) } as CSSProperties}
+                      >
+                        {form.back}
+                      </span>
+                    </button>
+                  ) : null}
                   <button
                     type="submit"
                     disabled={sending}

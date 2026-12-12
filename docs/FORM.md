@@ -6,7 +6,7 @@ Form adalah bagian terpenting di proyek ini. Semua keputusan di sini mengutamaka
 
 ### Terlihat oleh pengisi (desain section 4)
 
-Form berbentuk jendela Paint dengan empat halaman (4a–4d) di section yang sama (`#form`), dikelompokkan jadi tiga langkah di sidebar: Tentang kamu (4a), Opinimu (4b, 4c), Tentang Sosmas (4d). NEXT memvalidasi halaman sekarang dulu. Langkah yang sudah dicapai bisa dibuka lagi lewat sidebar (masuk ke halaman pertamanya).
+Form berbentuk jendela Paint dengan empat halaman (4a–4d) di section yang sama (`#form`), dikelompokkan jadi tiga langkah di sidebar: Tentang kamu (4a), Opinimu (4b, 4c), Tentang Sosmas (4d). NEXT memvalidasi halaman sekarang dulu. BACK (kiri bawah kanvas, di 4b–4d) kembali ke halaman sebelumnya tanpa validasi; jawaban tetap tersimpan, dan pesan gagal kirim dihapus. Langkah yang sudah dicapai bisa dibuka lagi lewat sidebar (masuk ke halaman pertamanya).
 
 | Langkah | Field | Tipe | Wajib | Aturan |
 |---|---|---|---|---|

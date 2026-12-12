@@ -1,4 +1,4 @@
-# Titip Pesan — Web Market Research
+# RangkaiAsaBermakna — Web Market Research
 
 Website satu halaman (one-page, scroll panjang) untuk mengumpulkan pendapat audiens lewat form singkat. Setiap jawaban otomatis masuk ke **Google Sheets** milik client dengan tampilan yang rapi, lalu jawaban yang disetujui tampil kembali di web sebagai **word cloud**.
 

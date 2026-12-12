@@ -18,9 +18,10 @@ const img = (src: string, width: number, height: number): PixelImage => ({
 
 export const site = {
   meta: {
-    title: "Titip Pesan untuk [NAMA ORGANISASI/PRODUK]",
+    /** Nama web (judul tab & saat link dibagikan). */
+    title: "RangkaiAsaBermakna",
     description:
-      "Survei singkat dari [NAMA 1] & [NAMA 2]: titipkan satu kata dan harapanmu.",
+      "Survei singkat Sosmas BEM UI 2027: bantu kami menyusun arah gerak yang lebih adaptif, inklusif, dan bermanfaat.",
     lang: "id",
   },
 
@@ -113,6 +114,8 @@ export const site = {
     srTitle: "Form survei",
     menu: ["File", "Edit", "View", "Image", "Options", "Help"],
     next: "NEXT",
+    /** Tombol kembali ke halaman sebelumnya (muncul di 4b–4d). */
+    back: "BACK",
     steps: [
       { id: "tentang-kamu", label: "TENTANG KAMU", icon: img("/assets/form-ikon-tentang-kamu.png", 97, 109) },
       { id: "opinimu", label: "OPINIMU", icon: img("/assets/form-ikon-opinimu.png", 119, 122) },
@@ -253,10 +256,10 @@ export const site = {
     contact: {
       label: "CONTACT US",
       /**
-       * Tujuan tombol CONTACT US (mis. link Instagram/WhatsApp/mailto).
-       * Kosong = tombol tampil sebagai gambar saja, tidak bisa diklik.
+       * Tujuan tombol CONTACT US: tambah teman LINE lewat ID (ghfriilagi).
+       * Format ID LINE: https://line.me/ti/p/~<id>. Kosong = tombol tidak bisa diklik.
        */
-      href: "",
+      href: "https://line.me/ti/p/~ghfriilagi",
     },
     /** Atribusi font RetroPix, wajib oleh lisensi CC BY 3.0. */
     kredit: {

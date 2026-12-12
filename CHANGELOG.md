@@ -38,6 +38,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 - Section 2 di HP: bubble lebih kecil dan menunjuk kepala masing-masing; mobil & pohon naik ke area lampu (kanvas 360 × 414).
 - Celah antara section 3 dan form di HP dihapus.
 
+### Diperbaiki
+
+- Teks layar komputer section 5 terpotong satu huruf di HP (mis. "meluangka"): animasi ketik kini menampilkan teks penuh sebelum animasi selesai.
+
 ### Dihapus
 
 - Pesan "Yaah... kalau berubah pikiran, form-nya ada di bawah ya!" setelah klik NO (`ajakan.noMessage`).

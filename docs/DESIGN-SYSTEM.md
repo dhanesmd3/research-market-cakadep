@@ -196,7 +196,7 @@ Jalan **sekali** saat elemennya masuk layar ketika scroll ke bawah, lalu tetap t
 | "SIAPKAH KALIAN" | `<h2>` | `reveal-burst` | Burst seperti "HALO,": huruf pop satu per satu | 0,5 dtk per huruf, jeda 80 ms |
 | "MEMBANTU KAMI?" | `<h2>` | `reveal-fade` | Naik sedikit sambil fade in, setelah huruf terakhir | 0,6 dtk |
 | Kaca pembesar | kaca pembesar | `reveal-pan` | Geser dari kiri (−35%) ke posisinya sambil fade in | 1,1 dtk |
-| Teks layar komputer section 5 | kotak teks layar | `reveal-type` | Diketik huruf per huruf (`steps()`, font mono), baris berurutan | 45 ms per huruf, jeda 0,15 dtk antar baris |
+| Teks layar komputer section 5 | kotak teks layar | `reveal-type` | Diketik huruf per huruf (`steps(huruf + 1, jump-none)`, font mono, jadi teks penuh tampil sebelum animasi selesai), baris berurutan | 45 ms per huruf, jeda 0,15 dtk antar baris |
 
 Tanpa JavaScript (`@media (scripting: enabled)`) dan saat reduced motion, elemen langsung tampil diam.
 

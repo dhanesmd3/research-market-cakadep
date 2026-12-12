@@ -292,7 +292,7 @@ body {
  * jalan sekali dan tidak mundur/hilang saat scroll ke atas.
  * Variabel per elemen (lewat style, helper cssVars):
  *   --delay  jeda sebelum mulai     --dur  durasi
- *   --n      jumlah huruf (khusus .reveal-type)
+ *   --steps  jumlah huruf + 1 (khusus .reveal-type)
  * Tanpa JavaScript atau dengan reduced motion: elemen langsung tampil diam.
  */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -352,7 +352,10 @@ body {
   /* Teks diketik huruf per huruf (font mono, jadi 1 langkah = 1 huruf). */
   .reveal-type {
     animation-name: reveal-type;
-    animation-timing-function: steps(var(--n), end);
+    /* jump-none + (huruf + 1) langkah: teks penuh sudah tampil sebelum animasi
+       selesai. Dengan steps(n, end) frame terakhir hanya muncul tepat di ujung,
+       dan beberapa browser HP (Safari iOS) tertahan di huruf kedua terakhir. */
+    animation-timing-function: steps(var(--steps), jump-none);
   }
 }
 

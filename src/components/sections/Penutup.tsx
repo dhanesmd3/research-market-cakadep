@@ -36,7 +36,7 @@ function TypedLine({ text, index }: { text: string; index: number }) {
   return (
     <span className="block">
       <span
-        style={cssVars({ "--n": text.length, "--delay": `${delay}s`, "--dur": `${dur}s` })}
+        style={cssVars({ "--steps": text.length + 1, "--delay": `${delay}s`, "--dur": `${dur}s` })}
         className="reveal-type inline-block whitespace-nowrap"
       >
         {text}

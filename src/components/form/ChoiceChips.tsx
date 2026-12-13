@@ -14,7 +14,7 @@ const CHIP_COLORS: Record<string, readonly [string, string, string]> = {
   FEB: ["#cfcfcf", "#e6e6e6", "#898989"],
   FISIP: ["#ff9100", "#ffc228", "#c87507"],
   FPSI: ["#70d1f5", "#b4ebff", "#1fa3c8"],
-  FKM: ["#9c7beb", "#b494ff", "#5a34b8"],
+  FKM: ["#9c7beb", "#b494ff", "#522db3"],
   FIB: ["#e9e9e9", "#ffffff", "#c9c9c9"],
   FIK: ["#0072db", "#00e6ff", "#00e6ff"],
   FASILKOM: ["#d31409", "#0045ff", "#950a01"],
@@ -22,6 +22,7 @@ const CHIP_COLORS: Record<string, readonly [string, string, string]> = {
   FF: ["#0045ff", "#007eff", "#079943"],
   VOKASI: ["#ff9100", "#07aa1d", "#0045ff"],
   FKG: ["#10d000", "#a2f255", "#f3fcf2"],
+  FIA: ["#d31409", "#ff5349", "#522db3"],
 };
 const FALLBACK = ["#8a8a8a", "#c4c4c4", "#5a5a5a"] as const;
 

@@ -87,7 +87,7 @@ Bentuknya jendela Paint jadul. Satu section berisi lima halaman (4a → 4b → 4
 |---|---|
 | `nama.label` | 01. NAMA ATAU INISIAL |
 | `fakultas.label` | 02. ASAL FAKULTAS |
-| `fakultas.options` | FK, FH, FT, FEB, FISIP, FPSI, FKM, FIB, FIK, FASILKOM, FMIPA, FF, VOKASI, FKG |
+| `fakultas.options` | FK, FH, FT, FEB, FISIP, FPSI, FKM, FIB, FIK, FASILKOM, FMIPA, FF, VOKASI, FKG, FIA |
 | `angkatan.label` | 03. ANGKATAN |
 | `angkatan.options` | 2023, 2024, 2025, 2026 |
 

@@ -34,6 +34,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 
 ### Diubah
 
+- Opsi fakultas FIA ditambahkan di form 4a, dengan gambar tombol dari desain (`form-fakultas-fia.png`).
 - Awan hero bergerak lebih cepat (drift 30 dtk → 14 dtk).
 - Pohon pink section 2 menempel ke garis batas section 3.
 - Nama web jadi "RangkaiAsaBermakna" (judul tab dan deskripsi meta).

@@ -139,7 +139,7 @@ export const site = {
       nama: { label: "01. NAMA ATAU INISIAL", maxLength: 50 },
       fakultas: {
         label: "02. ASAL FAKULTAS",
-        options: ["FK", "FH", "FT", "FEB", "FISIP", "FPSI", "FKM", "FIB", "FIK", "FASILKOM", "FMIPA", "FF", "VOKASI", "FKG"],
+        options: ["FK", "FH", "FT", "FEB", "FISIP", "FPSI", "FKM", "FIB", "FIK", "FASILKOM", "FMIPA", "FF", "VOKASI", "FKG", "FIA"],
         /**
          * Gambar tombol dari desain (teks nama fakultas sudah ada di gambar).
          * Fakultas tanpa gambar otomatis memakai tombol CSS (ChoiceChips).
@@ -159,6 +159,7 @@ export const site = {
           FF: img("/assets/form-fakultas-ff.png", 126, 43),
           VOKASI: img("/assets/form-fakultas-vokasi.png", 126, 44),
           FKG: img("/assets/form-fakultas-fkg.png", 126, 43),
+          FIA: img("/assets/form-fakultas-fia.png", 126, 43),
         },
       },
       angkatan: { label: "03. ANGKATAN", options: ["2023", "2024", "2025", "2026"] },

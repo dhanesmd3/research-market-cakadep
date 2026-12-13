@@ -32,7 +32,8 @@ Setiap fase diakhiri dengan commit (oleh pemilik repo) dan, kalau relevan, demo 
 - [x] Sidebar form: langkah aktif menyala, langkah lain redup
 - [x] Animasi muncul saat di-scroll (sekali jalan) di section 2, 3, 5
 - [x] Tombol NO kabur saat mau dipencet
-- [x] Tombol BACK di form 4b–4d
+- [x] Tombol BACK di form 4b–4e
+- [x] Form halaman 4e (relevansi proker + media informasi) dan dua kolom Sheets baru di kanan
 - [ ] Tombol WhatsApp (belum ada di desain)
 - [ ] Kursor kotak (desktop saja)
 - [ ] Cek responsive di 360, 390, 768, 1024, 1440

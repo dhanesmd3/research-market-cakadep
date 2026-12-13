@@ -20,8 +20,8 @@ type Props<T extends string> = {
   layout: "flow" | number;
   /** Lebar kolom grid (satuan kanvas), hanya untuk layout grid. */
   colWidth?: number;
-  /** Jarak dari mockup (satuan kanvas): atas, kiri, lebar maks. (flow), jarak antarbaris. */
-  spacing?: { top?: number; left?: number; maxWidth?: number; rowGap?: number };
+  /** Jarak dari mockup (satuan kanvas): atas, kiri, lebar maks. (flow), jarak antarbaris, jarak antaropsi (flow). */
+  spacing?: { top?: number; left?: number; maxWidth?: number; rowGap?: number; columnGap?: number };
 };
 
 /** Centang pixel ala Windows lama, grid 7 × 7. */
@@ -61,7 +61,7 @@ export function CheckboxGroup<T extends string>({ name, legend, options, value, 
           {
             "--cols": isGrid ? layout : undefined,
             "--cw": r(colWidth),
-            columnGap: r(isGrid ? 0 : 34),
+            columnGap: r(isGrid ? 0 : (spacing.columnGap ?? 34)),
             rowGap: r(spacing.rowGap ?? 24),
             marginTop: r(spacing.top ?? 20),
             marginLeft: r(spacing.left ?? 0),

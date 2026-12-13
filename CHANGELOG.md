@@ -28,7 +28,9 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 - Tombol CONTACT US terhubung ke LINE (ID `ghfriilagi`).
 - Tombol NO di section 3 kabur ke tempat acak setiap diklik, disentuh, atau ditekan lewat keyboard.
 - Font Press Start 2P (Google Fonts) untuk teks layar komputer section 5, dimiringkan mengikuti komputer.
-- Sidebar form menyala di langkah aktif (4a TENTANG KAMU, 4b/4c OPINIMU, 4d TENTANG SOSMAS), langkah lain redup.
+- Sidebar form menyala di langkah aktif (4a TENTANG KAMU, 4b/4c OPINIMU, 4d/4e TENTANG SOSMAS), langkah lain redup.
+- Form halaman 4e (langkah Tentang Sosmas): skala relevansi program kerja Sosmas dan pilihan ganda media informasi yang disukai (wajib minimal satu). NEXT di 4e sekarang yang mengirim jawaban.
+- Kolom Sheets `Relevan Proker Sosmas (1-5)` dan `Media Informasi Disukai` di paling kanan tab Jawaban, plus rata-rata, sebaran skala, tabel, dan grafik media di tab Ringkasan. Data lama tetap aman; baris lama kosong di dua kolom ini.
 
 ### Diubah
 

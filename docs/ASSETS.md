@@ -75,7 +75,7 @@ Mockup utuh per section disimpan di `docs/mockup/` sebagai acuan, misalnya `docs
 | `section-2-kenalan.png`, `section-3-ajakan.png` | Section 2 versi lama (bubble kosong) dan section 3 |
 | `section-3-kaca-pembesar-dengan-teks.png` | Acuan posisi teks di lensa |
 | `section-3-latar-lengkap.png` | Latar section 3 utuh (awan + kotak-kotak, 1503 × 709). Acuan posisi: skala 1:1, digeser 37 px ke kiri, jadi kotak-kotak terpotong di tepi kanan dan ada jarak di antara dua awan |
-| `section-4a-form-tentang-kamu.png`, `section-4a-fakultas-zoom.png`, `section-4b-form-opinimu.png`, `section-4c-form-opinimu-lanjutan.png`, `section-4d-form-tentang-sosmas.png` | Form halaman 4a–4d (form selesai di 4d) |
+| `section-4a-form-tentang-kamu.png`, `section-4a-fakultas-zoom.png`, `section-4b-form-opinimu.png`, `section-4c-form-opinimu-lanjutan.png`, `section-4d-form-tentang-sosmas.png`, `section-4e-form-tentang-sosmas-lanjutan.png` | Form halaman 4a–4e (form selesai di 4e) |
 | `section-4-jendela-paint-tanpa-sidebar.png`, `section-4-lanskap-asli.png` | Versi aset yang tidak dipakai (cadangan) |
 | `section-5-penutup.png` | Section 5 penutup (komputer retro, terpotong di bawah) |
 
@@ -147,4 +147,4 @@ Client cukup mengirim versi gumpalan polos (warna rata). Teksturnya ditambahkan 
    ```bash
    python -c "from PIL import Image;import base64,io;b=io.BytesIO();Image.open('public/assets/hero-langit.png').convert('RGB').resize((24,18),Image.BOX).save(b,'PNG',optimize=True);print('data:image/png;base64,'+base64.b64encode(b.getvalue()).decode())"
    ```
-6. **`form-lanskap.png`** dibuat dari `docs/mockup/section-4-lanskap-asli.png`. File asli sudah ditimpa lapisan gelap (rgba(42, 68, 61, 0.53) di x 101–981), jadi lapisan itu dihitung balik supaya lanskapnya terang lagi. Efek redup di halaman 4a (dan layar terima kasih) sekarang dibuat dengan CSS (`bg-form-dim`), sedangkan 4b–4d memakai lanskap terang seperti di mockup.
+6. **`form-lanskap.png`** dibuat dari `docs/mockup/section-4-lanskap-asli.png`. File asli sudah ditimpa lapisan gelap (rgba(42, 68, 61, 0.53) di x 101–981), jadi lapisan itu dihitung balik supaya lanskapnya terang lagi. Efek redup di halaman 4a (dan layar terima kasih) sekarang dibuat dengan CSS (`bg-form-dim`), sedangkan 4b–4e memakai lanskap terang seperti di mockup.

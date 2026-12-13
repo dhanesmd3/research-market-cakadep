@@ -3,7 +3,7 @@
 import type { CSSProperties, Ref } from "react";
 import { site } from "@/content/site";
 import type { FieldErrors, FormDraft } from "@/lib/schema";
-import { ANGKATAN, FAKULTAS, ISU_SOSIAL, JENIS_KEGIATAN, PROKER } from "@/lib/schema";
+import { ANGKATAN, FAKULTAS, ISU_SOSIAL, JENIS_KEGIATAN, MEDIA_INFORMASI, PROKER } from "@/lib/schema";
 import { CheckboxGroup } from "./CheckboxGroup";
 import { ChoiceChips, FieldError } from "./ChoiceChips";
 import { ScaleSlider } from "./ScaleSlider";
@@ -102,8 +102,13 @@ const QUESTION_STYLES = [
 
 type QuestionText = { heading: string; text: string; note?: string };
 
+/** Ukuran teks pertanyaan (satuan kanvas). `small` untuk pertanyaan panjang (4e), seperti mockup. */
+const TEXT_SIZE = { normal: { font: 29, line: 27 }, small: { font: 24, line: 26 } } as const;
+type TextSize = keyof typeof TEXT_SIZE;
+
 /** Judul bernomor + teks pertanyaan. Pakai <span> blok supaya bisa ditaruh di dalam <legend>. */
-function QuestionHeader({ q, index, textWidth = 574 }: { q: QuestionText; index: number; textWidth?: number }) {
+function QuestionHeader({ q, index, textWidth = 574, size = "normal" }: { q: QuestionText; index: number; textWidth?: number; size?: TextSize }) {
+  const t = TEXT_SIZE[size];
   const style = QUESTION_STYLES[index % QUESTION_STYLES.length];
   return (
     <>
@@ -112,7 +117,7 @@ function QuestionHeader({ q, index, textWidth = 574 }: { q: QuestionText; index:
       </span>
       <span
         className={`block font-retro lg:text-justify ${style.text}`}
-        style={{ fontSize: r(29), lineHeight: r(27), marginTop: r(8), marginLeft: r(52), maxWidth: r(textWidth), "--ow": r(1.5) } as CSSProperties}
+        style={{ fontSize: r(t.font), lineHeight: r(t.line), marginTop: r(8), marginLeft: r(52), maxWidth: r(textWidth), "--ow": r(1.5) } as CSSProperties}
       >
         {q.text}
         {q.note ? <span className={style.note}> {q.note}</span> : null}
@@ -121,16 +126,26 @@ function QuestionHeader({ q, index, textWidth = 574 }: { q: QuestionText; index:
   );
 }
 
-type SliderKey = "pentingSosmas" | "tertarikSosmas" | "tahuSosmas";
+type SliderKey = "pentingSosmas" | "tertarikSosmas" | "tahuSosmas" | "relevanSosmas";
 type SliderQ = QuestionText & { id: SliderKey; minLabel: string; maxLabel: string };
 
-/** Satu pertanyaan skala 1–5 (4b, 4d). */
-function SliderQuestion({ q, index, hint, sliderTop, draft, errors, update }: Omit<StepProps, "headingRef"> & { q: SliderQ; index: number; hint?: string; sliderTop: number }) {
+/** Satu pertanyaan skala 1–5 (4b, 4d, 4e). */
+function SliderQuestion({
+  q,
+  index,
+  hint,
+  sliderTop,
+  textWidth,
+  size,
+  draft,
+  errors,
+  update,
+}: Omit<StepProps, "headingRef"> & { q: SliderQ; index: number; hint?: string; sliderTop: number; textWidth?: number; size?: TextSize }) {
   const style = QUESTION_STYLES[index % QUESTION_STYLES.length];
   return (
     <>
       <p>
-        <QuestionHeader q={q} index={index} />
+        <QuestionHeader q={q} index={index} textWidth={textWidth} size={size} />
       </p>
       {hint ? (
         <p className="text-center font-retro leading-none text-black" style={{ fontSize: r(14), marginTop: r(6), maxWidth: r(700) }}>
@@ -237,6 +252,35 @@ export function StepTentangSosmas({ headingRef, ...rest }: StepProps) {
           layout={2}
           colWidth={284}
           spacing={{ top: 24, left: 54, rowGap: 26 }}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** 4e: Tentang Sosmas lanjutan (halaman terakhir) */
+export function StepTentangSosmasLanjutan({ headingRef, ...rest }: StepProps) {
+  const { relevan, media } = form.tentangSosmasLanjutan;
+  const { draft, errors, update } = rest;
+  return (
+    <div>
+      <PageHeading headingRef={headingRef} step={2} />
+
+      <div style={{ marginTop: r(6) }}>
+        <SliderQuestion q={relevan} index={0} sliderTop={18} textWidth={640} size="small" {...rest} />
+      </div>
+
+      <div style={{ marginTop: r(4) }}>
+        <CheckboxGroup
+          name={media.id}
+          legend={<QuestionHeader q={media} index={1} textWidth={660} size="small" />}
+          options={MEDIA_INFORMASI}
+          value={draft.mediaInformasi}
+          onChange={(v) => update("mediaInformasi", v)}
+          error={errors.mediaInformasi}
+          layout="flow"
+          // 3 opsi di baris pertama, 2 di baris kedua (rata tengah), seperti mockup 4e.
+          spacing={{ top: 16, left: 25, maxWidth: 560, rowGap: 20, columnGap: 80 }}
         />
       </div>
     </div>

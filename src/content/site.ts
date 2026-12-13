@@ -126,7 +126,7 @@ export const site = {
     srTitle: "Form survei",
     menu: ["File", "Edit", "View", "Image", "Options", "Help"],
     next: "NEXT",
-    /** Tombol kembali ke halaman sebelumnya (muncul di 4b–4d). */
+    /** Tombol kembali ke halaman sebelumnya (muncul di 4b–4e). */
     back: "BACK",
     steps: [
       { id: "tentang-kamu", label: "TENTANG KAMU", icon: img("/assets/form-ikon-tentang-kamu.png", 97, 109) },
@@ -223,13 +223,31 @@ export const site = {
       },
     },
 
+    /** 4e: Tentang Sosmas (lanjutan). Halaman terakhir, NEXT mengirim jawaban. */
+    tentangSosmasLanjutan: {
+      relevan: {
+        id: "relevanSosmas",
+        heading: "03. BAGI KAMU,",
+        text: "SEBERAPA RELEVAN PROGRAM KERJA DEPARTEMEN SOSIAL MASYARAKAT BEM UI DALAM MENANGGAPI ISU SOSIAL YANG ADA DI MASYARAKAT?",
+        minLabel: "SANGAT TIDAK RELEVAN",
+        maxLabel: "SANGAT RELEVAN",
+      },
+      media: {
+        id: "mediaInformasi",
+        heading: "04. DALAM MENDUKUNG",
+        text: "PENGAWALAN ISU SOSIAL LEBIH LANJUT, PREFERENSI MEDIA APA YANG KAMU SUKAI DAN DIRASA EFEKTIF DALAM MEMBAGIKAN INFORMASI?",
+        note: "",
+        options: ["INFOGRAFIS", "THREAD X", "KAJIAN ESAI", "PODCAST", "REELS"],
+      },
+    },
+
     /** Setelah jawaban terkirim (desain belum ada, copy sementara). */
     selesai: {
       title: "TERIMA KASIH!",
       body: "Jawabanmu sudah kami terima. Makasih sudah bantu menyusun arah gerak Sosmas BEM UI 2027!",
     },
 
-    /** Tombol NEXT di halaman terakhir (4d) mengirim jawaban. */
+    /** Tombol NEXT di halaman terakhir (4e) mengirim jawaban. */
     sending: "MENGIRIM...",
     /** Label field jebakan bot (tidak terlihat, hanya untuk jaga-jaga pembaca layar). */
     honeypotLabel: "Jangan isi kolom ini",

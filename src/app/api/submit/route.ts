@@ -1,7 +1,7 @@
 import { submissionSchema, type Answers } from "@/lib/schema";
 import { callSheets, type SheetsRow } from "@/lib/sheets";
 
-/** Kiriman yang lebih cepat dari ini sejak form tampil dianggap bot (form punya 4 halaman). */
+/** Kiriman yang lebih cepat dari ini sejak form tampil dianggap bot (form punya 5 halaman). */
 const MIN_FILL_MS = 5_000;
 /** Batas ukuran body, jauh di atas kiriman normal (±1 KB). */
 const MAX_BODY_BYTES = 10_000;
@@ -51,6 +51,8 @@ function toRow(a: Answers, meta: { clientId: string; utm: { source: string; medi
     Referrer: meta.referrer,
     Halaman: meta.page,
     "ID Perangkat": meta.clientId,
+    "Relevan Proker Sosmas (1-5)": a.relevanSosmas,
+    "Media Informasi Disukai": join(a.mediaInformasi),
   };
 }
 

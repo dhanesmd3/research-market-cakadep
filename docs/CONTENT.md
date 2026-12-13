@@ -71,14 +71,14 @@ Acuan: `docs/mockup/section-3-ajakan.png` dan `docs/mockup/section-3-kaca-pembes
 
 ## 5. Form survei (section 4): `#form`
 
-Bentuknya jendela Paint jadul. Satu section berisi empat halaman (4a → 4b → 4c → 4d) yang diganti di tempat, tidak pindah halaman. Sidebar punya tiga langkah: Tentang kamu (4a), Opinimu (4b, 4c), Tentang Sosmas (4d). NEXT di 4d mengirim jawaban. Acuan: `docs/mockup/section-4a-form-tentang-kamu.png`, `section-4a-fakultas-zoom.png`, `section-4b-form-opinimu.png`, `section-4c-form-opinimu-lanjutan.png`, `section-4d-form-tentang-sosmas.png`. Field, validasi, dan pesan error ada di `FORM.md`.
+Bentuknya jendela Paint jadul. Satu section berisi lima halaman (4a → 4b → 4c → 4d → 4e) yang diganti di tempat, tidak pindah halaman. Sidebar punya tiga langkah: Tentang kamu (4a), Opinimu (4b, 4c), Tentang Sosmas (4d, 4e). NEXT di 4e mengirim jawaban. Acuan: `docs/mockup/section-4a-form-tentang-kamu.png`, `section-4a-fakultas-zoom.png`, `section-4b-form-opinimu.png`, `section-4c-form-opinimu-lanjutan.png`, `section-4d-form-tentang-sosmas.png`, `section-4e-form-tentang-sosmas-lanjutan.png`. Field, validasi, dan pesan error ada di `FORM.md`.
 
 | Kunci | Isi |
 |---|---|
 | `form.srTitle` | Form survei (judul untuk screen reader saja) |
 | `form.menu` | File, Edit, View, Image, Options, Help (menu bar Paint versi HP) |
 | `form.next` | NEXT |
-| `form.back` | BACK (kembali ke halaman sebelumnya, muncul di 4b–4d) |
+| `form.back` | BACK (kembali ke halaman sebelumnya, muncul di 4b–4e) |
 | `form.steps[0..2].label` | TENTANG KAMU, OPINIMU, TENTANG SOSMAS (sidebar langkah) |
 
 ### 4a. Tentang kamu (`form.tentangKamu`)
@@ -117,6 +117,14 @@ Pilihan ganda (kotak centang). Catatan dalam kurung tampil kuning di pertanyaan 
 | `tahu` | **01. SEBERAPA TAHU** KAMU MENGENAI DEPARTEMEN SOSIAL MASYARAKAT BEM UI? Skala 1–5: SANGAT TIDAK TAHU → SANGAT TAHU |
 | `proker` | **02. DIANTARA PROGRAM KERJA** DAN KEGIATAN BERIKUT, MANA SAJAKAH YANG ANDA KETAHUI? (DAPAT MEMILIH LEBIH DARI SATU JAWABAN) |
 | `proker.options` | GERAKAN UI MENGAJAR, RUMAH BELAJAR BEM UI, UI UNTUK SEKITAR, SOSMAS AGENT |
+
+### 4e. Tentang Sosmas lanjutan (`form.tentangSosmasLanjutan`)
+
+| Kunci | Isi |
+|---|---|
+| `relevan` | **03. BAGI KAMU,** SEBERAPA RELEVAN PROGRAM KERJA DEPARTEMEN SOSIAL MASYARAKAT BEM UI DALAM MENANGGAPI ISU SOSIAL YANG ADA DI MASYARAKAT? Skala 1–5: SANGAT TIDAK RELEVAN → SANGAT RELEVAN |
+| `media` | **04. DALAM MENDUKUNG** PENGAWALAN ISU SOSIAL LEBIH LANJUT, PREFERENSI MEDIA APA YANG KAMU SUKAI DAN DIRASA EFEKTIF DALAM MEMBAGIKAN INFORMASI? |
+| `media.options` | INFOGRAFIS, THREAD X, KAJIAN ESAI, PODCAST, REELS |
 
 ### Kirim & terima kasih
 

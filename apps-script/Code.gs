@@ -40,9 +40,18 @@ var COLUMNS = [
   { name: "Referrer", width: 220, technical: true },
   { name: "Halaman", width: 80, technical: true },
   { name: "ID Perangkat", width: 140, technical: true },
+  // Ditambahkan bersama halaman 4e. Di paling kanan supaya Sheet lama tetap aman;
+  // baris yang masuk sebelum 4e ada dibiarkan kosong di dua kolom ini.
+  { name: "Relevan Proker Sosmas (1-5)", width: 120, number: true },
+  { name: "Media Informasi Disukai", width: 240 },
 ];
 
 var SCALE_COLUMNS = ["Penting Sosmas (1-5)", "Tertarik Ikut (1-5)", "Tahu Sosmas BEM UI (1-5)"];
+/**
+ * Skala yang ditambahkan belakangan. Boleh tidak ada (kiriman dari web versi
+ * lama selama jeda deploy), tapi kalau ada harus 1–5.
+ */
+var OPTIONAL_SCALE_COLUMNS = ["Relevan Proker Sosmas (1-5)"];
 var MAX_TEXT = 500;
 
 /* ------------------------------------------------------------------ */
@@ -115,9 +124,17 @@ function isValid_(d) {
   if (typeof d["ID Perangkat"] !== "string" || d["ID Perangkat"] === "") return false;
   for (var i = 0; i < SCALE_COLUMNS.length; i++) {
     var n = d[SCALE_COLUMNS[i]];
-    if (typeof n !== "number" || n % 1 !== 0 || n < 1 || n > 5) return false;
+    if (!isScale_(n)) return false;
+  }
+  for (var j = 0; j < OPTIONAL_SCALE_COLUMNS.length; j++) {
+    var m = d[OPTIONAL_SCALE_COLUMNS[j]];
+    if (m !== undefined && !isScale_(m)) return false;
   }
   return true;
+}
+
+function isScale_(n) {
+  return typeof n === "number" && n % 1 === 0 && n >= 1 && n <= 5;
 }
 
 /**
@@ -280,11 +297,12 @@ function setupRingkasan_(ss, jawaban) {
     ["Pentingnya kegiatan sosmas", "=IFERROR(ROUND(AVERAGE(" + col("Penting Sosmas (1-5)") + "),2),\"-\")"],
     ["Ketertarikan ikut kegiatan", "=IFERROR(ROUND(AVERAGE(" + col("Tertarik Ikut (1-5)") + "),2),\"-\")"],
     ["Pengetahuan tentang Sosmas BEM UI", "=IFERROR(ROUND(AVERAGE(" + col("Tahu Sosmas BEM UI (1-5)") + "),2),\"-\")"],
+    ["Relevansi proker Sosmas", "=IFERROR(ROUND(AVERAGE(" + col("Relevan Proker Sosmas (1-5)") + "),2),\"-\")"],
   ];
   sh.getRange(4, 1, kpi.length, 2).setValues(kpi);
   sh.getRange("A4:A7").setFontWeight("bold");
   sh.getRange("A9").setFontWeight("bold");
-  sh.getRange("B4:B12").setHorizontalAlignment("center").setFontSize(12);
+  sh.getRange("B4:B13").setHorizontalAlignment("center").setFontSize(12);
   sh.setColumnWidth(1, 260);
   sh.setColumnWidth(2, 90);
 
@@ -316,11 +334,13 @@ function setupRingkasan_(ss, jawaban) {
     { col: 10, title: "Jenis kegiatan menarik", formula: countMulti("Jenis Kegiatan Menarik", "Kegiatan"), chart: "bar" },
     { col: 13, title: "Isu sosial diikuti", formula: countMulti("Isu Sosial Diikuti", "Isu"), chart: "bar" },
     { col: 16, title: "Proker diketahui", formula: countMulti("Proker Diketahui", "Proker"), chart: "bar" },
+    { col: 19, title: "Media informasi disukai", formula: countMulti("Media Informasi Disukai", "Media"), chart: "bar" },
   ];
   var scales = [
     { col: 4, title: "Skala: penting sosmas", formula: scaleDist("Penting Sosmas (1-5)") },
     { col: 7, title: "Skala: tertarik ikut", formula: scaleDist("Tertarik Ikut (1-5)") },
     { col: 10, title: "Skala: tahu Sosmas", formula: scaleDist("Tahu Sosmas BEM UI (1-5)") },
+    { col: 13, title: "Skala: relevansi proker", formula: scaleDist("Relevan Proker Sosmas (1-5)") },
   ];
 
   var put = function (row, b) {
@@ -375,6 +395,7 @@ function setupPanduan_(ss) {
     ["6. Mengunduh data: File > Download > CSV atau Excel."],
     ["7. JANGAN mengganti nama tab, mengubah teks header, atau menghapus kolom. Menambah kolom baru di paling kanan boleh."],
     ["8. JANGAN membagikan isi Script Properties (SECRET) ke siapa pun."],
+    ["9. Kolom Relevan Proker Sosmas dan Media Informasi Disukai ada di kanan kolom teknis. Jawaban yang masuk sebelum pertanyaan ini ditambahkan memang kosong di dua kolom tersebut."],
   ];
   sh.getRange(1, 1, lines.length, 1).setValues(lines);
   sh.getRange("A1").setFontSize(16).setFontWeight("bold");
@@ -398,6 +419,8 @@ function testSubmit() {
     "Isu Sosial Diikuti": "PENDIDIKAN",
     "Tahu Sosmas BEM UI (1-5)": 3,
     "Proker Diketahui": "",
+    "Relevan Proker Sosmas (1-5)": 4,
+    "Media Informasi Disukai": "INFOGRAFIS, REELS",
     Perangkat: "Desktop",
     Sumber: "tes",
     Medium: "",

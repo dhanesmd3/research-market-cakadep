@@ -28,7 +28,7 @@ flowchart LR
 |---|---|---|
 | Halaman | `src/app/page.tsx` | Menyusun section |
 | Section | `src/components/sections/*` | `Hero`, `Kenalan`, `Ajakan` (+ `AjakanActions`), `FormSurvei` |
-| Form | `src/components/form/*` | `Steps` (halaman 4a–4d + layar terima kasih), `ChoiceChips`, `CheckboxGroup`, `ScaleSlider`, `NextArrow` |
+| Form | `src/components/form/*` | `Steps` (halaman 4a–4e + layar terima kasih), `ChoiceChips`, `CheckboxGroup`, `ScaleSlider`, `NextArrow` |
 | UI | `src/components/ui/*` | `PixelImage`, `Sparkle` |
 | Konten | `src/content/site.ts` | Semua teks dan path aset |
 | Skema | `src/lib/schema.ts` | Skema Zod per halaman + `submissionSchema`, dipakai client & server |
@@ -38,7 +38,7 @@ flowchart LR
 
 ## 3. Alur kirim jawaban
 
-1. Tiap NEXT memvalidasi halaman sekarang (`validatePage`). Di halaman 4d, semua jawaban divalidasi sekali lagi (`answersSchema`).
+1. Tiap NEXT memvalidasi halaman sekarang (`validatePage`). Di halaman 4e, semua jawaban divalidasi sekali lagi (`answersSchema`).
 2. `fetch("/api/submit")` dengan body sesuai `FORM.md` §5 (jawaban + honeypot, waktu mulai, ID perangkat, UTM, referrer, path).
 3. Route handler:
    1. Tolak body > 10 KB atau bukan JSON.

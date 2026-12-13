@@ -55,14 +55,17 @@ Tempat semua jawaban. Satu baris = satu kiriman. Baris terbaru ditambahkan di ba
 | Q | `Referrer` | URL asal lengkap | server |
 | R | `Halaman` | path halaman | server |
 | S | `ID Perangkat` | UUID anonim dari browser | server |
+| T | `Relevan Proker Sosmas (1-5)` | 4e no. 03. Kosong di baris yang masuk sebelum 4e ada | pengisi |
+| U | `Media Informasi Disukai` | 4e no. 04, pilihan dipisah koma. Kosong di baris yang masuk sebelum 4e ada | pengisi |
 
-Nama header C–K dan M–S harus sama persis dengan kunci di `toRow()` (`src/app/api/submit/route.ts`) dan `COLUMNS` (`apps-script/Code.gs`).
+Nama header C–K dan M–U harus sama persis dengan kunci di `toRow()` (`src/app/api/submit/route.ts`) dan `COLUMNS` (`apps-script/Code.gs`).
 
 Format otomatis:
 
 - Baris header dibekukan, tebal, teks putih di latar hitam `#111111`. Kolom Waktu & ID ikut dibekukan.
 - Warna selang-seling pada baris data, filter aktif di header.
 - Kolom M–S (teknis) dikelompokkan dan **terlipat**. Buka dengan tombol `+` di atas kolom.
+- Kolom T–U ditambahkan belakangan (halaman 4e), jadi letaknya di kanan kolom teknis. Aturannya: kolom baru selalu di paling kanan, jangan menyisipkan atau menggeser kolom lama.
 - Header dilindungi (peringatan saat diedit) supaya tidak berubah tanpa sengaja.
 - Teks dari pengisi yang diawali `=`, `+`, `-`, atau `@` diberi petik di depan supaya tidak dijalankan sebagai rumus.
 
@@ -73,12 +76,14 @@ Isinya rumus, jadi diperbarui otomatis. Huruf kolom dicari dari nama header saat
 | Blok | Isi |
 |---|---|
 | Angka utama | Total jawaban, jawaban hari ini, 7 hari terakhir, perangkat unik |
-| Rata-rata skala | Rata-rata ketiga skala 1–5 |
+| Rata-rata skala | Rata-rata keempat skala 1–5 |
 | Per fakultas, per angkatan | `QUERY … group by … order by count desc` |
-| Jenis kegiatan, isu sosial, proker | Sel pilihan ganda dipecah per koma (`SPLIT` + `FLATTEN`), lalu dihitung per opsi |
+| Jenis kegiatan, isu sosial, proker, media informasi | Sel pilihan ganda dipecah per koma (`SPLIT` + `FLATTEN`), lalu dihitung per opsi |
 | Sebaran skala | Jumlah jawaban untuk nilai 1–5 tiap skala |
 
-Grafik otomatis: batang per fakultas, kolom per angkatan, batang jenis kegiatan, isu sosial, dan proker.
+Grafik otomatis: batang per fakultas, kolom per angkatan, batang jenis kegiatan, isu sosial, proker, dan media informasi.
+
+Sel kosong tidak ikut dihitung (`is not null`, `AVERAGE`), jadi kolom yang baru ditambahkan hanya dihitung dari jawaban yang memang mengisinya. Rumus memakai rentang terbuka (`D2:D`), jadi menghapus baris di tab Jawaban langsung memperbarui Ringkasan. Hapus dengan **Delete row**, bukan *Clear contents*, dan jangan hapus baris header.
 
 Tab ini diberi proteksi peringatan supaya rumusnya tidak terhapus tanpa sengaja.
 
@@ -156,7 +161,10 @@ Data uji tidak pernah masuk ke Sheets client.
 
 Menyimpan kode **tidak** otomatis mengubah versi yang sedang berjalan.
 
-**Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy.**
+1. Tempel `Code.gs` baru, simpan (Ctrl+S).
+2. Kalau ada kolom baru: pilih `setupSheet` → **Run**. Data lama aman, header baru ditambahkan di kanan, Ringkasan dan Panduan dibuat ulang.
+3. Perbarui deployment: **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy.**
+4. Baru setelah itu deploy web (Vercel), kalau web juga berubah.
 
 Dengan cara ini URL tetap sama. Jangan pakai "New deployment" lagi, karena URL-nya akan berubah dan env di Vercel harus diganti.
 
@@ -178,5 +186,5 @@ Apps Script punya kuota harian dan batas eksekusi bersamaan. Untuk skala survei 
 | Respons berisi halaman HTML login Google | "Who has access" bukan *Anyone* | Edit deployment, ubah akses |
 | Perubahan kode tidak berpengaruh | Belum buat *New version* | Lihat "Saat kode Apps Script diubah" |
 | Jam di Sheets selisih 7 jam | Zona waktu belum WIB | Jalankan ulang `setupSheet()` |
-| Kolom baru tidak terisi | Judul header tidak sama persis dengan kunci di `toRow()` | Samakan teks header, atau jalankan ulang `setupSheet()` |
+| Kolom baru tidak terisi | Judul header tidak sama persis dengan kunci di `toRow()`, atau web sudah dideploy sebelum `setupSheet()` dijalankan | Samakan teks header, atau jalankan ulang `setupSheet()`. Jawaban yang masuk sebelum kolomnya ada tidak bisa dipulihkan |
 | Web bilang sukses tapi baris tidak muncul | Kiriman dianggap bot (diisi < 5 detik atau field jebakan terisi) | Wajar untuk bot. Untuk tes manual, isi form dengan normal |

@@ -11,6 +11,7 @@ import {
   StepSelesai,
   StepTentangKamu,
   StepTentangSosmas,
+  StepTentangSosmasLanjutan,
   type StepProps,
 } from "@/components/form/Steps";
 import { r } from "@/components/form/units";
@@ -42,8 +43,8 @@ const STEP_LAYOUT = [
 ] as const;
 
 /**
- * Halaman form (4a–4d). Satu langkah di sidebar bisa berisi beberapa halaman:
- * Opinimu = 4b + 4c. Urutannya sama dengan PAGE_SCHEMAS di schema.ts.
+ * Halaman form (4a–4e). Satu langkah di sidebar bisa berisi beberapa halaman:
+ * Opinimu = 4b + 4c, Tentang Sosmas = 4d + 4e. Urutannya sama dengan PAGE_SCHEMAS di schema.ts.
  * NEXT di halaman terakhir mengirim jawaban ke /api/submit.
  */
 const PAGES: { step: number; Page: (props: StepProps) => ReactNode }[] = [
@@ -51,6 +52,7 @@ const PAGES: { step: number; Page: (props: StepProps) => ReactNode }[] = [
   { step: 1, Page: StepOpinimu },
   { step: 1, Page: StepOpinimuLanjutan },
   { step: 2, Page: StepTentangSosmas },
+  { step: 2, Page: StepTentangSosmasLanjutan },
 ];
 const firstPageOf = (step: number) => PAGES.findIndex((p) => p.step === step);
 
@@ -96,12 +98,15 @@ const FIELD_FOCUS: Record<keyof FormDraft, string> = {
   isuSosial: "form-isuSosial-0",
   tahuSosmas: "form-tahuSosmas",
   prokerDiketahui: "form-prokerDiketahui-0",
+  relevanSosmas: "form-relevanSosmas",
+  mediaInformasi: "form-mediaInformasi-0",
 };
 
 /**
  * Section 4: form bertahap di dalam jendela Paint.
  * Acuan: docs/mockup/section-4a-form-tentang-kamu.png, section-4b-form-opinimu.png,
- * section-4c-form-opinimu-lanjutan.png, section-4d-form-tentang-sosmas.png
+ * section-4c-form-opinimu-lanjutan.png, section-4d-form-tentang-sosmas.png,
+ * section-4e-form-tentang-sosmas-lanjutan.png
  *
  * - lg ke atas: gambar jendela Paint asli, kanvas & sidebar ditumpuk di atasnya
  *   pada posisi persis mockup (1366 × 773, title bar tersembunyi).
@@ -216,11 +221,13 @@ export function FormSurvei() {
   const sending = status === "sending";
   const { step, Page } = PAGES[page];
   const isFirstPage = page === 0;
-  // BACK muncul di 4b–4d (bukan 4a, bukan layar terima kasih).
+  // Di mockup 4e kilau atas bergeser ke kanan karena teks pertanyaannya lebih panjang.
+  const kilauX = isFirstPage ? 513 : page === PAGES.length - 1 ? 735 : 658;
+  // BACK muncul di 4b–4e (bukan 4a, bukan layar terima kasih).
   const showBack = !isFirstPage;
-  // Di mockup 4b–4d panah NEXT lebih kecil supaya tidak menabrak isi kanvas.
+  // Di mockup 4b–4e panah NEXT lebih kecil supaya tidak menabrak isi kanvas.
   const nextScale = isFirstPage ? 1 : 0.7;
-  // 4a dan layar terima kasih pakai lanskap redup, 4b–4d terang seperti mockup.
+  // 4a dan layar terima kasih pakai lanskap redup, 4b–4e terang seperti mockup.
   const dimmed = isFirstPage || done;
 
   return (
@@ -295,11 +302,11 @@ export function FormSurvei() {
             className="relative [--r:0.78px] sm:[--r:0.95px] md:[--r:1.05px] lg:absolute lg:inset-0 lg:[--r:calc(100cqw/842)]"
             style={{ padding: `${r(25)} ${r(30)} ${r(24)} ${r(45)}` } as CSSProperties}
           >
-            {/* Kilau dekoratif (posisi 4a beda dengan 4b–4d, seperti mockup) */}
+            {/* Kilau dekoratif (posisi 4a beda dengan 4b–4e, seperti mockup) */}
             <PixelImage
               image={img.kilau}
               className={`absolute right-[calc(var(--r)*14)] lg:right-auto lg:left-[var(--kx)] ${isFirstPage ? "" : "hidden lg:block"}`}
-              style={{ "--kx": r(isFirstPage ? 513 : 658), top: r(isFirstPage ? 32 : 24), width: r(97) } as CSSProperties}
+              style={{ "--kx": r(kilauX), top: r(isFirstPage ? 32 : 24), width: r(97) } as CSSProperties}
             />
             <PixelImage
               image={img.kilau}

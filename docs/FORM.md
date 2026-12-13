@@ -6,7 +6,7 @@ Form adalah bagian terpenting di proyek ini. Semua keputusan di sini mengutamaka
 
 ### Terlihat oleh pengisi (desain section 4)
 
-Form berbentuk jendela Paint dengan empat halaman (4a–4d) di section yang sama (`#form`), dikelompokkan jadi tiga langkah di sidebar: Tentang kamu (4a), Opinimu (4b, 4c), Tentang Sosmas (4d). NEXT memvalidasi halaman sekarang dulu. BACK (kiri bawah kanvas, di 4b–4d) kembali ke halaman sebelumnya tanpa validasi; jawaban tetap tersimpan, dan pesan gagal kirim dihapus. Langkah yang sudah dicapai bisa dibuka lagi lewat sidebar (masuk ke halaman pertamanya).
+Form berbentuk jendela Paint dengan lima halaman (4a–4e) di section yang sama (`#form`), dikelompokkan jadi tiga langkah di sidebar: Tentang kamu (4a), Opinimu (4b, 4c), Tentang Sosmas (4d, 4e). NEXT memvalidasi halaman sekarang dulu. BACK (kiri bawah kanvas, di 4b–4e) kembali ke halaman sebelumnya tanpa validasi; jawaban tetap tersimpan, dan pesan gagal kirim dihapus. Langkah yang sudah dicapai bisa dibuka lagi lewat sidebar (masuk ke halaman pertamanya).
 
 | Langkah | Field | Tipe | Wajib | Aturan |
 |---|---|---|---|---|
@@ -19,17 +19,19 @@ Form berbentuk jendela Paint dengan empat halaman (4a–4d) di section yang sama
 | 4c | `isuSosial` | pilihan ganda | ya, min. 1 | subset dari `questions[1].options` |
 | 4d Tentang Sosmas | `tahuSosmas` | skala 1–5 (slider berlian) | ya | bilangan bulat 1–5 |
 | 4d | `prokerDiketahui` | pilihan ganda | **tidak** (boleh kosong) | subset dari `form.tentangSosmas.proker.options`. Boleh kosong karena orang yang belum kenal Sosmas memang mungkin tidak tahu satu pun |
+| 4e Tentang Sosmas | `relevanSosmas` | skala 1–5 (slider berlian) | ya | bilangan bulat 1–5 |
+| 4e | `mediaInformasi` | pilihan ganda | ya, min. 1 | subset dari `form.tentangSosmasLanjutan.media.options` |
 
-Skema Zod per halaman ada di `src/lib/schema.ts` (`tentangKamuSchema`, `opinimuSchema`, `opinimuLanjutanSchema`, `tentangSosmasSchema`, `validatePage`). Semua daftar opsi dibaca dari `site.ts`, jadi menambah opsi cukup di satu tempat. Untuk Sheets nanti, pilihan ganda disimpan sebagai satu sel berisi opsi yang dipisah koma.
+Skema Zod per halaman ada di `src/lib/schema.ts` (`tentangKamuSchema`, `opinimuSchema`, `opinimuLanjutanSchema`, `tentangSosmasSchema`, `tentangSosmasLanjutanSchema`, `validatePage`). Semua daftar opsi dibaca dari `site.ts`, jadi menambah opsi cukup di satu tempat. Untuk Sheets nanti, pilihan ganda disimpan sebagai satu sel berisi opsi yang dipisah koma.
 
-> NEXT di halaman terakhir (4d) mengirim semua jawaban ke `POST /api/submit`, lalu ke Google Sheets lewat Apps Script (`GOOGLE-SHEETS.md`). Field `word` (satu kata) dan word cloud dari rancangan v1 tidak dipakai lagi.
+> NEXT di halaman terakhir (4e) mengirim semua jawaban ke `POST /api/submit`, lalu ke Google Sheets lewat Apps Script (`GOOGLE-SHEETS.md`). Field `word` (satu kata) dan word cloud dari rancangan v1 tidak dipakai lagi.
 
 ### Tersembunyi (diisi otomatis)
 
 | Field | Asal | Disimpan di Sheets | Keterangan |
 |---|---|---|---|
 | `website` | input tersembunyi | tidak | **Honeypot.** Manusia tidak melihatnya. Kalau terisi, kiriman dianggap bot |
-| `startedAt` | waktu form pertama kali tampil (ms) | tidak | Kiriman < 5 detik setelah form tampil dianggap bot (form punya 4 halaman, manusia tidak mungkin secepat itu) |
+| `startedAt` | waktu form pertama kali tampil (ms) | tidak | Kiriman < 5 detik setelah form tampil dianggap bot (form punya 5 halaman, manusia tidak mungkin secepat itu) |
 | `clientId` | UUID acak di `localStorage` (`titip-pesan:client-id`) | ya (ID Perangkat) | Anonim. Untuk menghitung perangkat unik dan rate limit |
 | `utm_source`, `utm_medium`, `utm_campaign` | query string URL | ya | Untuk tahu kampanye mana yang paling efektif |
 | `referrer` | `document.referrer` | ya | Kosong kalau dibuka langsung |
@@ -51,9 +53,9 @@ Dilakukan oleh skema Zod (`src/lib/schema.ts`) di browser **dan** di server:
 
 | State | Tampilan | Masuk dari |
 |---|---|---|
-| `idle` | Halaman 4a–4d, NEXT pindah halaman | awal |
+| `idle` | Halaman 4a–4e, NEXT pindah halaman | awal |
 | `invalid` | Pesan error kuning di bawah pertanyaan, fokus ke pertanyaan pertama yang salah | NEXT saat halaman belum lengkap |
-| `sending` | NEXT nonaktif, teks jadi `MENGIRIM...`, panah berkedip pelan (mati saat reduced motion) | NEXT di halaman 4d |
+| `sending` | NEXT nonaktif, teks jadi `MENGIRIM...`, panah berkedip pelan (mati saat reduced motion) | NEXT di halaman 4e |
 | `error` | Pesan gagal di kiri bawah kanvas (`role="status"`). **Jawaban tidak dihapus**, NEXT bisa ditekan lagi | respons gagal / jaringan putus |
 | `done` | Layar "TERIMA KASIH!" di kanvas, sidebar dikunci supaya tidak terkirim dua kali | respons `ok: true` |
 
@@ -97,7 +99,9 @@ Route handler: `src/app/api/submit/route.ts`. Request (skema `submissionSchema`)
     "jenisKegiatan": ["DONASI", "SEMINAR"],
     "isuSosial": ["PENDIDIKAN"],
     "tahuSosmas": 3,
-    "prokerDiketahui": []
+    "prokerDiketahui": [],
+    "relevanSosmas": 4,
+    "mediaInformasi": ["INFOGRAFIS", "REELS"]
   },
   "meta": {
     "website": "",
@@ -137,7 +141,8 @@ Tidak ada rate limit per IP: mahasiswa yang memakai Wi-Fi kampus berbagi IP yang
 1. Tambah teks pertanyaan di `site.ts` (`form.*`) dan komponen di `src/components/form/Steps.tsx`.
 2. Tambah field di skema halaman terkait dan di `FormDraft`/`emptyDraft` (`src/lib/schema.ts`).
 3. Tambah kunci baru di `toRow()` (`src/app/api/submit/route.ts`) dan di `COLUMNS` (`apps-script/Code.gs`), **di paling kanan**.
-4. Deploy versi baru Apps Script (`GOOGLE-SHEETS.md` §4), lalu jalankan ulang `setupSheet()`: header baru ditambahkan di kanan, data lama aman.
+4. Tempel `Code.gs` baru, jalankan ulang `setupSheet()` (header baru ditambahkan di kanan, data lama aman), lalu deploy versi baru Apps Script (`GOOGLE-SHEETS.md` §4). **Lakukan ini sebelum deploy web.** Apps Script hanya menulis ke header yang sudah ada, jadi jawaban baru yang masuk sebelum kolomnya dibuat akan terbuang.
+   Validasi ulang di Apps Script untuk kolom baru dibuat longgar (boleh tidak ada), supaya kiriman dari web versi lama tetap diterima selama jeda deploy. Contoh: `OPTIONAL_SCALE_COLUMNS`.
 5. Perbarui tabel di `docs/GOOGLE-SHEETS.md`, `docs/CONTENT.md`, dan dokumen ini.
 
 ## 8. Analytics event

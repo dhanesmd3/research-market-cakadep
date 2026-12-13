@@ -6,19 +6,21 @@ import { site } from "@/content/site";
  * (/api/submit) supaya aturannya sama persis. Spesifikasi: docs/FORM.md.
  */
 
-const { tentangKamu, opinimuLanjutan, tentangSosmas, errors } = site.form;
+const { tentangKamu, opinimuLanjutan, tentangSosmas, tentangSosmasLanjutan, errors } = site.form;
 
 export const FAKULTAS = tentangKamu.fakultas.options;
 export const ANGKATAN = tentangKamu.angkatan.options;
 export const JENIS_KEGIATAN = opinimuLanjutan.questions[0].options;
 export const ISU_SOSIAL = opinimuLanjutan.questions[1].options;
 export const PROKER = tentangSosmas.proker.options;
+export const MEDIA_INFORMASI = tentangSosmasLanjutan.media.options;
 
 export type Fakultas = (typeof FAKULTAS)[number];
 export type Angkatan = (typeof ANGKATAN)[number];
 export type JenisKegiatan = (typeof JENIS_KEGIATAN)[number];
 export type IsuSosial = (typeof ISU_SOSIAL)[number];
 export type Proker = (typeof PROKER)[number];
+export type MediaInformasi = (typeof MEDIA_INFORMASI)[number];
 
 const skala = z.number({ error: errors.skala }).int().min(1, { error: errors.skala }).max(5, { error: errors.skala });
 
@@ -61,6 +63,12 @@ export const tentangSosmasSchema = z.object({
   prokerDiketahui: z.array(z.enum(PROKER)).refine((v) => new Set(v).size === v.length),
 });
 
+/** 4e: Tentang Sosmas (lanjutan) */
+export const tentangSosmasLanjutanSchema = z.object({
+  relevanSosmas: skala,
+  mediaInformasi: pilihan(MEDIA_INFORMASI),
+});
+
 /** Nilai form selama diisi: semua boleh kosong dulu. */
 export type FormDraft = {
   nama: string;
@@ -73,6 +81,8 @@ export type FormDraft = {
   isuSosial: IsuSosial[];
   tahuSosmas: number | null;
   prokerDiketahui: Proker[];
+  relevanSosmas: number | null;
+  mediaInformasi: MediaInformasi[];
 };
 
 export const emptyDraft: FormDraft = {
@@ -85,19 +95,22 @@ export const emptyDraft: FormDraft = {
   isuSosial: [],
   tahuSosmas: null,
   prokerDiketahui: [],
+  relevanSosmas: null,
+  mediaInformasi: [],
 };
 
 export type FieldErrors = Partial<Record<keyof FormDraft, string>>;
 
-/** Skema per halaman form (urutan 4a, 4b, 4c, 4d). */
-const PAGE_SCHEMAS = [tentangKamuSchema, opinimuSchema, opinimuLanjutanSchema, tentangSosmasSchema] as const;
+/** Skema per halaman form (urutan 4a, 4b, 4c, 4d, 4e). */
+const PAGE_SCHEMAS = [tentangKamuSchema, opinimuSchema, opinimuLanjutanSchema, tentangSosmasSchema, tentangSosmasLanjutanSchema] as const;
 export const PAGE_COUNT = PAGE_SCHEMAS.length;
 
 /** Semua jawaban sekaligus. Dipakai server untuk validasi ulang sebelum ke Sheets. */
 export const answersSchema = tentangKamuSchema
   .extend(opinimuSchema.shape)
   .extend(opinimuLanjutanSchema.shape)
-  .extend(tentangSosmasSchema.shape);
+  .extend(tentangSosmasSchema.shape)
+  .extend(tentangSosmasLanjutanSchema.shape);
 export type Answers = z.infer<typeof answersSchema>;
 
 const shortText = (max: number) => z.string().trim().max(max).default("");
